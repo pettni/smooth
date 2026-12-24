@@ -164,3 +164,16 @@ TEST(Spline, ReparameterizeTurnInPlace)
     ASSERT_GE((vmax - repar_vel).minCoeff(), -0.05);
   }
 }
+
+TEST(Spline, ReparameterizeTerminalSpeed)
+{
+  using V = smooth::Tangent<double>;
+  const V vmax{0.25}, amax{1000};
+  for (double direction : {-1., 1.}) {
+    auto path = smooth::CubicSpline<double>::ConstantVelocity(V{direction});
+    auto s    = smooth::reparameterize_spline(path, -vmax, vmax, -amax, amax, 0, 1);
+    V ds;
+    EXPECT_NEAR(s(s.t_max(), ds), 1., 1e-10);
+    EXPECT_NEAR(ds(0), 0.25, 1e-10);
+  }
+}
