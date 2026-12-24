@@ -317,7 +317,8 @@ struct fit_bspline_objective
     t1 = rt1;
 
     NumData = static_cast<Eigen::Index>(std::min(std::ranges::size(ts), std::ranges::size(gs)));
-    NumPts  = static_cast<Eigen::Index>(K + static_cast<Eigen::Index>((t1 - t0 + dt) / dt));
+    // The final sample needs K + 1 points starting at the same index used during evaluation.
+    NumPts  = static_cast<Eigen::Index>(K + static_cast<Eigen::Index>((t1 - t0) / dt) + 1);
   }
 
   /// @brief Objective function

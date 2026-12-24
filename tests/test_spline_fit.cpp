@@ -110,3 +110,13 @@ TEST(SplineFit, Bspline)
   ASSERT_NEAR(spline.t_min(), 2, 1e-6);
   ASSERT_GE(spline.t_max(), 6);
 }
+
+TEST(SplineFit, BsplineDecimalKnot)
+{
+  const std::vector<double> ts{0, .1, .2, .3, .4, .5};
+  const auto spline = smooth::fit_bspline<3>(ts, ts, .1);
+
+  // The final sample starts at control point 5 and needs four points.
+  EXPECT_EQ(spline.ctrl_pts().size(), 9u);
+  EXPECT_NEAR(spline(ts.back()), ts.back(), 1e-3);
+}
