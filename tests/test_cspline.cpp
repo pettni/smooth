@@ -229,6 +229,18 @@ TEST_F(SplineDerivative, jer)
   }
 }
 
+TEST_F(SplineDerivative, OptionalJacobianOutputs)
+{
+  randomize();
+  smooth::SplineJacobian<G, K> vel, acc, vel_only, acc_only;
+  const auto all = smooth::cspline_eval_dg_dgs<K>(xs, M, u, vel, acc);
+  EXPECT_TRUE(all.isApprox(smooth::cspline_eval_dg_dgs<K>(xs, M, u)));
+  EXPECT_TRUE(all.isApprox(smooth::cspline_eval_dg_dgs<K>(xs, M, u, vel_only)));
+  EXPECT_TRUE(all.isApprox(smooth::cspline_eval_dg_dgs<K>(xs, M, u, {}, acc_only)));
+  EXPECT_TRUE(vel_only.isApprox(vel));
+  EXPECT_TRUE(acc_only.isApprox(acc));
+}
+
 TEST_F(SplineDerivative, dx_dcoef)
 {
   for (auto i = 0u; i < 5; ++i) {
