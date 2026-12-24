@@ -164,7 +164,12 @@ SplineJacobian<G, K> cspline_eval_dg_dgs(
 
   SplineJacobian<G, K - 1> dvel_dvs;
   SplineJacobian<G, K - 1> dacc_dvs;
-  SplineJacobian<G, K - 1> dg_dvs = cspline_eval_dg_dvs<K, G>(vs, Bcum, u, dvel_dvs, dacc_dvs);
+  const auto dg_dvs = [&] {
+    // Acceleration depends on velocity even when only acceleration was requested.
+    if (dacc_dgs) { return cspline_eval_dg_dvs<K, G>(vs, Bcum, u, dvel_dvs, dacc_dvs); }
+    if (dvel_dgs) { return cspline_eval_dg_dvs<K, G>(vs, Bcum, u, dvel_dvs); }
+    return cspline_eval_dg_dvs<K, G>(vs, Bcum, u);
+  }();
 
   // derivatives w.r.t. xs
   SplineJacobian<G, K> dg_dgs;
