@@ -5,6 +5,16 @@
 #include "smooth/so3.hpp"
 #include "smooth/spline/fit.hpp"
 
+TEST(SplineFit, MinimumAccelerationUnequalDurations)
+{
+  const std::vector<double> dt{1, 2}, dx{1, 0};
+  // Minimizing squared acceleration with C1 continuity gives the natural cubic.
+  // Its interior slope is (2 * 1 + 1 * 0) / (1 + 2) = 2/3.
+  const auto a = smooth::fit_spline_1d(dt, dx, smooth::spline_specs::MinDerivative<double, 3, 2, 1>{});
+  EXPECT_NEAR(3 * (a(3) - a(2)) / dt[0], 2. / 3., 1e-5);
+  EXPECT_NEAR(3 * (a(5) - a(4)) / dt[1], 2. / 3., 1e-5);
+}
+
 TEST(SplineFit, MinJerk5)
 {
   static constexpr auto K = 5;
