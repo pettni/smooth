@@ -77,6 +77,20 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
 
   static_assert(K >= D, "K >= D");
 
+  // Unconstrained constant and linear segments have known Bernstein coefficients.
+  static constexpr bool unconstrained = SS::OptDeg < 0 && SS::LeftDeg.size() == 0 && SS::RghtDeg.size() == 0;
+  if constexpr (unconstrained && K == 0 && SS::InnCnt == -1) {
+    return Eigen::VectorXd::Zero(static_cast<Eigen::Index>(N));
+  } else if constexpr (unconstrained && K == 1 && SS::InnCnt == 0) {
+    Eigen::VectorXd coefficients = Eigen::VectorXd::Zero(2 * static_cast<Eigen::Index>(N));
+    Eigen::Index i = 1;
+    for (const auto & dx : dx_r | take(static_cast<std::ptrdiff_t>(N))) {
+      coefficients(i) = dx;
+      i += 2;
+    }
+    return coefficients;
+  }
+
   // compile-time matrix algebra
   static constexpr auto B_s    = polynomial_basis<PolynomialBasis::Bernstein, K>();
   static constexpr auto U0_s   = monomial_derivatives<K, D>(0.);
@@ -138,7 +152,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
 
   // inner derivative continuity constraint
   for (const auto & [k, dt, dt_next] : utils::zip(iota(0u, N - 1), dt_r, dt_r | drop(1))) {
-    for (auto d = 1u; d <= static_cast<std::size_t>(SS::InnCnt); ++d) {
+    for (int d = 1; d <= SS::InnCnt; ++d) {
       const double fac1 = 1. / std::pow(dt, d);
       const double fac2 = 1. / std::pow(dt_next, d);
       for (auto j = 0u; j < K + 1; ++j) {
