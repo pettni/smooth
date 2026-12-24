@@ -95,6 +95,7 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="classSpline-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Spline&lt; K, G &gt; Class Template Reference</div></div>
 </div><!--header-->
@@ -208,6 +209,11 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a4b85730a0e0965cbca91b9179ec7d0b3" id="r_a4b85730a0e0965cbca91b9179ec7d0b3"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classSpline.html">Spline</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b85730a0e0965cbca91b9179ec7d0b3">FixedCubic</a> (const G &amp;gb, const <a class="el" href="manifold_8hpp.html#aeec0bbc7d659e1033f4e63803576a83e">Tangent</a>&lt; G &gt; &amp;va, const <a class="el" href="manifold_8hpp.html#aeec0bbc7d659e1033f4e63803576a83e">Tangent</a>&lt; G &gt; &amp;vb, double T=1, const G &amp;ga=<a class="el" href="lie__group_8hpp.html#a6cb48502dcceab98f3b95aede7768917">Identity</a>&lt; G &gt;())</td></tr>
 <tr class="memdesc:a4b85730a0e0965cbca91b9179ec7d0b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create <a class="el" href="classSpline.html" title="Single-parameter Lie group-valued function.">Spline</a> with given start and end position and velocities.  <br /></td></tr>
 <tr class="separator:a4b85730a0e0965cbca91b9179ec7d0b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a213eba5922326cab1783c5d452911c70" id="r_a213eba5922326cab1783c5d452911c70"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a213eba5922326cab1783c5d452911c70">detail::SplineBuilder</a></td></tr>
+<tr class="separator:a213eba5922326cab1783c5d452911c70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int K, <a class="el" href="conceptLieGroup.html">LieGroup</a> G&gt;<br />
@@ -221,7 +227,7 @@ class Spline&lt; K, G &gt;</div><p>Single-parameter Lie group-valued function. <
 </dl>
 <p>A <a class="el" href="classSpline.html" title="Single-parameter Lie group-valued function.">Spline</a> is a continuous function \( x : [0, T] \rightarrow \mathbb{G} \). Internally it is a piecewise collection of cumulative polynomial segments. </p>
 
-<p class="definition">Definition at line <a class="el" href="spline_8hpp_source.html#l00027">27</a> of file <a class="el" href="spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spline_8hpp_source.html#l00031">31</a> of file <a class="el" href="spline_8hpp_source.html">spline.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a921dd3968f085256468f92ec6dbdb12f" name="a921dd3968f085256468f92ec6dbdb12f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a921dd3968f085256468f92ec6dbdb12f">&#9670;&#160;</a></span>Spline() <span class="overload">[1/4]</span></h2>
@@ -798,6 +804,33 @@ template&lt;int K, <a class="el" href="conceptLieGroup.html">LieGroup</a> G&gt; 
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a0d723da006e1dea1bb722a2b07bc1daf" title="In-place local concatenation.">concat_local()</a> </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a213eba5922326cab1783c5d452911c70" name="a213eba5922326cab1783c5d452911c70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a213eba5922326cab1783c5d452911c70">&#9670;&#160;</a></span>detail::SplineBuilder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int K, <a class="el" href="conceptLieGroup.html">LieGroup</a> G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend struct detail::SplineBuilder</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="spline_8hpp_source.html#l00249">249</a> of file <a class="el" href="spline_8hpp_source.html">spline.hpp</a>.</p>
 
 </div>
 </div>
