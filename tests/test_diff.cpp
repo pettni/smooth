@@ -1,5 +1,7 @@
 // Copyright (C) 2021-2022 Petter Nilsson. MIT License.
 
+#include <stdexcept>
+
 #include <gtest/gtest.h>
 
 #ifdef ENABLE_AUTODIFF_TESTS
@@ -326,4 +328,23 @@ TEST(Differentiation, Mixed)
   diag(0, 1) = 2;
   diag(1, 0) = 2;
   ASSERT_TRUE(jac1.isApprox(diag, 1e-5));
+}
+
+TEST(Differentiation, RestoreAfterException)
+{
+  Eigen::VectorXd x = Eigen::VectorXd::Ones(3);
+  auto fail = [](const Eigen::VectorXd & v) {
+    if (v(0) != 1.) { throw std::runtime_error("perturbed"); }
+    return v.sum();
+  };
+  EXPECT_THROW((diff::dr<1, diff::Type::Numerical>(fail, wrt(x))), std::runtime_error);
+  EXPECT_EQ(x, Eigen::VectorXd::Ones(3));
+
+  double a = 1.;
+  auto nested = [](double v) {
+    if (v > 1.0002) { throw std::runtime_error("double perturbation"); }
+    return v;
+  };
+  EXPECT_THROW((diff::dr<2, diff::Type::Numerical>(nested, wrt(a))), std::runtime_error);
+  EXPECT_EQ(a, 1.);
 }

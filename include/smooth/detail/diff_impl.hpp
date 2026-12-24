@@ -14,6 +14,30 @@ namespace diff {
 
 namespace detail {
 
+// Restore the exact value, including when evaluation throws. A view needs an owning snapshot.
+template<typename T, typename Value>
+struct RestoreValue
+{
+  T & target;
+  Value original;
+  ~RestoreValue() { target = std::move(original); }
+};
+
+template<typename W, typename S>
+auto with_perturbation(W & w, Eigen::Index j, S step, auto && evaluate)
+{
+  if constexpr (RnType<W>) {
+    // A Euclidean perturbation changes one coefficient, even for dynamic vectors.
+    RestoreValue<typename W::Scalar, typename W::Scalar> restore{w[j], w[j]};
+    w[j] += step;
+    return evaluate();
+  } else {
+    RestoreValue<W, PlainObject<W>> restore{w, PlainObject<W>(w)};
+    w = rplus<W>(w, step * Eigen::Vector<S, Dof<W>>::Unit(dof(w), j));
+    return evaluate();
+  }
+}
+
 template<std::size_t K = 1>
   requires(K >= 1 && K <= 2)
 auto dr_numerical(auto && f, auto && x)
@@ -49,8 +73,7 @@ auto dr_numerical(auto && f, auto && x)
       auto & w = std::get<i>(x_nc);
       using W  = std::decay_t<decltype(w)>;
 
-      static constexpr auto Nx_j = Dof<W>;
-      const auto nx_j            = dof<W>(w);
+      const auto nx_j = dof<W>(w);
 
       for (auto j = 0; j != nx_j; ++j) {
         Scalar eps_j = eps;
@@ -59,9 +82,9 @@ auto dr_numerical(auto && f, auto && x)
           eps_j *= abs(w[j]);
           if (eps_j == Scalar(0.)) { eps_j = eps; }
         }
-        w             = rplus<W>(w, (eps_j * Eigen::Vector<Scalar, Nx_j>::Unit(nx_j, j)).eval());
-        J.col(I0 + j) = rminus<Result>(std::apply(f, x_nc), fval) / eps_j;
-        w             = rplus<W>(w, (-eps_j * Eigen::Vector<Scalar, Nx_j>::Unit(nx_j, j)).eval());
+        with_perturbation(w, j, eps_j, [&] {
+          J.col(I0 + j) = rminus<Result>(std::apply(f, x_nc), fval) / eps_j;
+        });
       }
       I0 += nx_j;
     });
@@ -76,17 +99,15 @@ auto dr_numerical(auto && f, auto && x)
 
     Eigen::Index I0 = 0;
     utils::static_for<NumArgs>([&](auto i0) {
-      auto & w0                   = std::get<i0>(x_nc);
-      using W0                    = std::decay_t<decltype(w0)>;
-      static constexpr auto Nx_i0 = Dof<W0>;
-      const auto nx_i0            = dof<W0>(w0);
+      auto & w0        = std::get<i0>(x_nc);
+      using W0         = std::decay_t<decltype(w0)>;
+      const auto nx_i0 = dof<W0>(w0);
 
       Eigen::Index I1 = 0;
       utils::static_for<NumArgs>([&](auto i1) {
-        auto & w1                   = std::get<i1>(x_nc);
-        using W1                    = std::decay_t<decltype(w1)>;
-        static constexpr auto Nx_i1 = Dof<W1>;
-        const auto nx_i1            = dof<W1>(w1);
+        auto & w1        = std::get<i1>(x_nc);
+        using W1         = std::decay_t<decltype(w1)>;
+        const auto nx_i1 = dof<W1>(w1);
 
         for (auto k0 = 0; k0 != nx_i0; ++k0) {
           Scalar eps0 = sqrteps;
@@ -95,9 +116,7 @@ auto dr_numerical(auto && f, auto && x)
             if (eps0 == 0.) { eps0 = sqrteps; }
           }
 
-          w0               = rplus<W0>(w0, eps0 * Eigen::Vector<Scalar, Nx_i0>::Unit(nx_i0, k0));
-          const Result F10 = std::apply(f, x_nc);
-          w0               = rplus<W0>(w0, -eps0 * Eigen::Vector<Scalar, Nx_i0>::Unit(nx_i0, k0));
+          const Result F10 = with_perturbation(w0, k0, eps0, [&] { return std::apply(f, x_nc); });
 
           const Eigen::Matrix<Scalar, Ny, 1> d1 = rminus(F10, fval);
 
@@ -110,15 +129,12 @@ auto dr_numerical(auto && f, auto && x)
               if (eps1 == 0.) { eps1 = sqrteps; }
             }
 
-            // do this in order to ensure we return to same point on spaces with non-zero brackets
-            w1               = rplus<W1>(w1, eps1 * Eigen::Vector<Scalar, Nx_i1>::Unit(nx_i1, k1));
-            const Result F01 = std::apply(f, x_nc);
-            w0               = rplus<W0>(w0, eps0 * Eigen::Vector<Scalar, Nx_i0>::Unit(nx_i0, k0));
-            const Result F11 = std::apply(f, x_nc);
-            w0               = rplus<W0>(w0, -eps0 * Eigen::Vector<Scalar, Nx_i0>::Unit(nx_i0, k0));
-            w1               = rplus<W1>(w1, -eps1 * Eigen::Vector<Scalar, Nx_i1>::Unit(nx_i1, k1));
-
-            const Eigen::Matrix<Scalar, Ny, 1> d2 = (rminus(F11, F01) - d1) / eps0 / eps1;
+            // Apply k1 first. The order matters for non-commuting perturbations.
+            const auto d2 = with_perturbation(w1, k1, eps1, [&] {
+              const Result F01 = std::apply(f, x_nc);
+              const Result F11 = with_perturbation(w0, k0, eps0, [&] { return std::apply(f, x_nc); });
+              return ((rminus(F11, F01) - d1) / eps0 / eps1).eval();
+            });
             for (auto j = 0u; j < ny; ++j) { H(I0 + k0, j * nx + I1 + k1) = d2(j); }
           }
         }
