@@ -308,66 +308,31 @@ Spline<K, G> Spline<K, G>::crop(double ta, double tb, bool localize) const
 
   if (tb <= ta) { return Spline(); }
 
-  const std::size_t i0 = find_idx(ta);
-  std::size_t Nseg     = find_idx(tb) + 1 - i0;
+  const auto first = find_idx(ta);
+  const auto last  = find_idx(tb);
+  const G ga       = operator()(ta);
+  const G offset   = localize ? inverse(ga) : Identity<G>();
 
-  // prevent last segment from being empty
-  if (Nseg >= 2 && m_end_t[i0 + Nseg - 2] == tb) { --Nseg; }
+  Spline ret(localize ? Identity<G>() : ga);
+  ret.reserve(last - first + 1);
 
-  if (Nseg == 0) { return Spline(); }  // appease santizer
+  for (auto i = first; i <= last; ++i) {
+    const double start = i == 0 ? 0 : m_end_t[i - 1];
+    const double end   = m_end_t[i];
+    const double left  = std::max(ta, start);
+    const double right = std::min(tb, end);
+    if (right <= left) { break; }
 
-  // state at new from beginning of Spline
-  G ga = operator()(ta);
-
-  std::vector<double> end_t(Nseg);
-  std::vector<G> end_g(Nseg);
-  std::vector<Eigen::Matrix<double, Dof<G>, K>> vs(Nseg);
-  std::vector<double> seg_T0(Nseg), seg_Del(Nseg);
-
-  // copy over all relevant segments
-  for (auto i = 0u; i < Nseg; ++i) {
-    if (i == Nseg - 1) {
-      end_t[i] = tb - ta;
-      end_g[i] = composition(inverse(ga), operator()(tb));
-    } else {
-      end_t[i] = m_end_t[i0 + i] - ta;
-      end_g[i] = composition(inverse(ga), m_end_g[i0 + i]);
-    }
-    vs[i]      = m_Vs[i0 + i];
-    seg_T0[i]  = m_seg_T0[i0 + i];
-    seg_Del[i] = m_seg_Del[i0 + i];
+    // Restrict the original affine time map, including any previous crop.
+    const double scale = m_seg_Del[i] / (end - start);
+    ret.m_seg_T0.push_back(m_seg_T0[i] + scale * (left - start));
+    ret.m_seg_Del.push_back(scale * (right - left));
+    ret.m_Vs.push_back(m_Vs[i]);
+    ret.m_end_t.push_back(right - ta);
+    const G endpoint = right == tb ? operator()(tb) : m_end_g[i];
+    ret.m_end_g.push_back(localize ? composition(offset, endpoint) : endpoint);
   }
 
-  // crop first segment
-  {
-    const double tta = 0;
-    const double ttb = m_end_t[i0];
-    const double sa  = ta;
-    const double sb  = ttb;
-
-    seg_T0[0] += seg_Del[0] * (sa - tta) / (ttb - tta);
-    seg_Del[0] *= (sb - sa) / (ttb - tta);
-  }
-
-  // crop last segment
-  {
-    const double tta = Nseg == 1 ? ta : m_end_t[Nseg - 2];
-    const double ttb = m_end_t[Nseg - 1];
-    const double sa  = tta;
-    const double sb  = tb;
-
-    seg_T0[Nseg - 1] += seg_Del[Nseg - 1] * (sa - tta) / (ttb - tta);
-    seg_Del[Nseg - 1] *= (sb - sa) / (ttb - tta);
-  }
-
-  // create new Spline with appropriate body velocities
-  Spline<K, G> ret;
-  ret.m_g0      = localize ? Identity<G>() : std::move(ga);
-  ret.m_end_t   = std::move(end_t);
-  ret.m_end_g   = std::move(end_g);
-  ret.m_Vs      = std::move(vs);
-  ret.m_seg_T0  = std::move(seg_T0);
-  ret.m_seg_Del = std::move(seg_Del);
   return ret;
 }
 

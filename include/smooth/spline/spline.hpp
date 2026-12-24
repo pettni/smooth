@@ -236,11 +236,11 @@ public:
    * The resulting Spline \f$ y(t) \f$ defined on \f$ [0, t_b - t_a] \f$ is s.t.
    *  - If localize = true:
    * \f[
-   *  y(t) = x(t_a)^{-1} \circ x(t - t_a)
+   *  y(t) = x(t_a)^{-1} \circ x(t + t_a)
    * \f]
    *  - If localize = false:
    * \f[
-   *  y(t) = x(t - t_a)
+   *  y(t) = x(t + t_a)
    * \f]
    */
   [[nodiscard]] Spline crop(double ta, double tb = std::numeric_limits<double>::infinity(), bool localize = true) const;
