@@ -148,12 +148,7 @@ Spline<2, double> reparameterize_spline(
     if (ai != inf) {
       const double dt = std::abs(ai) < eps ? ds / vi : (-vi + std::sqrt(std::max<double>(eps, vi2 + 2 * ds * ai))) / ai;
 
-      // add segment to spline
-      ret.concat_global(Spline<2, double>{
-        dt,
-        Eigen::Vector2d{dt * vi / 2, dt * (dt * ai + vi) / 2},
-        si,
-      });
+      detail::SplineBuilder::append(ret, dt, Eigen::RowVector2d{dt * vi / 2, dt * (dt * ai + vi) / 2}, si, si + ds);
 
       // update squared velocity with value at end of new segment
       v2m = ai == inf ? vi2 : std::max<double>(eps, vi2 + 2 * ai * ds);

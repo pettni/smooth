@@ -384,4 +384,29 @@ std::size_t Spline<K, G>::find_idx(double t) const
   return istar;
 }
 
+namespace detail {
+
+// Fitting and reparameterization already know each endpoint and reserve the output storage.
+struct SplineBuilder
+{
+  template<int K, LieGroup G>
+  static void append(
+    Spline<K, G> & out, double dt, Eigen::Matrix<double, Dof<G>, K> && coefficients, const G & start, const G & end)
+  {
+    assert(dt > 0);
+    if (out.empty()) {
+      out.m_g0 = start;
+    } else {
+      out.m_end_g.back() = start;
+    }
+    out.m_end_t.push_back(out.t_max() + dt);
+    out.m_end_g.push_back(end);
+    out.m_Vs.push_back(std::move(coefficients));
+    out.m_seg_T0.push_back(0.);
+    out.m_seg_Del.push_back(1.);
+  }
+};
+
+}  // namespace detail
+
 SMOOTH_END_NAMESPACE

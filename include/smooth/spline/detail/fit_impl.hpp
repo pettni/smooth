@@ -268,10 +268,8 @@ auto fit_spline(
       cum_coefs.col(mid) = ::smooth::log<G>(midval);
     }
 
-    ret.concat_global(Spline<K, G>(dt, std::move(cum_coefs), g));
+    detail::SplineBuilder::append<K, G>(ret, dt, std::move(cum_coefs), g, g_next);
   }
-
-  ret.concat_global(gs[N - 1]);
 
   return ret;
 }

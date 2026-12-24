@@ -14,6 +14,10 @@
 
 SMOOTH_BEGIN_NAMESPACE
 
+namespace detail {
+struct SplineBuilder;
+}
+
 /**
  * @brief Single-parameter Lie group-valued function.
  *
@@ -242,6 +246,8 @@ public:
   [[nodiscard]] Spline crop(double ta, double tb = std::numeric_limits<double>::infinity(), bool localize = true) const;
 
 private:
+  friend struct detail::SplineBuilder;
+
   std::size_t find_idx(double t) const;
 
   // segment i is defined by
