@@ -87,6 +87,12 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
 #endif
     }
 
+    const double r_n = r.stableNorm();
+    if (r_n == 0) {
+      status = SolveResult::Status::Ftol;
+      break;
+    }
+
     // diagonal scaling parameters
     static constexpr auto clamper    = [](double el) { return std::clamp(el, 1e-6, 1e32); };
     const Eigen::Vector<double, N> d = colwise_norm(J).unaryExpr(clamper);
@@ -94,16 +100,23 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     // trust region step
     const double Delta      = opts.strat->get_delta();
     const auto [dx, lambda] = solve_trust_region(J, d, r, Delta);
-    const auto xp           = wrt_rplus(x, dx);
 
-    // actual to relative reduction
-    const double r_n      = r.stableNorm();
+    const double step_norm = d.cwiseProduct(dx).stableNorm();
+    const double pred_red  = 1. - fpow<2>((r + J * dx).stableNorm() / r_n);
+    if (!(pred_red > 0)) {
+      // A stationary model can round to zero reduction. Never commit this trial.
+      if (step_norm == 0 || step_norm < opts.ptol * static_cast<double>(dx.size())) {
+        status = SolveResult::Status::Ptol;
+        break;
+      }
+      opts.strat->step_and_update(0.);
+      continue;
+    }
+
+    const auto xp         = wrt_rplus(x, dx);
     const double actu_red = 1. - fpow<2>(std::apply(f, xp).stableNorm() / r_n);
-    const double pred_red = 1. - fpow<2>((r + J * dx).stableNorm() / r_n);
     const double rho      = actu_red / pred_red;
-
-    // update trust region
-    const bool take_step = opts.strat->step_and_update(rho);
+    const bool take_step  = opts.strat->step_and_update(rho);
 
     if (opts.verbose) {
 #ifdef SMOOTH_HAS_FMT
@@ -128,7 +141,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
       print(emphasis::bold, "{:^12.4e}", r_n);
       print("{:^9.1e}", Delta);
       print(fg(rho_col), "{:^9.1e}", rho);
-      print("{:^9.1e}", d.cwiseProduct(dx).stableNorm());
+      print("{:^9.1e}", step_norm);
       print("{:^9.1e}", d.norm());
       print(fg(step_col), "{:^5s}", take_step ? "  ✔️ " : " ❌ ");
       print("\n");
@@ -136,7 +149,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     }
 
     // step
-    if (r_n == 0 || pred_red <= 0 || take_step) {
+    if (take_step) {
       x = xp;
 
       // execute callback on updated value
@@ -145,7 +158,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
       // check for convergence
       if (std::abs(actu_red) < opts.ftol && pred_red < opts.ftol && rho <= 2.) {
         status = SolveResult::Status::Ftol;
-      } else if (d.cwiseProduct(dx).stableNorm() < opts.ptol * static_cast<double>(dx.size())) {
+      } else if (step_norm < opts.ptol * static_cast<double>(dx.size())) {
         status = SolveResult::Status::Ptol;
       }
     }
