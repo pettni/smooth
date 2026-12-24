@@ -147,6 +147,8 @@ G Spline<K, G>::end() const
 template<int K, LieGroup G>
 void Spline<K, G>::make_local()
 {
+  const G offset = inverse(m_g0);
+  for (auto & endpoint : m_end_g) { endpoint = composition(offset, endpoint); }
   m_g0 = Identity<G>();
 }
 

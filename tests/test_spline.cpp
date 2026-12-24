@@ -115,6 +115,21 @@ TEST(Spline, FixedCubic)
   ASSERT_TRUE(vtest.isApprox(v2));
 }
 
+TEST(Spline, MakeLocal)
+{
+  using S = smooth::CubicSpline<smooth::SO3d>;
+  const auto start = smooth::SO3d::exp(Eigen::Vector3d(0.3, 0., 0.));
+  auto path = S::ConstantVelocity(Eigen::Vector3d::UnitY(), 1., start);
+  path += S::ConstantVelocity(Eigen::Vector3d::UnitZ());
+  const auto original = path;
+  path.make_local();
+
+  for (double t : {0., 0.5, 1., 1.5, 2., 3.}) {
+    EXPECT_TRUE((start * path(t)).isApprox(original(t)));
+  }
+  EXPECT_TRUE((start * path.end()).isApprox(original.end()));
+}
+
 TEST(Spline, Extend)
 {
   Eigen::Vector3d v1, v2;
