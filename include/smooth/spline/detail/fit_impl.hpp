@@ -116,10 +116,14 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
   // current inequality counter
   Eigen::Index M{0};
 
+  // The basis uses normalized time u = t / dt, so d^k p / du^k = dt^k d^k p / dt^k.
+  const auto first = std::ranges::begin(dt_r);
+  const auto last  = std::ranges::next(first, static_cast<std::ranges::range_difference_t<decltype(dt_r)>>(N) - 1);
+
   // curve beg derivative constraints
   for (auto i = 0u; i < ss.LeftDeg.size(); ++i) {
     for (auto j = 0u; j < K + 1; ++j) { A.insert(M, j) = U0tB(ss.LeftDeg[i], j); }
-    b(M++) = ss.left_values[i].x();
+    b(M++) = ss.left_values[i].x() * std::pow(*first, ss.LeftDeg[i]);
   }
 
   // interval beg + end value constraint
@@ -150,7 +154,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
     for (auto j = 0u; j < K + 1; ++j) {
       A.insert(M, static_cast<Eigen::Index>((K + 1) * (N - 1) + j)) = U1tB(ss.RghtDeg[i], j);
     }
-    b(M++) = ss.rght_values[i].x();
+    b(M++) = ss.rght_values[i].x() * std::pow(*last, ss.RghtDeg[i]);
   }
 
   A.prune(1e-9);  // there are typically a lot of zeros (depends on basis)..

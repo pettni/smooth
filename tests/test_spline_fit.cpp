@@ -61,6 +61,21 @@ TEST(SplineFit, Minimize)
   ASSERT_LE(alpha.norm(), 1e-8);
 }
 
+TEST(SplineFit, PhysicalBoundaryDerivatives)
+{
+  const std::vector<double> ts{0, 2, 5}, gs{0, 1, 4};
+  smooth::spline_specs::FixedDerCubic<double, 1, 2> spec;
+  spec.left_values[0].x() = 1.5;
+  spec.rght_values[0].x() = -2.;
+  const auto spline = smooth::fit_spline(ts, gs, spec);
+
+  smooth::Tangent<double> vel, acc;
+  spline(0., vel, acc);
+  EXPECT_NEAR(vel.x(), 1.5, 1e-12);
+  spline(5., vel, acc);
+  EXPECT_NEAR(acc.x(), -2., 1e-12);
+}
+
 TEST(SplineFit, Basic)
 {
   std::vector<double> ts{0, 1, 1.5, 2, 3, 4};
