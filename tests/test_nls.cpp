@@ -149,3 +149,32 @@ TEST(NLS, AnalyticSparse)
   ASSERT_TRUE(g2a.isApprox(g2c, 1e-5));
   ASSERT_TRUE(g3a.isApprox(g3c, 1e-5));
 }
+
+TEST(NLS, StationaryResiduals)
+{
+  smooth::MinimizeOptions opts;
+  const double initial_delta = opts.strat->get_delta();
+  double x = 0;
+  unsigned callbacks = 0;
+  auto cb = [&](double) { ++callbacks; };
+
+  for (double offset : {0., 1.}) {
+    auto f = [offset](double) { return Eigen::Vector2d(offset, 0.); };
+    const auto result = smooth::minimize<smooth::diff::Type::Numerical>(f, smooth::wrt(x), cb, opts);
+    EXPECT_EQ(result.status, offset == 0 ? smooth::SolveResult::Status::Ftol : smooth::SolveResult::Status::Ptol);
+    EXPECT_EQ(opts.strat->get_delta(), initial_delta);
+  }
+  EXPECT_EQ(callbacks, 2u);
+}
+
+TEST(NLS, RoundedPredictionDoesNotCommitTrial)
+{
+  // The constant residual dominates the norm, so the predicted reduction rounds to zero.
+  auto f = [](double x) { return Eigen::Vector2d(1e20, x); };
+  double x = 1;
+  smooth::MinimizeOptions opts;
+  opts.max_iter = 1;
+  const auto result = smooth::minimize<smooth::diff::Type::Numerical>(f, smooth::wrt(x), opts);
+  EXPECT_EQ(result.status, smooth::SolveResult::Status::MaxIters);
+  EXPECT_EQ(x, 1.);
+}
