@@ -166,13 +166,13 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
 
     // COST MATRIX P
 
-    // cost function is ∫ | p^{(D)} (t) |^2 dt,  t : 0 -> T,
-    // or (1 / T)^{2D - 1} ∫ | p^{(D)} (u) |^2 du,  u : 0 -> 1
+    // with q = SS::OptDeg the cost function is ∫ | p^{(q)} (t) |^2 dt,  t : 0 -> T,
+    // or (1 / T)^{2q - 1} ∫ | p^{(q)} (u) |^2 du,  u : 0 -> 1
     //
-    // p(u) = u^{(D)}^T B x, so p^{(D)} (u)^2 = x' B' u^{(D)}' u^{(D)} B x
+    // p(u) = u^{(q)}^T B x, so p^{(q)} (u)^2 = x' B' u^{(q)}' u^{(q)} B x
     //
-    // Let M = \int_{0}^1 u^{(D)} u^{(D)}' du   u : 0 -> 1, then the cost matrix P
-    // is (1 / T)^{2D - 1} * B' * M * B
+    // Let M = \int_{0}^1 u^{(q)} u^{(q)}' du   u : 0 -> 1, then the cost matrix P
+    // is (1 / T)^{2q - 1} * B' * M * B
 
     static constexpr auto Mmat                              = monomial_integral<K, SS::OptDeg, double>();
     static constexpr StaticMatrix<double, K + 1, K + 1> P_s = B_s.transpose() * Mmat * B_s;
@@ -196,7 +196,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
     H.reserve(H_pattern);
 
     for (const auto & [i, dt] : utils::zip(iota(0u), dt_r | take(int64_t(N)))) {
-      const double fac = std::pow(dt, 1 - 2 * int(D));
+      const double fac = std::pow(dt, 1 - 2 * SS::OptDeg);
       for (auto ki = 0u; ki != K + 1; ++ki) {
         for (auto kj = 0u; kj != K + 1; ++kj) {
           H.insert(i * (K + 1) + ki, i * (K + 1) + kj) = (ki == kj ? 1e-6 : 0.) + fac * P(ki, kj);
