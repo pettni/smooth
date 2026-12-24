@@ -52,12 +52,16 @@ Spline<2, double> reparameterize_spline(
     spline(sf, vel, acc);
 
     for (auto j = 0u; j < Dof<G>; ++j) {
-      if (vel(j) > eps) {
-        ret = std::min<double>(ret, std::sqrt(vel_max(j) / vel(j)));
-        ret = std::min<double>(ret, acc_max(j) / vel(j));
-      } else if (vel(j) < -eps) {
-        ret = std::min<double>(ret, std::sqrt(vel_min(j) / vel(j)));
-        ret = std::min<double>(ret, acc_min(j) / vel(j));
+      // With zero parameter acceleration the path derivatives are
+      // vel * s' and acc * (s')^2. Store every bound in squared speed.
+      if (std::abs(vel(j)) > eps) {
+        const double limit = (vel(j) > 0 ? vel_max(j) : vel_min(j)) / vel(j);
+        ret                = std::min(ret, limit * limit);
+      }
+      if (acc(j) > eps) {
+        ret = std::min<double>(ret, acc_max(j) / acc(j));
+      } else if (acc(j) < -eps) {
+        ret = std::min<double>(ret, acc_min(j) / acc(j));
       }
     }
     return ret;
