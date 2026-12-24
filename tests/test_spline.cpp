@@ -136,6 +136,28 @@ TEST(Spline, Extend)
   }
 }
 
+TEST(Spline, CropLaterSegments)
+{
+  using S = smooth::CubicSpline<double>;
+  const smooth::Tangent<double> v{1};
+  auto path = S::ConstantVelocity(v, 1, 10);
+  path += S::ConstantVelocity(v, 2);
+  path += S::ConstantVelocity(v, 3);
+
+  const auto part = path.crop(1.25, 4.5, false);
+  EXPECT_NEAR(part.end(), 14.5, 1e-12);
+  for (double t : {0., 0.25, 1.75, 2., 3.25}) {
+    smooth::Tangent<double> vel;
+    EXPECT_NEAR(part(t, vel), 11.25 + t, 1e-12);
+    EXPECT_NEAR(vel(0), 1., 1e-12);
+  }
+
+  const auto nested = part.crop(2., 3.);
+  EXPECT_NEAR(nested(0.5), 0.5, 1e-12);
+  EXPECT_NEAR(nested.end(), 1., 1e-12);
+  EXPECT_EQ(path.crop(1., 3.).size(), 1u);
+}
+
 TEST(Spline, CropSingle)
 {
   smooth::SO3d g;
@@ -233,13 +255,13 @@ TEST(Spline, CropMultiple)
   gt1 = c1(17., vt1);
   gt2 = c2(14., vt2);
   ASSERT_TRUE(gt1.isApprox(g_partial * gt2));
-  ASSERT_TRUE(vt1.isApprox(vt1));
+  ASSERT_TRUE(vt1.isApprox(vt2));
 
   auto c3a = c2.crop(4, 4);
   ASSERT_TRUE(c3a.empty());
 
   auto c3b = c2.crop(100, -4);
-  ASSERT_TRUE(c3a.empty());
+  ASSERT_TRUE(c3b.empty());
 }
 
 TEST(Spline, ExtendCropped)
