@@ -52,6 +52,21 @@ TEST(SplineFit, MinJerk6)
   ASSERT_NEAR(mon_coefs(6), 0, 1e-5);
 }
 
+TEST(SplineFit, UnconstrainedSegments)
+{
+  const std::vector<double> ts{0, 2, 3};
+  const std::vector<double> gs{3, 5, 1};
+  const auto constant = smooth::fit_spline(ts, gs, smooth::spline_specs::PiecewiseConstant<double>{});
+  const auto linear   = smooth::fit_spline(ts, gs, smooth::spline_specs::PiecewiseLinear<double>{});
+
+  EXPECT_DOUBLE_EQ(constant(1.), 3.);
+  EXPECT_DOUBLE_EQ(constant(2.), 5.);
+  EXPECT_DOUBLE_EQ(constant(2.5), 5.);
+  EXPECT_DOUBLE_EQ(linear(1.), 4.);
+  EXPECT_DOUBLE_EQ(linear(2.5), 3.);
+  EXPECT_DOUBLE_EQ(linear(3.), 1.);
+}
+
 TEST(SplineFit, Minimize)
 {
   const std::vector<double> dtvec{1, 3};
