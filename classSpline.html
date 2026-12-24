@@ -630,13 +630,13 @@ template&lt;int K, <a class="el" href="conceptLieGroup.html">LieGroup</a> G&gt; 
 <p>The resulting <a class="el" href="classSpline.html" title="Single-parameter Lie group-valued function.">Spline</a> \( y(t) \) defined on \( [0, t_b - t_a] \) is s.t.</p><ul>
 <li>If localize = true:   <p class="formulaDsp">
 \[
- y(t) = x(t_a)^{-1} \circ x(t - t_a)
+ y(t) = x(t_a)^{-1} \circ x(t + t_a)
 \]
 </p>
 </li>
 <li>If localize = false:   <p class="formulaDsp">
 \[
- y(t) = x(t - t_a)
+ y(t) = x(t + t_a)
 \]
 </p>
  </li>
