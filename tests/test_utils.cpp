@@ -289,3 +289,18 @@ TEST(Utils, AdjacentDrop)
   auto c_pw_view_drop = c_pw_view | std::views::drop(1);
   static_assert(std::ranges::range<decltype(c_pw_view_drop)>);
 }
+
+TEST(Utils, BinarySearchSkewed)
+{
+  std::vector<double> times(10000);
+  std::iota(times.begin(), times.end(), 0.);
+  times.push_back(9999.);
+  times.push_back(1e15);
+  int comparisons = 0;
+  const auto result = smooth::utils::binary_interval_search(times, 9999., [&](double a, double b) {
+    ++comparisons;
+    return a <=> b;
+  });
+  EXPECT_EQ(result, times.cend() - 2);
+  EXPECT_LT(comparisons, 32);
+}

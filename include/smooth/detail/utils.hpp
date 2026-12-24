@@ -38,38 +38,12 @@ namespace utils {
  */
 constexpr auto binary_interval_search(std::ranges::random_access_range auto && r, auto && t, auto && wo) noexcept
 {
-  using T  = std::decay_t<decltype(t)>;
-  using Rv = std::ranges::range_value_t<std::decay_t<decltype(r)>>;
-
-  auto left = std::ranges::cbegin(r);
-  auto rght = std::ranges::cend(r);
-
-  if (std::ranges::empty(r) || wo(*left, t) > 0) {
-    return rght;
-  } else if (wo(*(rght - 1), t) <= 0) {
-    return rght - 1;
-  }
-
-  auto pivot = left;
-
-  while (left + 1 < rght) {
-    double alpha = 0.5;
-    if constexpr (std::is_convertible_v<Rv, double> && std::is_convertible_v<T, double>) {
-      alpha = (static_cast<double>(t) - static_cast<double>(*left)) / static_cast<double>(*(rght - 1) - *left);
-    }
-    const auto dist = static_cast<double>(std::distance(left, rght - 1));
-    pivot           = std::ranges::next(left, static_cast<std::intptr_t>(alpha * dist), rght - 2);
-
-    if (wo(*next(pivot), t) <= 0) {
-      left = pivot + 1;
-    } else if (wo(*pivot, t) > 0) {
-      rght = pivot + 1;
-    } else {
-      break;
-    }
-  }
-
-  return pivot;
+  const auto first = std::ranges::cbegin(r);
+  const auto last  = std::ranges::cend(r);
+  const auto upper = std::upper_bound(first, last, t, [&](const auto & value, const auto & element) {
+    return wo(element, value) > 0;
+  });
+  return upper == first ? last : upper - 1;
 }
 
 /**
