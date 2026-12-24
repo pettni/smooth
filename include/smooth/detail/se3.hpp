@@ -8,7 +8,7 @@
 
 #include "../derivatives.hpp"
 #include "common.hpp"
-#include "so3.hpp"
+#include "se_k_3.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
 
@@ -40,131 +40,20 @@ SMOOTH_BEGIN_NAMESPACE
  * Tangent: -pi < Ωx Ωy Ωz <= pi
  */
 template<typename _Scalar>
-class SE3Impl
+class SE3Impl : public SE_K_3Impl<_Scalar, 1>
 {
 public:
-  using Scalar = _Scalar;
+  using Base = SE_K_3Impl<_Scalar, 1>;
+  using typename Base::Scalar;
+  using typename Base::GRefOut;
+  using typename Base::TRefIn;
+  using typename Base::THessRefOut;
 
-  static constexpr int RepSize        = 7;
-  static constexpr int Dim            = 4;
-  static constexpr int Dof            = 6;
-  static constexpr bool IsCommutative = false;
-
-  SMOOTH_DEFINE_REFS;
-
-  static void setIdentity(GRefOut g_out)
-  {
-    g_out.template head<6>().setZero();
-    g_out(6) = Scalar(1);
-  }
-
+  // Preserve the number and order of random draws for SE(3).
   static void setRandom(GRefOut g_out)
   {
     g_out.template head<3>().setRandom();
     SO3Impl<Scalar>::setRandom(g_out.template tail<4>());
-  }
-
-  static void matrix(GRefIn g_in, MRefOut m_out)
-  {
-    m_out.setIdentity();
-    SO3Impl<Scalar>::matrix(g_in.template tail<4>(), m_out.template topLeftCorner<3, 3>());
-    m_out.template topRightCorner<3, 1>() = g_in.template head<3>();
-  }
-
-  static void composition(GRefIn g_in1, GRefIn g_in2, GRefOut g_out)
-  {
-    SO3Impl<Scalar>::composition(g_in1.template tail<4>(), g_in2.template tail<4>(), g_out.template tail<4>());
-    Eigen::Matrix<Scalar, 3, 3> R1;
-    SO3Impl<Scalar>::matrix(g_in1.template tail<4>(), R1);
-    g_out.template head<3>().noalias() = R1 * g_in2.template head<3>() + g_in1.template head<3>();
-  }
-
-  static void inverse(GRefIn g_in, GRefOut g_out)
-  {
-    Eigen::Matrix<Scalar, 4, 1> so3inv;
-    SO3Impl<Scalar>::inverse(g_in.template tail<4>(), so3inv);
-
-    Eigen::Matrix<Scalar, 3, 3> Rinv;
-    SO3Impl<Scalar>::matrix(so3inv, Rinv);
-
-    g_out.template head<3>().noalias() = -Rinv * g_in.template head<3>();
-    g_out.template tail<4>()           = so3inv;
-  }
-
-  static void log(GRefIn g_in, TRefOut a_out)
-  {
-    using SO3TangentMap = Eigen::Matrix<Scalar, 3, 3>;
-
-    SO3Impl<Scalar>::log(g_in.template tail<4>(), a_out.template tail<3>());
-
-    SO3TangentMap M_dr_expinv, M_ad;
-    SO3Impl<Scalar>::dr_expinv(a_out.template tail<3>(), M_dr_expinv);
-    SO3Impl<Scalar>::ad(a_out.template tail<3>(), M_ad);
-    a_out.template head<3>().noalias() = (-M_ad + M_dr_expinv) * g_in.template head<3>();
-  }
-
-  static void Ad(GRefIn g_in, TMapRefOut A_out)
-  {
-    SO3Impl<Scalar>::matrix(g_in.template tail<4>(), A_out.template topLeftCorner<3, 3>());
-    SO3Impl<Scalar>::hat(g_in.template head<3>(), A_out.template topRightCorner<3, 3>());
-    A_out.template topRightCorner<3, 3>() *= A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomRightCorner<3, 3>() = A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomLeftCorner<3, 3>().setZero();
-  }
-
-  static void exp(TRefIn a_in, GRefOut g_out)
-  {
-    using SO3TangentMap = Eigen::Matrix<Scalar, 3, 3>;
-
-    SO3Impl<Scalar>::exp(a_in.template tail<3>(), g_out.template tail<4>());
-
-    SO3TangentMap M_dr_exp, M_Ad;
-    SO3Impl<Scalar>::dr_exp(a_in.template tail<3>(), M_dr_exp);
-    SO3Impl<Scalar>::Ad(g_out.template tail<4>(), M_Ad);
-
-    g_out.template head<3>().noalias() = M_Ad * M_dr_exp * a_in.template head<3>();
-  }
-
-  static void hat(TRefIn a_in, MRefOut A_out)
-  {
-    A_out.setZero();
-    SO3Impl<Scalar>::hat(a_in.template tail<3>(), A_out.template topLeftCorner<3, 3>());
-    A_out.template topRightCorner<3, 1>() = a_in.template head<3>();
-  }
-
-  static void vee(MRefIn A_in, TRefOut a_out)
-  {
-    SO3Impl<Scalar>::vee(A_in.template topLeftCorner<3, 3>(), a_out.template tail<3>());
-    a_out.template head<3>() = A_in.template topRightCorner<3, 1>();
-  }
-
-  static void ad(TRefIn a_in, TMapRefOut A_out)
-  {
-    SO3Impl<Scalar>::hat(a_in.template tail<3>(), A_out.template topLeftCorner<3, 3>());
-    SO3Impl<Scalar>::hat(a_in.template head<3>(), A_out.template topRightCorner<3, 3>());
-    A_out.template bottomRightCorner<3, 3>() = A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomLeftCorner<3, 3>().setZero();
-  }
-
-  static Eigen::Matrix<Scalar, 3, 3>
-  calculate_q(Eigen::Ref<const Eigen::Vector3<Scalar>> v, Eigen::Ref<const Eigen::Vector3<Scalar>> w)
-  {
-    using detail::sin_3, detail::cos_4, detail::sin_5;
-    const Scalar th2 = w.squaredNorm();
-
-    Eigen::Matrix<Scalar, 3, 3> V, W;
-    SO3Impl<Scalar>::hat(v, V);
-    SO3Impl<Scalar>::hat(w, W);
-
-    const Scalar vdw                     = v.dot(w);
-    const Eigen::Matrix<Scalar, 3, 3> WV = W * V, VW = V * W, WW = W * W;
-
-    // clang-format off
-    return Scalar(0.5) * V
-      + sin_3(th2) * (-WV - VW + vdw * W)
-      + cos_4(th2) * (W * WV + VW * W + vdw * (Scalar(3) * W - WW))
-      + sin_5(th2) * Scalar(3) * vdw * WW;
-    // clang-format on
   }
 
   static std::pair<Eigen::Matrix3<Scalar>, Eigen::Matrix<Scalar, 3, 18>> calculate_Q_dQ(TRefIn a)
@@ -285,24 +174,6 @@ public:
     }
 
     return {Q, dQ};
-  }
-
-  static void dr_exp(TRefIn a_in, TMapRefOut A_out)
-  {
-    SO3Impl<Scalar>::dr_exp(a_in.template tail<3>(), A_out.template topLeftCorner<3, 3>());
-    A_out.template topRightCorner<3, 3>()    = calculate_q(-a_in.template head<3>(), -a_in.template tail<3>());
-    A_out.template bottomRightCorner<3, 3>() = A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomLeftCorner<3, 3>().setZero();
-  }
-
-  static void dr_expinv(TRefIn a_in, TMapRefOut A_out)
-  {
-    SO3Impl<Scalar>::dr_expinv(a_in.template tail<3>(), A_out.template topLeftCorner<3, 3>());
-    A_out.template topRightCorner<3, 3>().noalias() = -A_out.template topLeftCorner<3, 3>()
-                                                    * calculate_q(-a_in.template head<3>(), -a_in.template tail<3>())
-                                                    * A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomRightCorner<3, 3>() = A_out.template topLeftCorner<3, 3>();
-    A_out.template bottomLeftCorner<3, 3>().setZero();
   }
 
   static void d2r_exp(TRefIn a_in, THessRefOut H_out)
