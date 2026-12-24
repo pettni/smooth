@@ -1,8 +1,8 @@
 <map id="include/smooth/spline/dubins.hpp" name="include/smooth/spline/dubins.hpp">
-<area shape="rect" id="Node000001" title="Generate Dubins curves as Spline." alt="" coords="881,5,1028,46"/>
+<area shape="rect" id="Node000001" title="Generate Dubins curves as Spline." alt="" coords="880,5,1028,46"/>
 <area shape="rect" id="Node000002" href="$se2_8hpp_source.html" title=" " alt="" coords="308,241,422,267"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="904,49,412,238,410,233,902,44"/>
-<area shape="rect" id="Node000012" href="$spline_8hpp.html" title="Piecewise polynomial splines on lie groups." alt="" coords="915,94,994,120"/>
+<area shape="rect" id="Node000012" href="$spline_8hpp.html" title="Piecewise polynomial splines on lie groups." alt="" coords="914,94,994,120"/>
 <area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="957,46,957,78,952,78,952,46"/>
 <area shape="rect" id="Node000027" title=" " alt="" coords="1018,94,1168,120"/>
 <area shape="poly" id="edge38_Node000001_Node000027" title=" " alt="" coords="990,44,1060,84,1057,88,987,49"/>
@@ -42,7 +42,7 @@
 <area shape="poly" id="edge24_Node000014_Node000018" title=" " alt="" coords="860,192,913,230,910,234,857,196"/>
 <area shape="rect" id="Node000019" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="1036,241,1155,267"/>
 <area shape="poly" id="edge26_Node000014_Node000019" title=" " alt="" coords="886,191,1039,234,1037,239,884,196"/>
-<area shape="rect" id="Node000021" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="649,241,793,267"/>
+<area shape="rect" id="Node000021" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="649,241,792,267"/>
 <area shape="poly" id="edge29_Node000014_Node000021" title=" " alt="" coords="823,196,756,235,753,231,820,192"/>
 <area shape="poly" id="edge20_Node000015_Node000003" title=" " alt="" coords="907,344,667,458,664,453,905,339"/>
 <area shape="rect" id="Node000016" title=" " alt="" coords="906,389,957,414"/>
@@ -58,7 +58,7 @@
 <area shape="poly" id="edge31_Node000021_Node000015" title=" " alt="" coords="757,265,882,307,880,312,756,270"/>
 <area shape="rect" id="Node000022" title=" " alt="" coords="766,315,830,341"/>
 <area shape="poly" id="edge30_Node000021_Node000022" title=" " alt="" coords="736,266,776,302,772,306,732,270"/>
-<area shape="rect" id="Node000023" title=" " alt="" coords="623,315,742,341"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="622,315,742,341"/>
 <area shape="poly" id="edge32_Node000021_Node000023" title=" " alt="" coords="717,268,698,302,694,300,712,266"/>
 <area shape="poly" id="edge35_Node000024_Node000003" title=" " alt="" coords="1230,268,1224,304,1217,324,1204,343,1166,369,1110,392,1042,412,966,430,810,456,684,471,684,466,810,450,965,424,1040,407,1108,387,1163,364,1200,339,1212,322,1219,302,1225,267"/>
 <area shape="poly" id="edge36_Node000024_Node000015" title=" " alt="" coords="1180,270,998,313,996,308,1179,264"/>

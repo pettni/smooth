@@ -1,7 +1,7 @@
 <map id="SO2&lt; _Scalar &gt;" name="SO2&lt; _Scalar &gt;">
-<area shape="rect" id="Node000001" title="Storage implementation of SO2 Lie group." alt="" coords="44,153,158,178"/>
-<area shape="rect" id="Node000002" href="$classSO2Base.html" title=" " alt="" coords="5,79,197,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,120,104,152,98,152,98,120"/>
-<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="16,5,186,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,46,104,79,98,79,98,46"/>
+<area shape="rect" id="Node000001" title="Storage implementation of SO2 Lie group." alt="" coords="44,168,158,193"/>
+<area shape="rect" id="Node000002" href="$classSO2Base.html" title=" " alt="" coords="5,94,197,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,135,104,167,98,167,98,135"/>
+<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title=" " alt="" coords="26,5,176,46"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,62,104,93,98,93,98,62"/>
 </map>

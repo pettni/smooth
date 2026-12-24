@@ -4,12 +4,12 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="635,49,538,90,536,85,633,44"/>
 <area shape="rect" id="Node000003" href="$common_8hpp_source.html" title=" " alt="" coords="938,175,1033,201"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="694,45,723,82,742,101,763,117,802,138,843,154,923,175,922,180,842,160,799,143,760,122,738,105,719,86,690,48"/>
-<area shape="rect" id="Node000010" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="549,94,699,120"/>
+<area shape="rect" id="Node000010" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="549,94,698,120"/>
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="668,48,643,83,639,79,664,45"/>
 <area shape="rect" id="Node000025" title=" " alt="" coords="773,94,925,120"/>
 <area shape="poly" id="edge34_Node000001_Node000025" title=" " alt="" coords="723,44,811,85,808,90,721,49"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="952,256,1018,282"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="988,201,988,240,983,240,983,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="988,201,988,240,982,240,982,201"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="868,477,953,503"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1005,199,1032,223,1054,255,1057,269,1054,283,1044,327,1032,362,1014,394,987,431,967,452,945,470,941,466,963,449,983,428,1010,391,1027,360,1039,326,1049,281,1052,269,1049,257,1028,226,1002,203"/>
 <area shape="rect" id="Node000006" href="$lie__group_8hpp.html" title=" " alt="" coords="762,330,926,356"/>
@@ -44,7 +44,7 @@
 <area shape="poly" id="edge18_Node000014_Node000006" title=" " alt="" coords="856,283,851,315,846,314,851,282"/>
 <area shape="poly" id="edge20_Node000015_Node000006" title=" " alt="" coords="683,280,797,322,795,327,681,285"/>
 <area shape="rect" id="Node000016" title=" " alt="" coords="571,330,727,356"/>
-<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="652,282,652,314,647,314,647,282"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="652,282,652,314,646,314,646,282"/>
 <area shape="poly" id="edge24_Node000017_Node000006" title=" " alt="" coords="554,280,770,324,769,329,553,285"/>
 <area shape="poly" id="edge25_Node000017_Node000012" title=" " alt="" coords="476,285,416,324,413,319,473,280"/>
 <area shape="rect" id="Node000018" title=" " alt="" coords="468,330,532,356"/>
@@ -54,7 +54,7 @@
 <area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="223,201,225,241,220,241,218,201"/>
 <area shape="rect" id="Node000021" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="55,256,174,282"/>
 <area shape="poly" id="edge29_Node000019_Node000021" title=" " alt="" coords="205,203,144,249,141,245,202,199"/>
-<area shape="rect" id="Node000022" title=" " alt="" coords="143,330,193,356"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="143,330,192,356"/>
 <area shape="poly" id="edge30_Node000021_Node000022" title=" " alt="" coords="125,281,152,316,148,319,121,284"/>
 <area shape="rect" id="Node000023" title=" " alt="" coords="5,330,120,356"/>
 <area shape="poly" id="edge31_Node000021_Node000023" title=" " alt="" coords="108,284,82,319,78,316,104,281"/>

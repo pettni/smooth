@@ -2,11 +2,11 @@
 <area shape="rect" id="Node000001" title="Various useful derivatives." alt="" coords="168,5,368,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="191,389,276,414"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,34,133,52,72,81,47,100,26,123,13,149,8,179,8,255,12,283,25,307,43,327,67,345,122,371,177,387,176,392,120,376,64,349,40,331,20,310,7,285,3,256,3,179,8,147,22,119,43,96,70,76,131,47,194,29"/>
-<area shape="rect" id="Node000003" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="216,87,320,112"/>
+<area shape="rect" id="Node000003" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="216,86,320,112"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="271,31,271,71,265,71,265,31"/>
 <area shape="rect" id="Node000014" title=" " alt="" coords="344,79,464,120"/>
 <area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="290,29,359,69,356,73,287,34"/>
-<area shape="rect" id="Node000004" href="$lie__group_8hpp.html" title=" " alt="" coords="224,241,379,267"/>
+<area shape="rect" id="Node000004" href="$lie__group_8hpp.html" title=" " alt="" coords="224,241,378,267"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="295,110,327,133,343,148,354,167,358,185,353,202,330,232,326,229,348,200,353,184,350,169,338,152,324,137,292,115"/>
 <area shape="rect" id="Node000008" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="196,168,340,193"/>
 <area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="271,113,271,152,265,152,265,113"/>
@@ -27,7 +27,7 @@
 <area shape="rect" id="Node000010" title=" " alt="" coords="43,241,200,267"/>
 <area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="116,193,120,226,115,226,111,194"/>
 <area shape="poly" id="edge16_Node000011_Node000004" title=" " alt="" coords="456,196,348,238,346,233,454,191"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="559,241,623,267"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="558,241,623,267"/>
 <area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="506,192,562,230,559,235,503,196"/>
 <area shape="rect" id="Node000013" title=" " alt="" coords="415,241,534,267"/>
 <area shape="poly" id="edge17_Node000011_Node000013" title=" " alt="" coords="487,194,482,226,477,225,482,193"/>
