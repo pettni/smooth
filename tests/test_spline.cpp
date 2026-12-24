@@ -13,6 +13,21 @@
 
 #include "adapted.hpp"
 
+TEST(Spline, ConstantVelocityDegree)
+{
+  const smooth::Tangent<double> v{2};
+  smooth::Tangent<double> vel;
+  const auto linear = smooth::Spline<1, double>::ConstantVelocity(v, 3., 1.);
+  EXPECT_NEAR(linear(1.5, vel), 4., 1e-12);
+  EXPECT_NEAR(vel(0), 2., 1e-12);
+  EXPECT_NEAR(linear.end(), 7., 1e-12);
+
+  const auto quartic = smooth::Spline<4, double>::ConstantVelocity(v, 3., 1.);
+  EXPECT_NEAR(quartic(1.5, vel), 4., 1e-12);
+  EXPECT_NEAR(vel(0), 2., 1e-12);
+  EXPECT_NEAR(quartic.end(), 7., 1e-12);
+}
+
 TEST(Spline, ConstantVelocity1)
 {
   Eigen::Vector3d v1 = Eigen::Vector3d::Random();
