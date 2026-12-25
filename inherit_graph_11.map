@@ -1,7 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,148,46"/>
-<area shape="rect" id="Node000001" href="$classC1Base.html" title=" " alt="" coords="196,13,367,38"/>
-<area shape="poly" id="edge17_Node000000_Node000001" title=" " alt="" coords="163,23,195,23,195,28,163,28"/>
-<area shape="rect" id="Node000002" href="$classC1.html" title="Storage implementation of C1 Lie group." alt="" coords="415,13,518,38"/>
-<area shape="poly" id="edge18_Node000001_Node000002" title=" " alt="" coords="383,23,414,23,414,28,383,28"/>
+<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,161,46"/>
+<area shape="rect" id="Node000001" href="$classBundleBase.html" title=" " alt="" coords="209,5,351,46"/>
+<area shape="poly" id="edge15_Node000000_Node000001" title=" " alt="" coords="176,23,209,23,209,28,176,28"/>
+<area shape="rect" id="Node000002" href="$classBundle.html" title="Storage implementation of Bundle lie group." alt="" coords="399,13,506,38"/>
+<area shape="poly" id="edge16_Node000001_Node000002" title=" " alt="" coords="367,23,398,23,398,28,367,28"/>
 </map>

@@ -1,7 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,189,46"/>
-<area shape="rect" id="Node000001" href="$classGalileiBase.html" title=" " alt="" coords="237,5,403,46"/>
-<area shape="poly" id="edge29_Node000000_Node000001" title=" " alt="" coords="204,23,236,23,236,28,204,28"/>
-<area shape="rect" id="Node000002" href="$classMap_3_01const_01Galilei_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of Galilei Lie group." alt="" coords="451,5,579,46"/>
-<area shape="poly" id="edge30_Node000001_Node000002" title=" " alt="" coords="419,23,450,23,450,28,419,28"/>
+<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,169,46"/>
+<area shape="rect" id="Node000001" href="$classC1Base.html" title=" " alt="" coords="217,5,363,46"/>
+<area shape="poly" id="edge27_Node000000_Node000001" title=" " alt="" coords="184,23,216,23,216,28,184,28"/>
+<area shape="rect" id="Node000002" href="$classMap_3_01const_01C1_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of C1 Lie group." alt="" coords="411,13,596,38"/>
+<area shape="poly" id="edge28_Node000001_Node000002" title=" " alt="" coords="378,23,410,23,410,28,378,28"/>
 </map>

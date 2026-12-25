@@ -1,7 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,154,46"/>
-<area shape="rect" id="Node000001" href="$classSO2Base.html" title=" " alt="" coords="202,5,360,46"/>
-<area shape="poly" id="edge49_Node000000_Node000001" title=" " alt="" coords="169,23,201,23,201,28,169,28"/>
-<area shape="rect" id="Node000002" href="$classMap_3_01SO2_3_01__Scalar_01_4_01_4.html" title="Memory mapping of SO2 Lie group." alt="" coords="408,13,568,38"/>
-<area shape="poly" id="edge50_Node000001_Node000002" title=" " alt="" coords="375,23,407,23,407,28,375,28"/>
+<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,188,46"/>
+<area shape="rect" id="Node000001" href="$classSE__K__3Base.html" title=" " alt="" coords="236,5,398,46"/>
+<area shape="poly" id="edge47_Node000000_Node000001" title=" " alt="" coords="203,23,235,23,235,28,203,28"/>
+<area shape="rect" id="Node000002" href="$classMap_3_01SE__K__3_3_01__Scalar_00_01__K_01_4_01_4.html" title="Memory mapping of SE_K_3 Lie group." alt="" coords="446,5,609,46"/>
+<area shape="poly" id="edge48_Node000001_Node000002" title=" " alt="" coords="414,23,445,23,445,28,414,28"/>
 </map>

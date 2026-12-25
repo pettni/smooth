@@ -29,7 +29,8 @@ var searchData=
   ['so3base_3c_20map_3c_20so3_3c_20_5fscalar_20_3e_20_3e_20_3e_26',['SO3Base&lt; Map&lt; SO3&lt; _Scalar &gt; &gt; &gt;',['../classSO3Base.html',1,'']]],
   ['so3base_3c_20so3_3c_20_5fscalar_20_3e_20_3e_27',['SO3Base&lt; SO3&lt; _Scalar &gt; &gt;',['../classSO3Base.html',1,'']]],
   ['solveresult_28',['SolveResult',['../structSolveResult.html',1,'']]],
-  ['spline_29',['Spline',['../classSpline.html',1,'']]],
-  ['staticmatrix_30',['StaticMatrix',['../structStaticMatrix.html',1,'']]],
-  ['submanifold_31',['SubManifold',['../classSubManifold.html',1,'']]]
+  ['sparsefactorization_29',['SparseFactorization',['../classdetail_1_1SparseFactorization.html',1,'detail']]],
+  ['spline_30',['Spline',['../classSpline.html',1,'']]],
+  ['staticmatrix_31',['StaticMatrix',['../structStaticMatrix.html',1,'']]],
+  ['submanifold_32',['SubManifold',['../classSubManifold.html',1,'']]]
 ];
