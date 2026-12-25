@@ -4,6 +4,7 @@
 
 #include <chrono>
 #include <memory>
+#include <optional>
 #include <utility>
 
 #include <Eigen/Sparse>
@@ -74,12 +75,29 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
   // execute callback on initial value
   std::apply(cb, x);
 
-  for (; iter < opts.max_iter && !status.has_value(); ++iter) {
-    // evaluate residuals and jacobian
-    const auto [r, J] = diff::dr<1, D>(f, x);
+  // Build the model in place to avoid copying sparse Jacobians.
+  struct Linearization
+  {
+    using Values = decltype(diff::dr<1, D>(f, x));
+    using Matrix = std::decay_t<std::tuple_element_t<1, Values>>;
 
-    using JType             = std::decay_t<decltype(J)>;
-    static constexpr auto N = JType::ColsAtCompileTime;
+    Values values;
+    double norm;
+    Eigen::Vector<double, Matrix::ColsAtCompileTime> scale;
+
+    Linearization(decltype((f)) fn, decltype((x)) point)
+        : values(diff::dr<1, D>(fn, point)), norm(std::get<0>(values).stableNorm()),
+          scale(colwise_norm(std::get<1>(values)).unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); }))
+    {}
+  };
+  std::optional<Linearization> model;
+
+  for (; iter < opts.max_iter && !status.has_value(); ++iter) {
+    // A rejected trial changes the trust region, but leaves the linearization point fixed.
+    if (!model) { model.emplace(f, x); }
+    const auto & [r, J] = model->values;
+    const auto & d      = model->scale;
+    const double r_n    = model->norm;
 
     if (opts.verbose && iter == 0) {
 #ifdef SMOOTH_HAS_FMT
@@ -90,15 +108,10 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
 #endif
     }
 
-    const double r_n = r.stableNorm();
     if (r_n == 0) {
       status = SolveResult::Status::Ftol;
       break;
     }
-
-    // diagonal scaling parameters
-    static constexpr auto clamper    = [](double el) { return std::clamp(el, 1e-6, 1e32); };
-    const Eigen::Vector<double, N> d = colwise_norm(J).unaryExpr(clamper);
 
     // trust region step
     const double Delta      = opts.strat->get_delta();
@@ -153,6 +166,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
 
     // step
     if (take_step) {
+      model.reset();
       x = xp;
 
       // execute callback on updated value
