@@ -26,7 +26,8 @@
   "buildPresets": [
     {
       "name": "default",
-      "configurePreset": "default"
+      "configurePreset": "default",
+      "configuration": "Release"
     },
     {
       "name": "debug",
@@ -38,6 +39,7 @@
     {
       "name": "default",
       "configurePreset": "default",
+      "configuration": "Release",
       "output": {
         "outputOnFailure": true
       },
