@@ -327,3 +327,20 @@ TEST(CSpline, BSplineAutodiff)
 }
 
 #endif
+
+TEST(CSpline, CommutativeIncrementJacobians)
+{
+  using G = Eigen::Vector2d;
+  const std::vector<G> increments{G{2., 3.}, G{-1., 4.}};
+  smooth::SplineJacobian<G, 1> vel, acc;
+  const auto value = smooth::cspline_eval_dg_dvs<2, G>(increments, Eigen::Matrix3d::Identity(), 0.5, vel, acc);
+
+  // The two basis weights are u and u squared.
+  const auto I = Eigen::Matrix2d::Identity();
+  EXPECT_TRUE(value.leftCols(2).isApprox(0.5 * I));
+  EXPECT_TRUE(value.rightCols(2).isApprox(0.25 * I));
+  EXPECT_TRUE(vel.leftCols(2).isApprox(I));
+  EXPECT_TRUE(vel.rightCols(2).isApprox(I));
+  EXPECT_TRUE(acc.leftCols(2).isZero());
+  EXPECT_TRUE(acc.rightCols(2).isApprox(2. * I));
+}
