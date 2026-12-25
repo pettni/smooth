@@ -269,7 +269,7 @@ public:
     constexpr decltype(auto) operator*() const
     {
       return [this]<std::size_t... Idx>(std::index_sequence<Idx...>) {
-        return std::tuple<std::ranges::range_reference_t<View>...>(std::get<Idx>(its_).operator*()...);
+        return std::tuple<std::ranges::range_reference_t<View>...>(*std::get<Idx>(its_)...);
       }(std::make_index_sequence<sizeof...(View)>{});
     }
 

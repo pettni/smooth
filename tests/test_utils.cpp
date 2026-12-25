@@ -304,3 +304,11 @@ TEST(Utils, BinarySearchSkewed)
   EXPECT_EQ(result, times.cend() - 2);
   EXPECT_LT(comparisons, 32);
 }
+
+TEST(Utils, ZipPointerIterators)
+{
+  std::array<int, 3> values{1, 2, 3};
+  const int offsets[]{4, 5};
+  for (auto [value, offset] : smooth::utils::zip(values, offsets)) { value += offset; }
+  EXPECT_EQ(values, (std::array<int, 3>{5, 7, 3}));
+}
