@@ -7,8 +7,10 @@
  * @brief Trust region algorithms for determining step size.
  */
 
+#include <algorithm>
 #include <optional>
 #include <utility>
+#include <vector>
 
 #include <Eigen/Cholesky>
 #include <Eigen/Sparse>
@@ -17,6 +19,77 @@
 #include "smooth/version.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
+
+namespace detail {
+
+// Keep symbolic state local to a single minimization. Equal dimensions and
+// nonzero counts alone do not guarantee the same elimination pattern.
+template<typename Scalar>
+class SparseFactorization
+{
+  using Matrix = Eigen::SparseMatrix<Scalar>;
+  Eigen::SimplicialLDLT<Matrix> ldlt;
+  std::vector<int> outer, inner;
+
+public:
+  const auto & compute(Matrix & H)
+  {
+    H.makeCompressed();
+    const auto * cols = H.outerIndexPtr();
+    const auto * rows = H.innerIndexPtr();
+    if (!std::equal(outer.begin(), outer.end(), cols, cols + H.outerSize() + 1) ||
+        !std::equal(inner.begin(), inner.end(), rows, rows + H.nonZeros())) {
+      ldlt.analyzePattern(H);
+      outer.assign(cols, cols + H.outerSize() + 1);
+      inner.assign(rows, rows + H.nonZeros());
+    }
+    ldlt.factorize(H);
+    return ldlt;
+  }
+};
+
+template<class J>
+using Factorization = std::conditional_t<
+  std::is_base_of_v<Eigen::SparseMatrixBase<J>, J>,
+  SparseFactorization<typename J::Scalar>,
+  Eigen::LDLT<Eigen::Matrix<typename J::Scalar, J::ColsAtCompileTime, J::ColsAtCompileTime>>>;
+
+template<typename D2, typename D3>
+auto solve_linear_ldlt_impl(
+  auto & factor,
+  const auto & J,
+  const Eigen::MatrixBase<D2> & d,
+  const Eigen::MatrixBase<D3> & r,
+  const double lambda,
+  std::optional<std::reference_wrapper<double>> dphi = {})
+  -> Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>
+{
+  using JType             = std::decay_t<decltype(J)>;
+  using Scalar            = typename JType::Scalar;
+  static constexpr auto N = JType::ColsAtCompileTime;  // num variables
+
+  static constexpr bool is_sparse = std::is_base_of_v<Eigen::SparseMatrixBase<JType>, JType>;
+
+  using Ht = std::
+    conditional_t<is_sparse, Eigen::SparseMatrix<typename JType::Scalar>, Eigen::Matrix<typename JType::Scalar, N, N>>;
+
+  Ht H = J.transpose() * J;
+  for (auto i = 0u; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
+
+  const auto & ldlt = factor.compute(H);
+  const Eigen::Vector<Scalar, N> x = ldlt.solve(-J.transpose() * r);
+
+  if (dphi.has_value()) {
+    const Eigen::Vector<Scalar, N> Dx  = -d.cwiseProduct(x);
+    const Eigen::Vector<Scalar, N> d_q = d.cwiseProduct(Dx);
+    const Eigen::Vector<Scalar, N> y   = ldlt.solve(d_q);
+    dphi->get()                        = -d.cwiseProduct(Dx.normalized()).dot(y);
+  }
+
+  return x;
+}
+
+}  // namespace detail
 
 /**
  * @brief Solve least-squares problem using LDL' decomposition.
@@ -53,32 +126,20 @@ auto solve_linear_ldlt(
   std::optional<std::reference_wrapper<double>> dphi = {})
   -> Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>
 {
-  using JType             = std::decay_t<decltype(J)>;
-  using Scalar            = typename JType::Scalar;
-  static constexpr auto N = JType::ColsAtCompileTime;  // num variables
-
-  static constexpr bool is_sparse = std::is_base_of_v<Eigen::SparseMatrixBase<JType>, JType>;
-
-  using Ht = std::
-    conditional_t<is_sparse, Eigen::SparseMatrix<typename JType::Scalar>, Eigen::Matrix<typename JType::Scalar, N, N>>;
-
-  using LDLTt = std::conditional_t<is_sparse, Eigen::SimplicialLDLT<Ht>, Eigen::LDLT<Ht>>;
-
-  Ht H = J.transpose() * J;
-  for (auto i = 0u; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
-
-  const LDLTt ldlt(H);
-  const Eigen::Vector<Scalar, N> x = ldlt.solve(-J.transpose() * r);
-
-  if (dphi.has_value()) {
-    const Eigen::Vector<Scalar, N> Dx  = -d.cwiseProduct(x);
-    const Eigen::Vector<Scalar, N> d_q = d.cwiseProduct(Dx);
-    const Eigen::Vector<Scalar, N> y   = ldlt.solve(d_q);
-    dphi->get()                        = -d.cwiseProduct(Dx.normalized()).dot(y);
-  }
-
-  return x;
+  detail::Factorization<std::decay_t<decltype(J)>> factor;
+  return detail::solve_linear_ldlt_impl(factor, J, d, r, lambda, dphi);
 }
+
+namespace detail {
+
+template<class J>
+auto trust_region_step(Factorization<J> & factor, const J & jac, const auto & d, const auto & r, double delta)
+{
+  const double lambda = 1. / delta;
+  return std::make_pair(solve_linear_ldlt_impl(factor, jac, d, r, lambda), lambda);
+}
+
+}  // namespace detail
 
 /**
  * @brief Approximately solve trust-region step determination problem.
@@ -133,11 +194,8 @@ auto solve_trust_region(
   const auto & J, const Eigen::MatrixBase<D2> & d, const Eigen::MatrixBase<D3> & r, const double Delta) -> std::
   pair<Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>, double>
 {
-  const double lambda = 1. / Delta;
-
-  const auto dx = solve_linear_ldlt(J, d, r, lambda);
-
-  return {dx, lambda};
+  detail::Factorization<std::decay_t<decltype(J)>> factor;
+  return detail::trust_region_step(factor, J, d, r, Delta);
 }
 
 SMOOTH_END_NAMESPACE

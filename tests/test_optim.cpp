@@ -43,3 +43,20 @@ TEST(TrustRegion, dphi)
     }
   }
 }
+
+TEST(TrustRegion, ReanalyzeChangedPattern)
+{
+  detail::Factorization<Eigen::SparseMatrix<double>> factor;
+  const Eigen::Vector3d d = Eigen::Vector3d::Ones();
+  const Eigen::Vector3d r(2., 1., -3.);
+  // Change values, then move a nonzero without changing the number of entries.
+  for (int column : {1, 1, 2, 1}) {
+    Eigen::Matrix3d J = Eigen::Matrix3d::Identity();
+    J(0, column) = 2. + column;
+    for (double delta : {1., 5.}) {
+      const Eigen::SparseMatrix<double> sparse = J.sparseView();
+      const auto [step, lambda] = detail::trust_region_step(factor, sparse, d, r, delta);
+      EXPECT_TRUE(step.isApprox(solve_linear_ldlt(J, d, r, lambda), 1e-12));
+    }
+  }
+}
