@@ -68,6 +68,9 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
   const auto t0                             = std::chrono::high_resolution_clock::now();
   auto iter                                 = 0u;
 
+  using Jacobian = std::decay_t<std::tuple_element_t<1, decltype(diff::dr<1, D>(f, x))>>;
+  detail::Factorization<Jacobian> factor;
+
   // execute callback on initial value
   std::apply(cb, x);
 
@@ -99,7 +102,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
 
     // trust region step
     const double Delta      = opts.strat->get_delta();
-    const auto [dx, lambda] = solve_trust_region(J, d, r, Delta);
+    const auto [dx, lambda] = detail::trust_region_step(factor, J, d, r, Delta);
 
     const double step_norm = d.cwiseProduct(dx).stableNorm();
     const double pred_red  = 1. - fpow<2>((r + J * dx).stableNorm() / r_n);
