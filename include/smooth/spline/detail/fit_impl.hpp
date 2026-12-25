@@ -348,10 +348,10 @@ struct fit_bspline_objective
       const double u      = (t - t0 - static_cast<double>(istar) * dt) / dt;
 
       // gcc 11.1 bug can't handle uint64_t
-      const auto g      = cspline_eval_gs<K>(var | drop(istar) | take(int64_t(K + 1)), M, u);
-      const auto dg_dgs = cspline_eval_dg_dgs<K>(var | drop(istar) | take(int64_t(K + 1)), M, u);
-
-      const Tangent<G> resi = rminus(g, gi);
+      const auto points = var | drop(istar) | take(int64_t(K + 1));
+      const auto [dg_dgs, product] =
+        cspline_jacobian_and_product<K, decltype(points) &, G>(points, M, u, {}, {});
+      const Tangent<G> resi = rminus(composition(points.front(), product), gi);
 
       const Eigen::Matrix<double, Dof<G>, Dof<G>> d_resi_vali          = dr_expinv<G>(resi);
       const Eigen::Matrix<double, Dof<G>, (K + 1) * Dof<G>> d_resi_pts = d_resi_vali * dg_dgs;

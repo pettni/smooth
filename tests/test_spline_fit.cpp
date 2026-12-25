@@ -126,6 +126,21 @@ TEST(SplineFit, Basic)
   ASSERT_TRUE(c(4.).isApprox(gs[4], 1e-6));
 }
 
+TEST(SplineFit, BsplineResidualJacobian)
+{
+  using G = smooth::SO3d;
+  std::vector<double> ts{0., 0.4, 1.2, 2.};
+  std::vector<G> gs{G::Random(), G::Random(), G::Random(), G::Random()};
+  smooth::detail::fit_bspline_objective<3, decltype(ts) &, decltype(gs) &> objective(ts, gs, 1.);
+  std::vector<G> points(static_cast<std::size_t>(objective.NumPts));
+  for (auto & g : points) { g = G::Random(); }
+
+  const auto [residual, numerical] =
+    smooth::diff::dr<1, smooth::diff::Type::Numerical>(objective, smooth::wrt(points));
+  EXPECT_TRUE(residual.isApprox(objective(points)));
+  EXPECT_TRUE(Eigen::MatrixXd(objective.jacobian(points)).isApprox(numerical, 1e-5));
+}
+
 TEST(SplineFit, Bspline)
 {
   std::vector<double> tt;
