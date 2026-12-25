@@ -327,12 +327,11 @@ struct fit_bspline_objective
   fit_bspline_objective(std::ranges::range auto && tsin, std::ranges::range auto && gsin, double dtin)
       : ts(std::forward<decltype(tsin)>(tsin)), gs(std::forward<decltype(gsin)>(gsin)), dt(dtin)
   {
-    const auto [rt0, rt1] = std::ranges::minmax(ts);
-
-    t0 = rt0;
-    t1 = rt1;
-
+    // Residuals use only paired samples. Use the same prefix for the knot domain.
     NumData = static_cast<Eigen::Index>(std::min(std::ranges::size(ts), std::ranges::size(gs)));
+    assert(NumData > 0 && dt > 0);
+    t0 = *std::ranges::begin(ts);
+    t1 = *std::ranges::next(std::ranges::begin(ts), NumData - 1);
     // The final sample needs K + 1 points starting at the same index used during evaluation.
     NumPts  = static_cast<Eigen::Index>(K + static_cast<Eigen::Index>((t1 - t0) / dt) + 1);
   }
@@ -412,9 +411,10 @@ auto fit_bspline(std::ranges::range auto && ts, std::ranges::range auto && gs, c
   // create initial guess
   auto t_iter = std::ranges::begin(ts);
   auto g_iter = std::ranges::begin(gs);
+  const auto t_end = t_iter + obj.NumData;
   for (auto i = 0u; i != obj.NumPts; ++i) {
     const double t_target = obj.t0 + (i - static_cast<double>(K - 1) / 2) * dt;
-    while (t_iter + 1 < std::ranges::end(ts) && std::abs(t_target - *(t_iter + 1)) < std::abs(t_target - *t_iter)) {
+    while (t_iter + 1 < t_end && std::abs(t_target - *(t_iter + 1)) < std::abs(t_target - *t_iter)) {
       ++t_iter;
       ++g_iter;
     }
