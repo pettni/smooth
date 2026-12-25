@@ -148,6 +148,10 @@ auto dr_numerical(auto && f, auto && x)
   }
 }
 
+// Internal objectives can share work between the value and Jacobian evaluations.
+struct LinearizeTag
+{};
+
 /// @brief Callable types that provide first-order derivative
 template<class F, class Wrt>
 concept diffable_order1 = requires(F && f, Wrt && wrt) {
@@ -201,7 +205,9 @@ auto dr(auto && f, auto && x)
   } else if constexpr (D == Type::Analytic) {
     // Analytic
 
-    if constexpr (K == 1) {
+    if constexpr (K == 1 && requires { linearize(detail::LinearizeTag{}, f, x); }) {
+      return linearize(detail::LinearizeTag{}, f, x);
+    } else if constexpr (K == 1) {
       return std::make_tuple(
         std::apply(f, x),
         std::apply(
