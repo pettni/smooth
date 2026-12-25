@@ -348,3 +348,22 @@ TEST(Differentiation, RestoreAfterException)
   EXPECT_THROW((diff::dr<2, diff::Type::Numerical>(nested, wrt(a))), std::runtime_error);
   EXPECT_EQ(a, 1.);
 }
+
+TEST(Differentiation, ReuseSinglePerturbations)
+{
+  Eigen::VectorXd x(2);
+  x << 2., -3.;
+  double y = 4.;
+  int calls = 0;
+  auto f = [&](const Eigen::VectorXd & v, double a) {
+    ++calls;
+    return v.squaredNorm() + a * v(1);
+  };
+  const auto [value, jac, hess] = diff::dr<2, diff::Type::Numerical>(f, wrt(x, y));
+  EXPECT_EQ(calls, 1 + 3 + 3 * 3);
+  EXPECT_EQ(value, 1.);
+  EXPECT_TRUE(jac.isApprox(Eigen::RowVector3d(4., -2., -3.), 1e-3));
+  Eigen::Matrix3d expected;
+  expected << 2., 0., 0., 0., 2., 1., 0., 1., 0.;
+  EXPECT_TRUE(hess.isApprox(expected, 1e-6));
+}

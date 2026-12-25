@@ -94,54 +94,55 @@ auto dr_numerical(auto && f, auto && x)
 
   if constexpr (K == 2) {
     const auto sqrteps = std::sqrt(eps);
-
     Eigen::Matrix<Scalar, Nx, std::min(Nx, Ny) == -1 ? -1 : Nx * Ny> H(nx, nx * ny);
 
-    Eigen::Index I0 = 0;
-    utils::static_for<NumArgs>([&](auto i0) {
-      auto & w0        = std::get<i0>(x_nc);
-      using W0         = std::decay_t<decltype(w0)>;
-      const auto nx_i0 = dof<W0>(w0);
-
-      Eigen::Index I1 = 0;
-      utils::static_for<NumArgs>([&](auto i1) {
-        auto & w1        = std::get<i1>(x_nc);
-        using W1         = std::decay_t<decltype(w1)>;
-        const auto nx_i1 = dof<W1>(w1);
-
-        for (auto k0 = 0; k0 != nx_i0; ++k0) {
-          Scalar eps0 = sqrteps;
-          if constexpr (std::is_base_of_v<Eigen::MatrixBase<W0>, W0>) {
-            eps0 *= abs(w0[k0]);
-            if (eps0 == 0.) { eps0 = sqrteps; }
-          }
-
-          const Result F10 = with_perturbation(w0, k0, eps0, [&] { return std::apply(f, x_nc); });
-
-          const Eigen::Matrix<Scalar, Ny, 1> d1 = rminus(F10, fval);
-
-          J.col(I0 + k0) = d1 / eps0;
-
-          for (auto k1 = 0; k1 < nx_i1; ++k1) {
-            Scalar eps1 = sqrteps;
-            if constexpr (std::is_base_of_v<Eigen::MatrixBase<W1>, W1>) {
-              eps1 *= abs(w1[k1]);
-              if (eps1 == 0.) { eps1 = sqrteps; }
-            }
-
-            // Apply k1 first. The order matters for non-commuting perturbations.
-            const auto d2 = with_perturbation(w1, k1, eps1, [&] {
-              const Result F01 = std::apply(f, x_nc);
-              const Result F11 = with_perturbation(w0, k0, eps0, [&] { return std::apply(f, x_nc); });
-              return ((rminus(F11, F01) - d1) / eps0 / eps1).eval();
-            });
-            for (auto j = 0u; j < ny; ++j) { H(I0 + k0, j * nx + I1 + k1) = d2(j); }
-          }
+    // Fix the step sizes at the original point before applying any perturbations.
+    Eigen::Vector<Scalar, Nx> steps(nx);
+    steps.setConstant(sqrteps);
+    Eigen::Index offset = 0;
+    utils::static_for<NumArgs>([&](auto i) {
+      const auto & w = std::get<i>(x_nc);
+      if constexpr (RnType<std::decay_t<decltype(w)>>) {
+        for (Eigen::Index j = 0; j < dof(w); ++j) {
+          const Scalar step = sqrteps * abs(w[j]);
+          if (step != 0) { steps(offset + j) = step; }
         }
-        I1 += nx_i1;
-      });
-      I0 += nx_i0;
+      }
+      offset += dof(w);
     });
+
+    // Evaluate each single perturbation once. Keep unscaled differences in J and H
+    // until all columns of J are available for the second difference.
+    Eigen::Index col = 0;
+    utils::static_for<NumArgs>([&](auto i1) {
+      auto & w1 = std::get<i1>(x_nc);
+      for (Eigen::Index k1 = 0; k1 < dof(w1); ++k1, ++col) {
+        with_perturbation(w1, k1, steps(col), [&] {
+          const Result F01 = std::apply(f, x_nc);
+          J.col(col)       = rminus(F01, fval);
+
+          // Preserve the perturbation order on non-commutative groups.
+          Eigen::Index row = 0;
+          utils::static_for<NumArgs>([&](auto i0) {
+            auto & w0 = std::get<i0>(x_nc);
+            for (Eigen::Index k0 = 0; k0 < dof(w0); ++k0, ++row) {
+              with_perturbation(w0, k0, steps(row), [&] {
+                const auto delta = rminus<Result>(std::apply(f, x_nc), F01);
+                for (Eigen::Index j = 0; j < ny; ++j) { H(row, j * nx + col) = delta(j); }
+              });
+            }
+          });
+        });
+      }
+    });
+
+    for (Eigen::Index j = 0; j < ny; ++j) {
+      for (Eigen::Index k = 0; k < nx; ++k) {
+        auto column = H.col(j * nx + k);
+        column = (column - J.row(j).transpose()).cwiseQuotient(steps) / steps(k);
+      }
+    }
+    J.array().rowwise() /= steps.transpose().array();
 
     return std::make_tuple(std::move(fval), std::move(J), std::move(H));
   }
