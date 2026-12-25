@@ -178,3 +178,33 @@ TEST(NLS, RoundedPredictionDoesNotCommitTrial)
   EXPECT_EQ(result.status, smooth::SolveResult::Status::MaxIters);
   EXPECT_EQ(x, 1.);
 }
+
+TEST(NLS, RetryAtSamePoint)
+{
+  struct Objective
+  {
+    int evaluations = 0, jacobians = 0;
+    Eigen::Vector2d operator()(const Eigen::Vector2d & x)
+    {
+      ++evaluations;
+      return x.array().square() - 2.;
+    }
+    Eigen::Matrix2d jacobian(const Eigen::Vector2d & x)
+    {
+      ++jacobians;
+      return (2. * x).asDiagonal();
+    }
+  } f;
+
+  // The initial Gauss-Newton step overshoots, forcing retries at the same point.
+  Eigen::Vector2d x = Eigen::Vector2d::Constant(0.01);
+  unsigned callbacks = 0;
+  const auto result = smooth::minimize<smooth::diff::Type::Analytic>(
+    f, smooth::wrt(x), [&](const auto &) { ++callbacks; }, smooth::MinimizeOptions{});
+
+  EXPECT_NE(result.status, smooth::SolveResult::Status::MaxIters);
+  EXPECT_TRUE(x.isApprox(Eigen::Vector2d::Constant(std::sqrt(2.)), 1e-6));
+  ASSERT_GT(result.iter, callbacks - 1);
+  EXPECT_EQ(f.jacobians, static_cast<int>(callbacks - 1));
+  EXPECT_EQ(f.evaluations, f.jacobians + static_cast<int>(result.iter));
+}
