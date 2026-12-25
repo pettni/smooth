@@ -151,6 +151,17 @@ TEST(SplineFit, Bspline)
   ASSERT_GE(spline.t_max(), 6);
 }
 
+TEST(SplineFit, BsplinePairedSamples)
+{
+  const std::vector<double> values{1., 2., 3., 4.};
+  std::vector<double> times{0., 1., 2., 3.};
+  const auto reference = smooth::fit_bspline<3>(times, values, 1.);
+  times.push_back(10.);
+  const auto fitted = smooth::fit_bspline<3>(times, values, 1.);
+  EXPECT_EQ(fitted.t_max(), reference.t_max());
+  EXPECT_EQ(fitted.ctrl_pts(), reference.ctrl_pts());
+}
+
 TEST(SplineFit, BsplineDecimalKnot)
 {
   const std::vector<double> ts{0, .1, .2, .3, .4, .5};
