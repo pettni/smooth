@@ -28,40 +28,13 @@ constexpr int splinespec_max_deriv()
   return ret;
 }
 
-template<SplineSpec T>
-struct splinespec_extract;
-
-template<template<LieGroup, int...> typename T, LieGroup G, int... Is>
-struct splinespec_extract<T<G, Is...>>
+// Each tangent coordinate has the same constraint and cost matrices. Solve all
+// right-hand sides together, with one column per coordinate.
+template<int Dim>
+Eigen::Matrix<double, -1, Dim> fit_spline_coefficients(
+  std::ranges::sized_range auto && dt_r, std::ranges::sized_range auto && dx_r, const SplineSpec auto & ss)
 {
-  using group = G;
-};
-
-template<SplineSpec T, LieGroup Gnew>
-struct splinespec_rebind;
-
-template<template<LieGroup, int...> typename T, LieGroup Gold, LieGroup Gnew, int... Is>
-struct splinespec_rebind<T<Gold, Is...>, Gnew>
-{
-  using type = T<Gnew, Is...>;
-};
-
-template<SplineSpec SS>
-auto splinespec_project(const SS & ss, const Eigen::Index k)
-{
-  using Scalar = Scalar<typename splinespec_extract<SS>::group>;
-
-  typename splinespec_rebind<SS, Scalar>::type ret;
-  for (auto i = 0u; i < ss.LeftDeg.size(); ++i) { ret.left_values[i] = ss.left_values[i].template segment<1>(k); }
-  for (auto i = 0u; i < ss.RghtDeg.size(); ++i) { ret.rght_values[i] = ss.rght_values[i].template segment<1>(k); }
-  return ret;
-}
-
-}  // namespace detail
-
-Eigen::VectorXd
-fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range auto && dx_r, const SplineSpec auto & ss)
-{
+  using Coefficients = Eigen::Matrix<double, -1, Dim>;
   using namespace std::views;
 
   using SS = std::decay_t<decltype(ss)>;
@@ -80,12 +53,12 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
   // Unconstrained constant and linear segments have known Bernstein coefficients.
   static constexpr bool unconstrained = SS::OptDeg < 0 && SS::LeftDeg.size() == 0 && SS::RghtDeg.size() == 0;
   if constexpr (unconstrained && K == 0 && SS::InnCnt == -1) {
-    return Eigen::VectorXd::Zero(static_cast<Eigen::Index>(N));
+    return Coefficients::Zero(static_cast<Eigen::Index>(N), Dim);
   } else if constexpr (unconstrained && K == 1 && SS::InnCnt == 0) {
-    Eigen::VectorXd coefficients = Eigen::VectorXd::Zero(2 * static_cast<Eigen::Index>(N));
+    Coefficients coefficients = Coefficients::Zero(2 * static_cast<Eigen::Index>(N), Dim);
     Eigen::Index i = 1;
     for (const auto & dx : dx_r | take(static_cast<std::ptrdiff_t>(N))) {
-      coefficients(i) = dx;
+      coefficients.row(i) = dx.transpose();
       i += 2;
     }
     return coefficients;
@@ -125,7 +98,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
   A_pattern.tail(K + 1).setConstant(1 + ss.RghtDeg.size() + (SS::InnCnt >= 0 ? 1 + SS::InnCnt : 0));
   A.reserve(A_pattern);
 
-  Eigen::VectorXd b = Eigen::VectorXd::Zero(N_eq);
+  Coefficients b = Coefficients::Zero(N_eq, Dim);
 
   // current inequality counter
   Eigen::Index M{0};
@@ -137,16 +110,16 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
   // curve beg derivative constraints
   for (auto i = 0u; i < ss.LeftDeg.size(); ++i) {
     for (auto j = 0u; j < K + 1; ++j) { A.insert(M, j) = U0tB(ss.LeftDeg[i], j); }
-    b(M++) = ss.left_values[i].x() * std::pow(*first, ss.LeftDeg[i]);
+    b.row(M++) = ss.left_values[i].template head<Dim>().transpose() * std::pow(*first, ss.LeftDeg[i]);
   }
 
   // interval beg + end value constraint
-  for (const auto & [i, dx] : utils::zip(iota(0u), dx_r)) {
+  for (const auto & [i, dx] : utils::zip(iota(0u, N), dx_r)) {
     for (auto j = 0u; j < K + 1; ++j) { A.insert(M, i * (K + 1) + j) = U0tB(0, j); }
-    b(M++) = 0;
+    ++M;
     if (SS::InnCnt >= 0) {
       for (auto j = 0u; j < K + 1; ++j) { A.insert(M, i * (K + 1) + j) = U1tB(0, j); }
-      b(M++) = dx;
+      b.row(M++) = dx.transpose();
     }
   }
 
@@ -159,7 +132,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
         A.insert(M, k * (K + 1) + j)       = U1tB(d, j) * fac1;
         A.insert(M, (k + 1) * (K + 1) + j) = -U0tB(d, j) * fac2;
       }
-      b(M++) = 0;
+      ++M;
     }
   }
 
@@ -168,7 +141,7 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
     for (auto j = 0u; j < K + 1; ++j) {
       A.insert(M, static_cast<Eigen::Index>((K + 1) * (N - 1) + j)) = U1tB(ss.RghtDeg[i], j);
     }
-    b(M++) = ss.rght_values[i].x() * std::pow(*last, ss.RghtDeg[i]);
+    b.row(M++) = ss.rght_values[i].template head<Dim>().transpose() * std::pow(*last, ss.RghtDeg[i]);
   }
 
   A.prune(1e-9);  // there are typically a lot of zeros (depends on basis)..
@@ -230,13 +203,22 @@ fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range au
 
     H.makeCompressed();
 
-    Eigen::VectorXd rhs(N_coef + N_eq);
-    rhs.head(N_coef).setZero();
-    rhs.tail(N_eq) = b;
+    Coefficients rhs(N_coef + N_eq, Dim);
+    rhs.topRows(N_coef).setZero();
+    rhs.bottomRows(N_eq) = b;
 
     const Eigen::SimplicialLDLT<decltype(H), Eigen::Lower> ldlt(H);
-    return ldlt.solve(rhs).head(N_coef);
+    return ldlt.solve(rhs).topRows(N_coef);
   }
+}
+
+}  // namespace detail
+
+Eigen::VectorXd
+fit_spline_1d(std::ranges::sized_range auto && dt_r, std::ranges::sized_range auto && dx_r, const SplineSpec auto & ss)
+{
+  auto displacements = dx_r | std::views::transform([](double dx) { return Eigen::Vector<double, 1>{dx}; });
+  return detail::fit_spline_coefficients<1>(dt_r, displacements, ss);
 }
 
 auto fit_spline(
@@ -260,12 +242,8 @@ auto fit_spline(
   auto dts = ts | utils::views::pairwise_transform(sub);
   auto dgs = gs | utils::views::pairwise_transform(sub_lie);
 
-  Eigen::Matrix<double, Dof<G>, -1> V(Dof<G>, (N - 1) * (K + 1));
-
-  for (auto k = 0u; k < Dof<G>; ++k) {
-    const auto ss_proj = detail::splinespec_project(ss, k);
-    V.row(k)           = fit_spline_1d(dts, dgs | transform([k](const auto & v) { return v(k); }), ss_proj);
-  }
+  const auto coefficients = detail::fit_spline_coefficients<Dof<G>>(dts, dgs, ss);
+  const auto V            = coefficients.transpose();
 
   Spline<K, G> ret;
   ret.reserve(N);

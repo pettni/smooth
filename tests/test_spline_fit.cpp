@@ -160,3 +160,31 @@ TEST(SplineFit, BsplineDecimalKnot)
   EXPECT_EQ(spline.ctrl_pts().size(), 9u);
   EXPECT_NEAR(spline(ts.back()), ts.back(), 1e-3);
 }
+
+TEST(SplineFit, VectorBoundaryConditions)
+{
+  const std::vector<double> ts{0, 2, 3};
+  const std::vector<Eigen::Vector2d> gs{{1, 2}, {3, -1}, {0, 4}};
+  smooth::spline_specs::FixedDerCubic<Eigen::Vector2d, 1> spec;
+  spec.left_values[0] << 1., -2.;
+  spec.rght_values[0] << -3., 4.;
+  const auto path = smooth::fit_spline(ts, gs, spec);
+
+  Eigen::Vector2d vel;
+  EXPECT_TRUE(path(0., vel).isApprox(gs.front()));
+  EXPECT_TRUE(vel.isApprox(spec.left_values[0]));
+  EXPECT_TRUE(path(2.).isApprox(gs[1]));
+  EXPECT_TRUE(path(3., vel).isApprox(gs.back()));
+  EXPECT_TRUE(vel.isApprox(spec.rght_values[0]));
+}
+
+TEST(SplineFit, VectorMinimumAcceleration)
+{
+  const std::vector<double> ts{0, 1, 3};
+  const std::vector<Eigen::Vector2d> gs{{0, 0}, {1, -2}, {1, 4}};
+  const auto path = smooth::fit_spline(ts, gs, smooth::spline_specs::MinDerivative<Eigen::Vector2d, 3, 2, 1>{});
+  Eigen::Vector2d vel;
+  EXPECT_TRUE(path(1., vel).isApprox(gs[1]));
+  EXPECT_NEAR(vel.x(), 2. / 3., 1e-5);
+  EXPECT_NEAR(vel.y(), -1. / 3., 1e-5);
+}
