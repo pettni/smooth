@@ -60,3 +60,12 @@ TEST(TrustRegion, ReanalyzeChangedPattern)
     }
   }
 }
+
+TEST(TrustRegion, ScalarStep)
+{
+  const Eigen::Vector2d J(3., 4.), r(1., 2.);
+  const Eigen::Vector<double, 1> d{2.};
+  const auto [dx, lambda] = solve_trust_region(J, d, r, 0.5);
+  EXPECT_EQ(lambda, 2.);
+  EXPECT_DOUBLE_EQ(dx(0), -11. / 33.);
+}

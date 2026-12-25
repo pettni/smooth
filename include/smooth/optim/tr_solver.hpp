@@ -8,6 +8,7 @@
  */
 
 #include <algorithm>
+#include <limits>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -54,18 +55,14 @@ using Factorization = std::conditional_t<
   SparseFactorization<typename J::Scalar>,
   Eigen::LDLT<Eigen::Matrix<typename J::Scalar, J::ColsAtCompileTime, J::ColsAtCompileTime>>>;
 
-template<typename D2, typename D3>
-auto solve_linear_ldlt_impl(
+template<typename D2>
+const auto & factor_normal_matrix(
   auto & factor,
   const auto & J,
   const Eigen::MatrixBase<D2> & d,
-  const Eigen::MatrixBase<D3> & r,
-  const double lambda,
-  std::optional<std::reference_wrapper<double>> dphi = {})
-  -> Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>
+  const double lambda)
 {
   using JType             = std::decay_t<decltype(J)>;
-  using Scalar            = typename JType::Scalar;
   static constexpr auto N = JType::ColsAtCompileTime;  // num variables
 
   static constexpr bool is_sparse = std::is_base_of_v<Eigen::SparseMatrixBase<JType>, JType>;
@@ -76,17 +73,7 @@ auto solve_linear_ldlt_impl(
   Ht H = J.transpose() * J;
   for (auto i = 0u; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
 
-  const auto & ldlt = factor.compute(H);
-  const Eigen::Vector<Scalar, N> x = ldlt.solve(-J.transpose() * r);
-
-  if (dphi.has_value()) {
-    const Eigen::Vector<Scalar, N> Dx  = -d.cwiseProduct(x);
-    const Eigen::Vector<Scalar, N> d_q = d.cwiseProduct(Dx);
-    const Eigen::Vector<Scalar, N> y   = ldlt.solve(d_q);
-    dphi->get()                        = -d.cwiseProduct(Dx.normalized()).dot(y);
-  }
-
-  return x;
+  return factor.compute(H);
 }
 
 }  // namespace detail
@@ -126,8 +113,22 @@ auto solve_linear_ldlt(
   std::optional<std::reference_wrapper<double>> dphi = {})
   -> Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>
 {
-  detail::Factorization<std::decay_t<decltype(J)>> factor;
-  return detail::solve_linear_ldlt_impl(factor, J, d, r, lambda, dphi);
+  using JType             = std::decay_t<decltype(J)>;
+  using Scalar            = typename JType::Scalar;
+  static constexpr auto N = JType::ColsAtCompileTime;  // num variables
+
+  detail::Factorization<JType> factor;
+  const auto & ldlt = detail::factor_normal_matrix(factor, J, d, lambda);
+  const Eigen::Vector<Scalar, N> x = ldlt.solve(-J.transpose() * r);
+
+  if (dphi.has_value()) {
+    const Eigen::Vector<Scalar, N> Dx  = -d.cwiseProduct(x);
+    const Eigen::Vector<Scalar, N> d_q = d.cwiseProduct(Dx);
+    const Eigen::Vector<Scalar, N> y   = ldlt.solve(d_q);
+    dphi->get()                        = -d.cwiseProduct(Dx.normalized()).dot(y);
+  }
+
+  return x;
 }
 
 namespace detail {
@@ -135,8 +136,18 @@ namespace detail {
 template<class J>
 auto trust_region_step(Factorization<J> & factor, const J & jac, const auto & d, const auto & r, double delta)
 {
+  using Scalar = typename J::Scalar;
   const double lambda = 1. / delta;
-  return std::make_pair(solve_linear_ldlt_impl(factor, jac, d, r, lambda), lambda);
+  Eigen::Vector<Scalar, J::ColsAtCompileTime> dx;
+  if constexpr (J::ColsAtCompileTime == 1 && std::is_floating_point_v<Scalar>) {
+    // A single parameter needs no pivoting. Match Eigen LDLT's zero-pivot threshold.
+    const Scalar pivot = jac.squaredNorm() + lambda * d(0) * d(0);
+    dx(0) = pivot > std::numeric_limits<Scalar>::min() ? -jac.col(0).dot(r) / pivot : Scalar(0);
+  } else {
+    const auto & ldlt = factor_normal_matrix(factor, jac, d, lambda);
+    dx = ldlt.solve(-jac.transpose() * r);
+  }
+  return std::make_pair(std::move(dx), lambda);
 }
 
 }  // namespace detail
