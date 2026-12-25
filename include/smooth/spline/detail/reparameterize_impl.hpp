@@ -69,6 +69,7 @@ Spline<2, double> reparameterize_spline(
 
   // REVERSE PASS WITH MINIMAL REPARAMETERIZATION ACCELERATION
 
+  lp2d::detail::Workspace work;
   for (const auto i : std::views::iota(0u, N) | std::views::reverse) {
     // i : N-1 -> 0 (inclusive)
     const double si = s0 + ds * i;
@@ -107,7 +108,7 @@ Spline<2, double> reparameterize_spline(
       ineq[1 + 2 * Dof<G> + j] = {-acc(j), -vel(j), -acc_min(j)};
     }
 
-    const auto [v2opt, aopt, status] = lp2d::solve(-1, 0, ineq);
+    const auto [v2opt, aopt, status] = lp2d::detail::solve_with_workspace(-1, 0, ineq, work);
 
     if (status == lp2d::Status::Optimal) {
       v2max(i) = v2opt;

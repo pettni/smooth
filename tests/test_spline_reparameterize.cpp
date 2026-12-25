@@ -6,6 +6,19 @@
 #include "smooth/spline/reparameterize.hpp"
 #include "smooth/spline/spline.hpp"
 
+TEST(Spline, ReuseLinearProgramWorkspace)
+{
+  lp2d::detail::Workspace work;
+  for (double bound : {1., 3., 0.5}) {
+    const std::array<std::array<double, 3>, 4> rows{{{1, 0, bound}, {-1, 0, 0}, {0, 1, 2}, {0, -1, 0}}};
+    const auto [x, y, status] = lp2d::detail::solve_with_workspace(-1, -1, rows, work);
+    ASSERT_EQ(status, lp2d::Status::Optimal);
+    EXPECT_NEAR(x, bound, 1e-12);
+    EXPECT_NEAR(y, 2., 1e-12);
+    EXPECT_EQ(lp2d::solve(-1, -1, rows), std::make_tuple(x, y, status));
+  }
+}
+
 TEST(Spline, Reparameterize)
 {
   smooth::CubicSpline<smooth::SE2d> c;

@@ -3,10 +3,12 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <numeric>
-#include <queue>
+#include <optional>
 #include <ranges>
 #include <tuple>
 #include <utility>
@@ -34,7 +36,16 @@ struct HalfPlane
   bool active{true};
 };
 
-inline std::tuple<Scalar, Scalar, Status> solve_impl(std::vector<HalfPlane> &);
+struct Workspace
+{
+  std::vector<HalfPlane> input;
+  std::vector<Scalar> intersections;
+};
+
+inline std::tuple<Scalar, Scalar, Status> solve_impl(std::vector<HalfPlane> &, std::vector<Scalar> &);
+
+template<std::ranges::range R>
+inline std::tuple<Scalar, Scalar, Status> solve_with_workspace(Scalar cx, Scalar cy, const R & rows, Workspace & work);
 
 }  // namespace detail
 
@@ -58,6 +69,15 @@ template<std::ranges::range R>
 inline std::tuple<Scalar, Scalar, Status> solve(Scalar cx, Scalar cy, const R & rows)
   requires(std::tuple_size_v<std::ranges::range_value_t<R>> == 3)
 {
+  detail::Workspace work;
+  return detail::solve_with_workspace(cx, cy, rows, work);
+}
+
+namespace detail {
+
+template<std::ranges::range R>
+inline std::tuple<Scalar, Scalar, Status> solve_with_workspace(Scalar cx, Scalar cy, const R & rows, Workspace & work)
+{
   const Scalar sqnorm = cx * cx + cy * cy;
 
   if (sqnorm < detail::eps) { return {0, 0, Status::Optimal}; }
@@ -70,7 +90,9 @@ inline std::tuple<Scalar, Scalar, Status> solve(Scalar cx, Scalar cy, const R & 
   const Scalar sP = -cx / sqnorm;
 
   // insert rotated halfplanes with unit vector norm 1
-  std::vector<detail::HalfPlane> input;
+  auto & input = work.input;
+  input.clear();
+  work.intersections.reserve(std::ranges::size(rows));
   input.reserve(std::ranges::size(rows));
   for (const auto [a, b, c] : rows) {
     const double ra = cP * a + sP * b;
@@ -94,7 +116,7 @@ inline std::tuple<Scalar, Scalar, Status> solve(Scalar cx, Scalar cy, const R & 
 
   for (auto & hp : input) { hp.c /= lambda; }
 
-  const auto [xt_opt, yt_opt, status] = solve_impl(input);
+  const auto [xt_opt, yt_opt, status] = solve_impl(input, work.intersections);
 
   // multiplication that returns 0 for 0 * inf (regular multiplication returns nan)
   const auto mul = [](Scalar a, Scalar b) { return std::abs(a) > detail::eps ? a * b : 0; };
@@ -110,8 +132,6 @@ inline std::tuple<Scalar, Scalar, Status> solve(Scalar cx, Scalar cy, const R & 
 ////////////////////////////////
 //////// IMPLEMENTATION ////////
 ////////////////////////////////
-
-namespace detail {
 
 // value and derivative
 using ValDer = std::tuple<Scalar, Scalar>;
@@ -180,21 +200,12 @@ inline const auto hfun = [](const std::ranges::range auto & hps, const Scalar x)
 };
 
 /// @brief Find candidate optimal point among halfplanes by considering pairwise intersections.
-inline std::optional<Scalar> find_candidate(std::vector<HalfPlane> & hps, Scalar a, Scalar b)
+inline std::optional<Scalar> find_candidate(
+  std::vector<HalfPlane> & hps, Scalar a, Scalar b, std::vector<Scalar> & intersections)
 {
   std::optional<typename std::vector<HalfPlane>::iterator> it1_store{};
 
-  // keep track of median using two priority queues
-  std::priority_queue<Scalar> small, large;
-  const auto addnum = [&small, &large](Scalar d) {
-    small.push(d);
-    large.push(-small.top());
-    small.pop();
-    while (small.size() < large.size()) {
-      small.push(-large.top());
-      large.pop();
-    }
-  };
+  intersections.clear();
 
   // INTERSECT LOWERS AMONGST THEMSELVES
 
@@ -214,7 +225,7 @@ inline std::optional<Scalar> find_candidate(std::vector<HalfPlane> & hps, Scalar
 
     if (isec.has_value()) {
       if (a + eps < *isec && *isec + eps < b) {
-        addnum(*isec);
+        intersections.push_back(*isec);
         it1_store = {};
       } else {                   // intersection outside--one is redundant
         if (a + eps >= *isec) {  // check for redundancy at a
@@ -272,7 +283,7 @@ inline std::optional<Scalar> find_candidate(std::vector<HalfPlane> & hps, Scalar
 
     if (isec.has_value()) {
       if (a + eps < *isec && *isec + eps < b) {
-        addnum(*isec);
+        intersections.push_back(*isec);
         it1_store = {};
       } else {                   // intersection outside--one is redundant
         if (a + eps >= *isec) {  // check for redundancy at a
@@ -311,18 +322,20 @@ inline std::optional<Scalar> find_candidate(std::vector<HalfPlane> & hps, Scalar
 
   // IF NO POINTS WERE FOUND AND THERE'S A SINGLE LOWER, INTERSECT IT WITH THE UPPERS
 
-  if (small.empty() && std::count_if(hps.cbegin(), hps.cend(), active_y_lower) == 1) {
+  if (intersections.empty() && std::count_if(hps.cbegin(), hps.cend(), active_y_lower) == 1) {
     const auto hp_l = *std::find_if(std::ranges::begin(hps), std::ranges::end(hps), active_y_lower);
     for (auto & hp_u : hps | std::views::filter(active_y_upper)) {
       const auto isec = intersection(hp_l, hp_u);
-      if (isec.has_value() && a + eps < *isec && *isec + eps < b) { addnum(*isec); }
+      if (isec.has_value() && a + eps < *isec && *isec + eps < b) { intersections.push_back(*isec); }
     }
   }
 
-  if (small.empty()) { return {}; }
+  if (intersections.empty()) { return {}; }
 
-  // return median element
-  return small.top();
+  // Select the lower median, matching the previous two-heap convention for even counts.
+  const auto middle = intersections.begin() + (std::ssize(intersections) - 1) / 2;
+  std::nth_element(intersections.begin(), middle, intersections.end());
+  return *middle;
 }
 
 /**
@@ -380,7 +393,7 @@ inline uint8_t check(const std::vector<HalfPlane> & hps, const Scalar x)
  *
  * If problem is infeasible y = inf is returned
  */
-inline std::tuple<Scalar, Scalar, Status> solve_impl(std::vector<HalfPlane> & hps)
+inline std::tuple<Scalar, Scalar, Status> solve_impl(std::vector<HalfPlane> & hps, std::vector<Scalar> & intersections)
 {
   // halfplanes that define a lower bound on x (independent of y)
   auto hps_x_lower =
@@ -408,7 +421,7 @@ inline std::tuple<Scalar, Scalar, Status> solve_impl(std::vector<HalfPlane> & hp
 
   // we remove at least one halfplane per iterations, so need at most N iterations
   for (auto iter = hps.size(); iter > 0; --iter) {
-    const auto x = find_candidate(hps, a, b);
+    const auto x = find_candidate(hps, a, b, intersections);
 
     // remove hps that were marked as not active
     hps.erase(std::remove_if(hps.begin(), hps.end(), [](const auto & hp) { return !hp.active; }), hps.end());
