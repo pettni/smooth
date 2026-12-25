@@ -69,3 +69,15 @@ TEST(TrustRegion, ScalarStep)
   EXPECT_EQ(lambda, 2.);
   EXPECT_DOUBLE_EQ(dx(0), -11. / 33.);
 }
+
+TEST(TrustRegion, DenseRectangularStep)
+{
+  Eigen::MatrixXd J = Eigen::MatrixXd::Random(83, 21);
+  J.col(5)          = J.col(3);
+  J.col(9).setZero();
+  const Eigen::VectorXd d = Eigen::VectorXd::LinSpaced(J.cols(), 0.5, 2.);
+  const Eigen::VectorXd r = Eigen::VectorXd::Random(J.rows());
+  const auto [dx, lambda] = solve_trust_region(J, d, r, 2.);
+  const Eigen::VectorXd gradient = J.transpose() * (J * dx + r) + lambda * d.cwiseAbs2().cwiseProduct(dx);
+  EXPECT_LT(gradient.norm(), 1e-10);
+}

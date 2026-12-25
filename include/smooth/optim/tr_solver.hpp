@@ -70,7 +70,14 @@ const auto & factor_normal_matrix(
   using Ht = std::
     conditional_t<is_sparse, Eigen::SparseMatrix<typename JType::Scalar>, Eigen::Matrix<typename JType::Scalar, N, N>>;
 
-  Ht H = J.transpose() * J;
+  Ht H;
+  if constexpr (!is_sparse && N == Eigen::Dynamic && std::is_floating_point_v<typename JType::Scalar>) {
+    // LDLT reads only the lower triangle. Keep Eigen's unrolled product for fixed sizes.
+    H.setZero(J.cols(), J.cols());
+    H.template selfadjointView<Eigen::Lower>().rankUpdate(J.transpose());
+  } else {
+    H = J.transpose() * J;
+  }
   for (auto i = 0u; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
 
   return factor.compute(H);
