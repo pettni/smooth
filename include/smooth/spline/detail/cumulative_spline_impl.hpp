@@ -148,9 +148,13 @@ G cspline_eval_gs(
   return composition(*std::ranges::begin(gs), cspline_eval_vs<K, G>(vs, Bcum, u, vel, acc, jer));
 }
 
+namespace detail {
+
+// The contribution from g0 requires the full product of exponentials.
+// Return it alongside the Jacobian so fitting can also recover the spline value.
 template<int K, std::ranges::sized_range R, LieGroup G>
   requires(K > 0)
-SplineJacobian<G, K> cspline_eval_dg_dgs(
+std::pair<SplineJacobian<G, K>, G> cspline_jacobian_and_product(
   R && gs,
   const MatrixType auto & Bcum,
   const Scalar<G> & u,
@@ -204,7 +208,21 @@ SplineJacobian<G, K> cspline_eval_dg_dgs(
   // g also depends on g0 directly (in addition to through v1)
   dg_dgs.template leftCols<Dof<G>>() += Ad(inverse(exp_series));
 
-  return dg_dgs;
+  return {std::move(dg_dgs), std::move(exp_series)};
+}
+
+}  // namespace detail
+
+template<int K, std::ranges::sized_range R, LieGroup G>
+  requires(K > 0)
+SplineJacobian<G, K> cspline_eval_dg_dgs(
+  R && gs,
+  const MatrixType auto & Bcum,
+  const Scalar<G> & u,
+  OptSplineJacobian<G, K> dvel_dgs,
+  OptSplineJacobian<G, K> dacc_dgs) noexcept
+{
+  return detail::cspline_jacobian_and_product<K, R, G>(std::forward<R>(gs), Bcum, u, dvel_dgs, dacc_dgs).first;
 }
 
 SMOOTH_END_NAMESPACE
