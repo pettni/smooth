@@ -334,8 +334,21 @@ struct fit_bspline_objective
     return ret;
   }
 
-  /// @brief Analytic Jacobian
+  // The analytic Jacobian already needs every residual for dr_expinv.
+  friend auto linearize(diff::detail::LinearizeTag, const fit_bspline_objective & obj, const auto & args)
+  {
+    Eigen::VectorXd residual(Dof<G> * obj.NumData);
+    auto J = obj.evaluate_jacobian(std::get<0>(args), &residual);
+    return std::make_tuple(std::move(residual), std::move(J));
+  }
+
   Eigen::SparseMatrix<double> jacobian(const std::vector<G> & var) const
+  {
+    return evaluate_jacobian(var, nullptr);
+  }
+
+private:
+  Eigen::SparseMatrix<double> evaluate_jacobian(const std::vector<G> & var, Eigen::VectorXd * residual) const
   {
     using namespace std::views;
 
@@ -352,6 +365,7 @@ struct fit_bspline_objective
       const auto [dg_dgs, product] =
         cspline_jacobian_and_product<K, decltype(points) &, G>(points, M, u, {}, {});
       const Tangent<G> resi = rminus(composition(points.front(), product), gi);
+      if (residual) { residual->segment<Dof<G>>(i * Dof<G>) = resi; }
 
       const Eigen::Matrix<double, Dof<G>, Dof<G>> d_resi_vali          = dr_expinv<G>(resi);
       const Eigen::Matrix<double, Dof<G>, (K + 1) * Dof<G>> d_resi_pts = d_resi_vali * dg_dgs;

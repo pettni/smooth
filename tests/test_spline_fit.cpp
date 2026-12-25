@@ -137,6 +137,10 @@ TEST(SplineFit, BsplineResidualJacobian)
 
   const auto [residual, numerical] =
     smooth::diff::dr<1, smooth::diff::Type::Numerical>(objective, smooth::wrt(points));
+  const auto [value, analytic] =
+    smooth::diff::dr<1, smooth::diff::Type::Analytic>(objective, smooth::wrt(points));
+  EXPECT_TRUE(value.isApprox(residual));
+  EXPECT_TRUE(analytic.isApprox(objective.jacobian(points)));
   EXPECT_TRUE(residual.isApprox(objective(points)));
   EXPECT_TRUE(Eigen::MatrixXd(objective.jacobian(points)).isApprox(numerical, 1e-5));
 }
