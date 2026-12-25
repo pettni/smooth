@@ -100,6 +100,21 @@ SplineJacobian<G, K - 1> cspline_eval_dg_dvs(
     dacc_dvs->setZero();
   }
 
+  if constexpr (IsCommutative<G>) {
+    // Each increment contributes its scalar basis weight times the identity.
+    for (int j = 1; j <= K; ++j) {
+      const auto offset = (j - 1) * Dof<G>;
+      dg_dvs.template middleCols<Dof<G>>(offset).diagonal().setConstant(uvec.dot(Bcum.col(j)));
+      if (dvel_dvs) {
+        dvel_dvs->template middleCols<Dof<G>>(offset).diagonal().setConstant(duvec.dot(Bcum.col(j)));
+      }
+      if (dacc_dvs) {
+        dacc_dvs->template middleCols<Dof<G>>(offset).diagonal().setConstant(d2uvec.dot(Bcum.col(j)));
+      }
+    }
+    return dg_dvs;
+  }
+
   for (const auto & [j, vj] : utils::zip(std::views::iota(1u), vs)) {
     const Scalar<G> Bj   = uvec.dot(Bcum.col(j));
     const Scalar<G> dBj  = duvec.dot(Bcum.col(j));
