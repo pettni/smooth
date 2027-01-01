@@ -51,6 +51,11 @@ auto dr_numerical(auto && f, auto && x)
   static_assert(Manifold<Result>, "f(x) is not a Manifold");
 
   const Scalar eps = std::sqrt(Eigen::NumTraits<Scalar>::epsilon());
+  // Purely relative steps vanish near zero when other terms dominate the result.
+  const auto step_scale = [](const auto & value) {
+    using std::abs;
+    return std::max(Scalar(1), Scalar(abs(value)));
+  };
 
   // arguments are modified below, so we create a copy of those that come in as const
   auto x_nc   = wrt_copy_if_const(std::forward<Wrt>(x));
@@ -78,9 +83,7 @@ auto dr_numerical(auto && f, auto && x)
       for (auto j = 0; j != nx_j; ++j) {
         Scalar eps_j = eps;
         if constexpr (std::is_base_of_v<Eigen::MatrixBase<W>, W>) {
-          // scale step size if we are in Rn
-          eps_j *= abs(w[j]);
-          if (eps_j == Scalar(0.)) { eps_j = eps; }
+          eps_j *= step_scale(w[j]);
         }
         with_perturbation(w, j, eps_j, [&] {
           J.col(I0 + j) = rminus<Result>(std::apply(f, x_nc), fval) / eps_j;
@@ -104,8 +107,7 @@ auto dr_numerical(auto && f, auto && x)
       const auto & w = std::get<i>(x_nc);
       if constexpr (RnType<std::decay_t<decltype(w)>>) {
         for (Eigen::Index j = 0; j < dof(w); ++j) {
-          const Scalar step = sqrteps * abs(w[j]);
-          if (step != 0) { steps(offset + j) = step; }
+          steps(offset + j) = sqrteps * step_scale(w[j]);
         }
       }
       offset += dof(w);

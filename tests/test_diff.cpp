@@ -367,3 +367,16 @@ TEST(Differentiation, ReuseSinglePerturbations)
   expected << 2., 0., 0., 0., 2., 1., 0., 1., 0.;
   EXPECT_TRUE(hess.isApprox(expected, 1e-6));
 }
+
+TEST(Differentiation, SmallCoordinatesWithOffset)
+{
+  Eigen::Vector2d x(1e-15, -1e-15);
+  auto f = [](const Eigen::Vector2d & v) { return 1. + v.x() + v.x() * v.y(); };
+  const auto [value, jac] = diff::dr<1, diff::Type::Numerical>(f, wrt(x));
+  const auto [value2, jac2, hess] = diff::dr<2, diff::Type::Numerical>(f, wrt(x));
+  EXPECT_EQ(value, value2);
+  EXPECT_NEAR(jac(0), 1., 1e-7);
+  EXPECT_NEAR(jac2(0), 1., 1e-7);
+  EXPECT_NEAR(hess(0, 1), 1., 1e-6);
+  EXPECT_NEAR(hess(1, 0), 1., 1e-6);
+}
