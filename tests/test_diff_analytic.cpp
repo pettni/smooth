@@ -70,3 +70,16 @@ TEST(DiffAnalytic, JointEvaluation)
   EXPECT_EQ(f.joint, 1);
   EXPECT_EQ(f.values, 1);
 }
+
+TEST(DiffAnalytic, FirstOrderOnly)
+{
+  struct Square
+  {
+    auto value_and_jacobian(double x) const { return std::make_pair(x * x, Eigen::Vector<double, 1>(2 * x)); }
+  };
+
+  double x = 3.;
+  const auto [value, J] = smooth::diff::dr<1, smooth::diff::Type::Analytic>(Square{}, smooth::wrt(x));
+  EXPECT_EQ(value, 9.);
+  EXPECT_EQ(J(0), 6.);
+}
