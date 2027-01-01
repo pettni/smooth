@@ -33,6 +33,9 @@ TEST(SubManifold, SO3plus)
 
   ASSERT_TRUE(m_p.isApprox(sm_p.m()));
 
+  const SubManifold<SO3d> free(x, x);
+  EXPECT_TRUE(smooth::rplus(free, alift).m().isApprox(m_p));
+
   const auto diff = smooth::rminus(sm_p, sm);
   ASSERT_TRUE(diff.isApprox(a));
 }
