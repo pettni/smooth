@@ -20,6 +20,7 @@
 #include "detail/math.hpp"
 #include "diff.hpp"
 #include "optim/linearization.hpp"
+#include "optim/residual_blocks.hpp"
 #include "optim/tr_strategy.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
@@ -207,8 +208,13 @@ template<diff::Type D, class F, class X, TrustRegionStrategy Strategy = CeresStr
 SolveResult minimize(F && f, X && x, auto && cb, const MinimizeOptionsFor<Strategy> & opts = {})
   requires(!detail::is_minimize_options<std::remove_cvref_t<decltype(cb)>>)
 {
-  using Model = detail::JacobianModel<D, std::remove_reference_t<F>, std::remove_reference_t<X>>;
-  return detail::minimize_impl<Model>(f, x, cb, opts);
+  if constexpr (detail::is_residual_blocks<std::remove_cvref_t<F>>) {
+    detail::ResidualObjective<D, F> objective{f};
+    return detail::minimize_impl<detail::BlockModel>(objective, x, cb, opts);
+  } else {
+    using Model = detail::JacobianModel<D, std::remove_reference_t<F>, std::remove_reference_t<X>>;
+    return detail::minimize_impl<Model>(f, x, cb, opts);
+  }
 }
 
 /// Solve using complete row groups supplied by the wrapped objective.

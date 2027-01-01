@@ -264,9 +264,30 @@ whether to accept the step. Configure its initial state with
 
 #### Block-structured least squares
 
-If each residual depends on only a few variables, you can supply local
-Jacobians without building a global one. Keep `operator()` for trial
-evaluations and implement `linearize` for the accepted state.
+Use `on` to select arguments by zero-based position in `wrt`. Each block
+receives its arguments in the listed order and can share variables with
+other blocks.
+
+```cpp
+#include <smooth/optim.hpp>
+
+auto prior = [](double a) { return a - 1.; };
+auto relative = [](double a, double b) { return b - a - 2.; };
+auto problem = smooth::residual_blocks(smooth::on<0>(prior), smooth::on<0, 1>(relative));
+
+double a = 0., b = 0.;
+smooth::minimize(problem, smooth::wrt(a, b));
+// a = 1, b = 3
+```
+
+`residual_blocks` stores the functors by value. Return a scalar or an Eigen
+column vector. Use the supplied arguments for the variables being optimized
+so trial evaluations use the candidate state. Each block selects its own
+default differentiation method. To use forward differences for every block,
+call `smooth::minimize<smooth::diff::Type::Numerical>(problem, smooth::wrt(a, b))`.
+
+To supply local Jacobians directly, keep `operator()` for trial evaluations
+and implement `linearize` for the accepted state.
 
 ```cpp
 #include <array>
