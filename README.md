@@ -1,7 +1,8 @@
 # Lie Theory for Robotics
 
-[![CI Build and Test][ci-shield]][ci-link]
-[![Code coverage][cov-shield]][cov-link]
+[![Docs][doc-shield]][doc-link]
+[![CI][ci-shield]][ci-link]
+[![Coverage][cov-shield]][cov-link]
 [![License][license-shield]][license-link]
 
 <img src="media/ode.png" width="300">  <img src="media/bspline.png" width="300">
@@ -285,17 +286,16 @@ features such as [concepts](https://en.cppreference.com/w/cpp/language/constrain
 
 
 <!-- MARKDOWN LINKS AND IMAGES -->
-[doc-link]: https://pettni.github.io/smooth
-
-[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth/build_and_test.yml?style=flat-square
-[ci-link]: https://github.com/pettni/smooth/actions/workflows/build_and_test.yml
-
-[cov-shield]: https://img.shields.io/codecov/c/gh/pettni/smooth/master?style=flat-square
-[cov-link]: https://codecov.io/gh/pettni/smooth
-
-[license-shield]: https://img.shields.io/github/license/pettni/smooth.svg?style=flat-square
-[license-link]: https://github.com/pettni/smooth/blob/master/LICENSE
 
 [manif-link]: https://github.com/artivis/manif/
 [manif-paper-link]: https://arxiv.org/abs/1812.01537
 [sophus-link]: https://github.com/strasdat/Sophus/
+
+[doc-shield]: https://img.shields.io/badge/docs-API-blue?style=flat-square
+[doc-link]: https://pettni.github.io/smooth/
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth/build_and_test.yml?branch=master&label=CI&style=flat-square
+[ci-link]: https://github.com/pettni/smooth/actions/workflows/build_and_test.yml
+[cov-shield]: https://img.shields.io/codecov/c/gh/pettni/smooth/master?style=flat-square
+[cov-link]: https://codecov.io/gh/pettni/smooth
+[license-shield]: https://img.shields.io/github/license/pettni/smooth?style=flat-square
+[license-link]: https://github.com/pettni/smooth/blob/master/LICENSE
