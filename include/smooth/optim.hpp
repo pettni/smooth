@@ -19,7 +19,7 @@
 
 #include "detail/math.hpp"
 #include "diff.hpp"
-#include "optim/tr_solver.hpp"
+#include "optim/linearization.hpp"
 #include "optim/tr_strategy.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
@@ -45,62 +45,30 @@ struct SolveResult
   std::chrono::nanoseconds time;
 };
 
-/**
- * @brief Find a minimum of the non-linear least-squares problem
- *
- * \f[
- *  \min_{x} \sum_i \| f(x)_i \|^2
- * \f]
- *
- * @tparam D differentiation method to use in solver (see diff::Type in diff.hpp)
- * @param f function to minimize
- * @param x reference tuple of arguments to f
- * @param cb callback cb: decltype(x) -> void to be called on each iteration
- * @param opts solver options
- *
- * All arguments in x as well as the return type \f$f(x)\f$ must satisfy
- * the Manifold concept.
- */
-template<diff::Type D>
-SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & opts = {})
-  requires(!std::is_same_v<std::decay_t<decltype(cb)>, MinimizeOptions>)
+namespace detail {
+
+template<class Model>
+SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions & opts)
 {
   std::optional<SolveResult::Status> status = {};
   const auto t0                             = std::chrono::high_resolution_clock::now();
   auto iter                                 = 0u;
+  typename Model::Workspace workspace;
+  std::optional<Model> model;
+  Eigen::Vector<double, Model::Cols> d;
 
-  using Jacobian = std::decay_t<std::tuple_element_t<1, decltype(diff::dr<1, D>(f, x))>>;
-  detail::NormalEquations<Jacobian> equations;
-  Eigen::Vector<double, Jacobian::ColsAtCompileTime> d;
-
-  // execute callback on initial value
   std::apply(cb, x);
-
-  // Build the model in place to avoid copying sparse Jacobians.
-  struct Linearization
-  {
-    using Values = decltype(diff::dr<1, D>(f, x));
-
-    Values values;
-    double norm;
-
-    Linearization(decltype((f)) fn, decltype((x)) point)
-        : values(diff::dr<1, D>(fn, point)), norm(std::get<0>(values).stableNorm())
-    {}
-  };
-  std::optional<Linearization> model;
 
   for (; iter < opts.max_iter && !status.has_value(); ++iter) {
     // A rejected trial changes the trust region, but leaves the linearization point fixed.
     const bool retry = model.has_value();
-    if (!retry) { model.emplace(f, x); }
-    const auto & [r, J] = model->values;
-    const double r_n    = model->norm;
+    if (!retry) { model.emplace(workspace, f, x); }
+    const double r_n = model->norm;
 
     if (opts.verbose && iter == 0) {
 #ifdef SMOOTH_HAS_FMT
       fmt::print("{0:x^69s}\n{1:x^69s}\n{0:x^69s}\n", "", "   NLS SOLVER   ");
-      fmt::print("Optimizing {} residuals in {} degrees of freedom\n", J.rows(), J.cols());
+      fmt::print("Optimizing {} residuals in {} degrees of freedom\n", model->rows(), model->cols());
 #else
       std::cout << "#define SMOOTH_HAS_FMT and link with fmt to see minimizer progress.\n";
 #endif
@@ -114,14 +82,14 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     // trust region step
     if (!retry) {
       // The diagonal of J'J already contains the squared column norms.
-      const auto & diagonal = equations.update(J, r);
-      d = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
+      const auto & diagonal = model->diagonal();
+      d                     = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
     }
     const double Delta = opts.strat->get_delta();
-    const auto dx      = equations.solve(d, 1. / Delta);
+    const auto dx      = model->solve(d, 1. / Delta);
 
     const double step_norm = d.cwiseProduct(dx).stableNorm();
-    const double pred_red  = 1. - fpow<2>((r + J * dx).stableNorm() / r_n);
+    const double pred_red  = model->prediction(dx);
     if (!(pred_red > 0)) {
       // A stationary model can round to zero reduction. Never commit this trial.
       if (step_norm == 0 || step_norm < opts.ptol * static_cast<double>(dx.size())) {
@@ -133,7 +101,7 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     }
 
     const auto xp         = wrt_rplus(x, dx);
-    const double actu_red = 1. - fpow<2>(std::apply(f, xp).stableNorm() / r_n);
+    const double actu_red = 1. - fpow<2>(Model::trial_norm(f, xp) / r_n);
     const double rho      = actu_red / pred_red;
     const bool take_step  = opts.strat->step_and_update(rho);
 
@@ -202,6 +170,41 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     .iter   = iter,
     .time   = std::chrono::high_resolution_clock::now() - t0,
   };
+}
+
+}  // namespace detail
+
+/**
+ * @brief Find a minimum of the non-linear least-squares problem
+ *
+ * \f[
+ *  \min_{x} \sum_i \| f(x)_i \|^2
+ * \f]
+ *
+ * @tparam D differentiation method to use in solver (see diff::Type in diff.hpp)
+ * @param f function to minimize
+ * @param x reference tuple of arguments to f
+ * @param cb callback cb: decltype(x) -> void to be called on each iteration
+ * @param opts solver options
+ *
+ * All arguments in x as well as the return type \f$f(x)\f$ must satisfy
+ * the Manifold concept.
+ */
+template<diff::Type D, class F, class X>
+SolveResult minimize(F && f, X && x, auto && cb, const MinimizeOptions & opts = {})
+  requires(!std::is_same_v<std::decay_t<decltype(cb)>, MinimizeOptions>)
+{
+  using Model = detail::JacobianModel<D, std::remove_reference_t<F>, std::remove_reference_t<X>>;
+  return detail::minimize_impl<Model>(f, x, cb, opts);
+}
+
+/// Solve using complete row groups supplied by the wrapped objective.
+template<diff::Type D, class F>
+SolveResult minimize(detail::BlockObjective<F> f, auto && x, auto && cb, const MinimizeOptions & opts = {})
+  requires(!std::is_same_v<std::decay_t<decltype(cb)>, MinimizeOptions>)
+{
+  static_assert(D == diff::Type::Default || D == diff::Type::Analytic, "Differentiate local blocks inside linearize()");
+  return detail::minimize_impl<detail::BlockModel>(f.function, x, cb, opts);
 }
 
 /**
