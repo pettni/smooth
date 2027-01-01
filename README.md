@@ -149,7 +149,8 @@ Both `Manifold` and `LieGroup` are defined via external type traits (`traits::ma
 Available for `Manifold` types, see diff.hpp.
 
 Supported techniques (see smooth::diff::Type):
-* Numerical derivatives (default)
+* Analytic derivatives via `value_and_jacobian`
+* Numerical derivatives
 * Automatic differentiation using [`autodiff`](https://autodiff.github.io) (must #include <smooth/compat/autodiff.hpp>)
 * Automatic differentiation using [Ceres 2.x](http://ceres-solver.org/) (must #include <smooth/compat/ceres.hpp>)
 
@@ -177,6 +178,30 @@ auto [fval, J] = smooth::diff::dr<1>(f, smooth::wrt(g1, g2));
 
 // Now J == [J1, J2]
 ```
+
+#### Analytic derivatives
+
+Implement `value_and_jacobian` with the same arguments as `operator()`.
+Return the value and its right Jacobian together so both can share intermediate results.
+For second derivatives, also provide `hessian`. The optimizer uses `operator()` alone for trial steps.
+
+```cpp
+struct Square
+{
+  double operator()(double x) const { return x * x; }
+
+  auto value_and_jacobian(double x) const
+  {
+    return std::make_tuple(x * x, Eigen::Matrix<double, 1, 1>(2 * x));
+  }
+};
+```
+
+To migrate an existing `jacobian` method, rename it to `value_and_jacobian` and
+return `std::make_tuple((*this)(x), J)` or compute both results in one pass.
+An objective with only the old method fails to compile with `Type::Analytic`.
+`Type::Default` falls back to the configured automatic differentiation backend
+or to numerical derivatives.
 
 ### Non-linear least squares optimization
 
