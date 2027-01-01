@@ -58,6 +58,25 @@ TEST(SubManifold, DynamicUpdates)
   EXPECT_TRUE(smooth::rplus(updated, -step).m().isApprox(x));
 }
 
+TEST(SubManifold, RepeatedFixedDimensions)
+{
+  const Eigen::Vector4d x(1., 2., 3., 4.);
+  const SubManifold<Eigen::Vector4d> point(x, x, Eigen::Vector3i(2, 0, 0));
+  ASSERT_EQ(point.dof(), 2);
+  EXPECT_EQ(point.fixed_dims(), Eigen::Vector2i(0, 2));
+
+  const Eigen::Vector2d step(5., -1.);
+  const auto moved = smooth::rplus(point, step);
+  EXPECT_EQ(moved.m(), Eigen::Vector4d(1., 7., 3., 3.));
+  EXPECT_EQ(smooth::rminus(moved, point), step);
+
+  const SubManifold<Eigen::Vector4d> fixed(x, x, Eigen::Vector4i(2, 0, 3, 1));
+  ASSERT_EQ(fixed.dof(), 0);
+  const Eigen::Vector<double, 0> empty;
+  EXPECT_EQ(smooth::rplus(fixed, empty).m(), x);
+  EXPECT_EQ(smooth::rminus(fixed, fixed).size(), 0);
+}
+
 TEST(SubManifold, TypeErasedTrial)
 {
   const SO3d x = SO3d::Identity();
