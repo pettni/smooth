@@ -229,7 +229,8 @@ Algorithms</h2>
 Tangent space differentiation</h3>
 <p>Available for <code><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></code> types, see <a class="el" href="diff_8hpp.html" title="Differentiation on Manifolds.">diff.hpp</a>.</p>
 <p>Supported techniques (see smooth::diff::Type):</p><ul>
-<li>Numerical derivatives (default)</li>
+<li>Analytic derivatives via <code>value_and_jacobian</code></li>
+<li>Numerical derivatives</li>
 <li>Automatic differentiation using <a href="https://autodiff.github.io"><code>autodiff</code></a> (must #include &lt;<a class="el" href="autodiff_8hpp.html" title="autodiff compatability header.">smooth/compat/autodiff.hpp</a>&gt;)</li>
 <li>Automatic differentiation using <a href="http://ceres-solver.org/">Ceres 2.x</a> (must #include &lt;<a class="el" href="ceres_8hpp.html" title="ceres compatability header.">smooth/compat/ceres.hpp</a>&gt;)</li>
 </ul>
@@ -255,7 +256,20 @@ Tangent space differentiation</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now J == [J1, J2]</span></div>
 <div class="ttc" id="adiff_8hpp_html"><div class="ttname"><a href="diff_8hpp.html">diff.hpp</a></div><div class="ttdoc">Differentiation on Manifolds.</div></div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h4><a class="anchor" id="autotoc_md10"></a>
+Analytic derivatives</h4>
+<p>Implement <code>value_and_jacobian</code> with the same arguments as <code>operator()</code>. Return the value and its right Jacobian together so both can share intermediate results. For second derivatives, also provide <code>hessian</code>. The optimizer uses <code>operator()</code> alone for trial steps.</p>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>Square</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">double</span> operator()(<span class="keywordtype">double</span> x)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> x * x; }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> value_and_jacobian(<span class="keywordtype">double</span> x)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">  </span>{</div>
+<div class="line">    <span class="keywordflow">return</span> std::make_tuple(x * x, Eigen::Matrix&lt;double, 1, 1&gt;(2 * x));</div>
+<div class="line">  }</div>
+<div class="line">};</div>
+</div><!-- fragment --><p>To migrate an existing <code>jacobian</code> method, rename it to <code>value_and_jacobian</code> and return <code>std::make_tuple((*this)(x), J)</code> or compute both results in one pass. An objective with only the old method fails to compile with <code>Type::Analytic</code>. <code>Type::Default</code> falls back to the configured automatic differentiation backend or to numerical derivatives.</p>
+<h3><a class="anchor" id="autotoc_md11"></a>
 Non-linear least squares optimization</h3>
 <p>Available for <code><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></code> types, see <a class="el" href="optim_8hpp_source.html">optim.hpp</a>.</p>
 <p>The minimize() function implements a Levenberg-Marquardt trust-region procedure to find a local minimum. All derivatives and computations are done in the tangent space as opposed to e.g. Ceres which uses derivatives w.r.t. the parameterization.</p>
@@ -277,15 +291,15 @@ Non-linear least squares optimization</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now g1 == g2.inverse()</span></div>
 <div class="ttc" id="amanifold_8hpp_html_aae2778b33d13e4a38977b17a19525726"><div class="ttname"><a href="manifold_8hpp.html#aae2778b33d13e4a38977b17a19525726">cast</a></div><div class="ttdeci">CastT&lt; NewScalar, M &gt; cast(const M &amp;m)</div><div class="ttdoc">Cast to different scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00154">manifold.hpp:154</a></div></div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md11"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md12"></a>
 Piecewise polynomial curve evaluation and fitting</h3>
 <p>Available for <code><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></code> types, see <a class="el" href="spline_8hpp.html" title="Piecewise polynomial splines on lie groups.">spline/spline.hpp</a>.</p>
 <p>These splines are piecewise defined via <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial">Bernstein polynomials</a> and pass through the control points. See examples/spline_fit.cpp for usage.</p>
-<h3><a class="anchor" id="autotoc_md12"></a>
+<h3><a class="anchor" id="autotoc_md13"></a>
 B-spline evaluation and fitting</h3>
 <p>Available for <code><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></code> types, see <a class="el" href="bspline_8hpp.html" title="B-splines on Lie groups.">spline/bspline.hpp</a>.</p>
 <p>The B-spline basis functions have local support, A B-spline generally does not pass through its control points. See examples/spline_fit.cpp and examples/bspline.cpp for usage.</p>
-<h1><a class="anchor" id="autotoc_md13"></a>
+<h1><a class="anchor" id="autotoc_md14"></a>
 Compatibility</h1>
 <p>Utility headers for interfacing with adjacent software are included.</p>
 <ul>
@@ -294,7 +308,7 @@ Compatibility</h1>
 <li><a class="el" href="odeint_8hpp.html" title="boost::odeint compatability header.">compat/odeint.hpp</a>: Numerical integration using <a href="https://www.boost.org/doc/libs/1_76_0/libs/numeric/odeint/doc/html/index.html"><code>boost::odeint</code></a></li>
 <li><a class="el" href="ros_8hpp.html" title="ROS message compatablity header.">compat/ros.hpp</a>: Memory mapping of <a href="https://www.ros.org/">ROS/ROS2</a> message types</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md14"></a>
+<h1><a class="anchor" id="autotoc_md15"></a>
 Related Projects</h1>
 <ul>
 <li><a href="https://pettni.github.io/smooth_feedback">smooth_feedback</a> utilizes <code>smooth</code> for control and estimation on Lie groups.</li>

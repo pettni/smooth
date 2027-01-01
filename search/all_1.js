@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['b_20spline_20evaluation_20and_20fitting_0',['B-spline evaluation and fitting',['../index.html#autotoc_md12',1,'']]],
+  ['b_20spline_20evaluation_20and_20fitting_0',['B-spline evaluation and fitting',['../index.html#autotoc_md13',1,'']]],
   ['base_3a_3aso3_1',['so3',['../classSE__K__3.html#ad965ea892a75253b6921396d589776f2',1,'SE_K_3']]],
   ['basis_2ehpp_2',['basis.hpp',['../basis_8hpp.html',1,'']]],
   ['bernstein_3',['Bernstein',['../basis_8hpp.html#ae6ab8d0444c30a84e466f27994bb6439a6b8e5e9520304bfdbf74fa045375911f',1,'basis.hpp']]],

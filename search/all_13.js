@@ -7,7 +7,7 @@ var searchData=
   ['tangentmap_4',['TangentMap',['../classLieGroupBase.html#aa254a149bcb967f91243fabb99133b51',1,'LieGroupBase::TangentMap'],['../manifold_8hpp.html#ae61056ce566c89d0de823f9bf39e60f7',1,'TangentMap:&#160;manifold.hpp']]],
   ['the_20api_5',['Explore the API',['../index.html#autotoc_md4',1,'']]],
   ['the_20library_6',['Using the library',['../index.html#autotoc_md5',1,'']]],
-  ['theory_7',['Theory',['../tr__solver_8hpp.html#autotoc_md23',1,'']]],
+  ['theory_7',['Theory',['../tr__solver_8hpp.html#autotoc_md24',1,'']]],
   ['theory_20for_20robotics_8',['Lie Theory for Robotics',['../index.html',1,'']]],
   ['tr_5fsolver_2ehpp_9',['tr_solver.hpp',['../tr__solver_8hpp.html',1,'']]],
   ['traits_10',['traits',['../classLieGroupBase.html#a23a0db9b7811818dc82e04f66066f789',1,'LieGroupBase']]],
