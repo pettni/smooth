@@ -96,18 +96,18 @@ $(function() {
 <li>Algebraic manipulation</li>
 <li>Automatic differentiation</li>
 <li>Interpolation (right figure shows a B-spline of order 5 on smooth::SO3, see <span class="tt">examples/bspline.cpp</span>)</li>
-<li>Numerical integration (left figure shows the solution of an ODE on <img src="https://latex.codecogs.com/png.latex?\mathbb{SO}(3)\times\mathbb{R}^3" alt="" class="inline"/>, see <span class="tt">examples/odeint.cpp</span>)</li>
+<li>Numerical integration (the left figure shows an ODE on \(\mathrm{SO}(3) \times \mathbb{R}^3\), see <span class="tt">examples/odeint.cpp</span>)</li>
 <li>Optimization</li>
 </ul>
 <p>The following common Lie groups are implemented:</p><ul>
-<li>smooth::SO2: two-dimensional rotations with complex number <img src="https://latex.codecogs.com/png.latex?\mathbb{C}(1)" alt="" class="inline"/> memory representation</li>
-<li>smooth::SO3: three-dimensional rotations with quaternion <img src="https://latex.codecogs.com/png.latex?\mathbb{S}^3" alt="" class="inline"/> memory representation</li>
+<li>smooth::SO2 represents two-dimensional rotations with unit complex numbers \(z \in \mathbb{C}\) satisfying \(|z| = 1\).</li>
+<li>smooth::SO3 represents three-dimensional rotations with unit quaternions on \(\mathbb{S}^3\).</li>
 <li>smooth::SE2: two-dimensional rigid motions</li>
 <li>smooth::SE3: three-dimensional rigid motions</li>
 <li>smooth::C1: complex numbers (excluding zero) under multiplication</li>
 <li>smooth::Galilei: the <a href="https://en.wikipedia.org/wiki/Galilean_transformation#Galilean_group">Galilean group</a>. It includes SE_2(3) as a special case.</li>
 <li>smooth::SE_K_3: generalization of <a class="el" href="classSE3.html" title="Storage implementation of SE3 Lie group.">SE3</a> with multiple translations</li>
-<li>A smooth::Bundle type to treat Lie group products <img src="https://latex.codecogs.com/png.latex?G&space;=&space;G_1&space;\times&space;\ldots&space;\times&space;G_n" alt="" class="inline"/> as a single Lie group. The <a class="el" href="classBundle.html" title="Storage implementation of Bundle lie group.">Bundle</a> type also supports regular Eigen vectors as <img src="https://latex.codecogs.com/png.latex?\mathbb{R}^n\cong\mathbb{T}(n)" alt="" class="inline"/> components</li>
+<li>smooth::Bundle treats a product \(G = G_1 \times \cdots \times G_n\) as a single Lie group. Eigen vectors can represent translation components \(\mathbb{R}^n \cong \mathrm{T}(n)\).</li>
 <li>Lie group interfaces for Eigen vectors and builtin scalars</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
@@ -224,7 +224,7 @@ Tangent space differentiation</h3>
 <li>Automatic differentiation using <a href="https://autodiff.github.io"><span class="tt">autodiff</span></a> (must #include &lt;<a class="el" href="autodiff_8hpp.html" title="autodiff compatability header.">smooth/compat/autodiff.hpp</a>&gt;)</li>
 <li>Automatic differentiation using <a href="http://ceres-solver.org/">Ceres 2.x</a> (must #include &lt;<a class="el" href="ceres_8hpp.html" title="ceres compatability header.">smooth/compat/ceres.hpp</a>&gt;)</li>
 </ul>
-<p>Example: calculate <img src="https://latex.codecogs.com/png.latex?\mathrm{d}^r&space;(\log(g_1&space;\circ&space;g_2))_{g_i}" alt="" class="inline"/> for i=1, 2</p>
+<p>Compute the right derivatives of \(\log(g_1 \circ g_2)\) with respect to \(g_1\) and \(g_2\).</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="diff_8hpp.html">smooth/diff.hpp</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;smooth/so3.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -264,7 +264,11 @@ Non-linear least squares optimization</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> types, see <a class="el" href="optim_8hpp_source.html">optim.hpp</a>.</p>
 <p>The minimize() function implements a Levenberg-Marquardt trust-region procedure to find a local minimum. All derivatives and computations are done in the tangent space as opposed to e.g. Ceres which uses derivatives w.r.t. the parameterization.</p>
 <p>A sparse solver is implemented, but it is currently only available when analytical derivatives are provided.</p>
-<p>Example: Calculate <img src="https://latex.codecogs.com/svg.image?\mathrm{argmin}_{g_1}&space;\|\log(g_1&space;\circ&space;g_2&space;)&space;\||" alt="" class="inline"/></p>
+<p>With \(g_2\) fixed, solve</p>
+<p class="formulaDsp">
+\[\underset{g_1}{\operatorname{argmin}} \lVert \log(g_1 \circ g_2) \rVert^2.
+\]
+</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;smooth/so3.hpp&gt;</span></div>
 <div class="line"> </div>
