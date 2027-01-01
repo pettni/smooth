@@ -265,7 +265,7 @@ CastT<S, G> Spline<K, G>::operator()(const S & t, OptTangent<CastT<S, G>> vel, O
         g0, inverse(cspline_eval_vs<K, G>(m_Vs[istar].colwise(), kMappedBasisFunction<K>, m_seg_T0[istar])));
     }
     const CastT<S, G> add = cspline_eval_vs<K, CastT<S, G>>(
-      m_Vs[istar].template cast<S>().colwise(), kMappedBasisFunction<K>.template cast<S>(), u, vel, acc);
+      m_Vs[istar].template cast<S>().eval().colwise(), kMappedBasisFunction<K>.template cast<S>(), u, vel, acc);
     if (vel.has_value()) { vel.value() *= S(Del / T); }
     if (acc.has_value()) { acc.value() *= S(Del * Del / (T * T)); }
     return composition(cast<S>(g0), add);
