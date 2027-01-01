@@ -1,0 +1,59 @@
+name: Weekly dependency updates
+
+on:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency: weekly-dependencies
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Resolve upstream revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/autodiff/autodiff/releases/latest --jq .tag_name)
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(gh api "repos/autodiff/autodiff/commits/$tag" --jq .sha)
+          [[ $sha =~ ^[a-f0-9]{40}$ ]]
+          echo "$sha" > cmake/autodiff.sha
+
+      - name: Open or refresh the review PR
+        id: pr
+        uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8.1.6
+        with:
+          base: master
+          branch: automation/update-autodiff
+          add-paths: cmake/autodiff.sha
+          title: Update the autodiff pin
+          commit-message: Update the autodiff pin
+          body: Weekly upstream check. Review the pinned revision and the CI result before merging.
+
+      # GITHUB_TOKEN pull_request events can require approval. Dispatch CI on the proposed head.
+      - name: Validate the proposed revision
+        if: >-
+          steps.pr.outputs.pull-request-number &&
+          steps.pr.outputs.pull-request-operation != 'closed' &&
+          (steps.pr.outputs.pull-request-operation != 'none' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
+          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq .object.sha)" = "$HEAD_SHA"
+          gh workflow run build_and_test.yml --ref "$BRANCH"
