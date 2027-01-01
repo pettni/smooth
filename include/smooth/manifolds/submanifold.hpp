@@ -26,21 +26,25 @@ public:
    * \[
    *      x \in M : x = x0 \oplus \sum_k \alpha_k e_{i_k},  \alpha_k \in R
    * \]
-   * where k are the "active" dimensions.
+   * where the indices i_k run over the free tangent dimensions.
    *
    * @param m0 reference point
    * @param m current value
-   * @param fixed_dims active dimensions
+   * @param fixed_dims tangent indices held fixed, in any order. Repeated indices count once.
    *
-   * @note Binary operations on SubManifold's require that both instance
-   *       have identical reference points and active dimensions.
+   * @note Binary operations require that both instances
+   *       have identical reference points and fixed dimensions.
    */
   SubManifold(const M & m0, const M & m, Eigen::Ref<const Eigen::VectorXi> fixed_dims = Eigen::VectorXi::Zero(0))
       : m_m0(m0), m_m(m), m_fixed_dims(fixed_dims)
   {
     [[maybe_unused]] const auto in_range_pred = [&](auto x) { return x >= 0 && x < ::smooth::dof(m_m0); };
     assert(std::ranges::all_of(fixed_dims, in_range_pred));
-    std::sort(m_fixed_dims.begin(), m_fixed_dims.end());
+    if (m_fixed_dims.size() > 1) {
+      std::sort(m_fixed_dims.begin(), m_fixed_dims.end());
+      const auto end = std::unique(m_fixed_dims.begin(), m_fixed_dims.end());
+      if (end != m_fixed_dims.end()) { m_fixed_dims.conservativeResize(end - m_fixed_dims.begin()); }
+    }
   }
 
   /**
@@ -54,7 +58,7 @@ public:
   /// @brief Access origin in embedded space
   const M & m0() const { return m_m0; }
 
-  /// @brief Access active dimensions
+  /// @brief Access sorted, unique fixed dimensions
   const Eigen::VectorXi & fixed_dims() const { return m_fixed_dims; }
 
   /// @brief Degrees of freedom
@@ -72,16 +76,7 @@ public:
     }
 
     Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m0));
-    for (auto i = 0, j = 0, k = 0; i < full.size(); ++i) {
-      // i: full range
-      // j: reduced range
-      // k: idx in fixed_dims
-      if (k >= m_fixed_dims.size() || i != m_fixed_dims(k)) {
-        full(i) = a(j++);
-      } else {
-        ++k;
-      }
-    }
+    for_each_free([&](Eigen::Index i, Eigen::Index j) { full(i) = a(j); });
     return SubManifold(*this, traits::man<M>::rplus(m_m, full));
   }
 
@@ -94,18 +89,8 @@ public:
     if (m_fixed_dims.size() == 0) { return traits::man<M>::rminus(m_m, other.m()); }
     const Tangent<M> full = traits::man<M>::rminus(m_m, other.m());
 
-    Eigen::Vector<typename traits::man<M>::Scalar, -1> ret;
-    ret.setZero(dof());
-    for (auto i = 0, j = 0, k = 0; i < full.size(); ++i) {
-      // i: full range
-      // j: reduced range
-      // k: idx in fixed_dims
-      if (k >= m_fixed_dims.size() || i != m_fixed_dims(k)) {
-        ret(j++) = full(i);
-      } else {
-        ++k;
-      }
-    }
+    Eigen::Vector<typename traits::man<M>::Scalar, -1> ret(dof());
+    for_each_free([&](Eigen::Index i, Eigen::Index j) { ret(j) = full(i); });
     return ret;
   }
 
@@ -113,6 +98,20 @@ private:
   M m_m0{};
   M m_m{};
   Eigen::VectorXi m_fixed_dims{};
+
+  // Map each free coordinate in the full tangent to its reduced index.
+  void for_each_free(auto visit) const
+  {
+    Eigen::Index fixed = 0;
+    const auto n       = ::smooth::dof(m_m0);
+    for (Eigen::Index i = 0; i < n; ++i) {
+      if (fixed < m_fixed_dims.size() && m_fixed_dims(fixed) == i) {
+        ++fixed;
+      } else {
+        visit(i, i - fixed);
+      }
+    }
+  }
 
   // An update keeps the origin and the already sorted constraints.
   SubManifold(const SubManifold & from, M && value)
