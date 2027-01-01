@@ -65,9 +65,10 @@ public:
   SubManifold<M> rplus(const Eigen::MatrixBase<Derived> & a) const
   {
     assert(dof() == a.size());
-    if (m_fixed_dims.size() == 0) {
-      // The input can have a smaller static size for constrained instances.
-      return SubManifold(*this, traits::man<M>::rplus(m_m, a.head(a.size())));
+    // A statically smaller tangent always needs to be expanded.
+    if constexpr (Dof<M> == Eigen::Dynamic || Derived::SizeAtCompileTime == Eigen::Dynamic ||
+                  Derived::SizeAtCompileTime == Dof<M>) {
+      if (m_fixed_dims.size() == 0) { return SubManifold(*this, traits::man<M>::rplus(m_m, a)); }
     }
 
     Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m0));
