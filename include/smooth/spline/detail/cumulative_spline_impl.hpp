@@ -9,235 +9,162 @@ SMOOTH_BEGIN_NAMESPACE
 template<int K, LieGroup G>
   requires(K > 0)
 G cspline_eval_vs(
-  std::ranges::sized_range auto && vs,
-  const MatrixType auto & Bcum,
-  Scalar<G> u,
-  OptTangent<G> vel,
-  OptTangent<G> acc,
-  OptTangent<G> jer) noexcept
+  std::ranges::sized_range auto && vs, const MatrixType auto & Bcum, Scalar<G> u, CSplineOutputs<G, K> out) noexcept
 {
   assert(std::ranges::size(vs) == K);
-  assert(Bcum.cols() == K + 1);
-  assert(Bcum.rows() == K + 1);
+  assert(Bcum.cols() == K + 1 && Bcum.rows() == K + 1);
 
-  assert(!acc.has_value() || vel.has_value());  // need vel for computation
-  assert(!jer.has_value() || acc.has_value());  // need acc for computation
+  auto & [vel, acc, jer, dg, dv, da] = out;
+  const auto n                       = dof(*std::ranges::begin(vs));
+  // The acceleration recurrence needs velocity derivatives even if the
+  // caller doesn't request them. Keep this workspace local to the product.
+  SplineJacobian<G, K - 1> scratch;
+  if constexpr (!IsCommutative<G>) {
+    if (da && !dv) {
+      scratch.resize(n, K * n);
+      dv = scratch;
+    }
+  }
+  G product           = Identity<G>(n);
+  const auto width    = Eigen::fix<Dof<G>>(static_cast<int>(n));
+  const bool need_acc = acc || jer || da;
+  const bool need_vel = vel || need_acc || dv;
+  const int order     = jer ? 3 : need_acc ? 2 : need_vel ? 1 : 0;
+  Eigen::Matrix<Scalar<G>, K + 1, 4> U;
+  for (int i = 0; i <= order; ++i) {
+    const auto row = monomial_derivative<K>(u, static_cast<std::size_t>(i));
+    U.col(i)       = Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>>(row[0].data());
+  }
 
-  const auto U = monomial_derivatives<K, 3, Scalar<G>>(u);
+  Tangent<G> v, a;
+  if (need_vel) { v.setZero(n); }
+  if (need_acc) { a.setZero(n); }
+  if (jer) { jer->setZero(); }
 
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> uvec(U[0].data());
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> duvec(U[1].data());
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> d2uvec(U[2].data());
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> d3uvec(U[3].data());
+  if constexpr (IsCommutative<G>) {
+    if (dg) { dg->setZero(); }
+    if (dv) { dv->setZero(); }
+    if (da) { da->setZero(); }
+  }
 
-  if (vel.has_value()) { vel.value().setZero(); }
-  if (acc.has_value()) { acc.value().setZero(); }
-  if (jer.has_value()) { jer.value().setZero(); }
+  for (const auto & [j, vj] : utils::zip(std::views::iota(1), vs)) {
+    const auto offset   = (j - 1) * n;
+    const Scalar<G> B   = U.col(0).dot(Bcum.col(j));
+    const Scalar<G> dB  = need_vel ? U.col(1).dot(Bcum.col(j)) : Scalar<G>(0);
+    const Scalar<G> ddB = need_acc ? U.col(2).dot(Bcum.col(j)) : Scalar<G>(0);
+    const Tangent<G> bv = B * vj;
+    const G factor      = ::smooth::exp<G>(bv);
+    product             = composition(product, factor);
 
-  G g = Identity<G>(dof(*std::ranges::cbegin(vs)));
+    if constexpr (IsCommutative<G>) {
+      if (dg) { dg->middleCols(offset, width).diagonal().setConstant(B); }
+      if (dv) { dv->middleCols(offset, width).diagonal().setConstant(dB); }
+      if (da) { da->middleCols(offset, width).diagonal().setConstant(ddB); }
+      if (vel) { v += dB * vj; }
+      if (acc) { a += ddB * vj; }
+      if (jer) { *jer += U.col(3).dot(Bcum.col(j)) * vj; }
+    } else {
+      // Transport previous columns and time derivatives into the new frame.
+      // In this frame the same right Jacobian D differentiates every transport.
+      if (offset > 0 && (dg || need_vel)) {
+        const auto A = Ad(inverse(factor));
+        for (Eigen::Index k = 0; k < offset; k += n) {
+          if (dg) { dg->middleCols(k, width).applyOnTheLeft(A); }
+          if (dv) { dv->middleCols(k, width).applyOnTheLeft(A); }
+          if (da) { da->middleCols(k, width).applyOnTheLeft(A); }
+        }
+        if (need_vel) { v.applyOnTheLeft(A); }
+        if (need_acc) { a.applyOnTheLeft(A); }
+        if (jer) { jer->applyOnTheLeft(A); }
+      }
 
-  for (const auto & [j, vj] : utils::zip(std::views::iota(1u), vs)) {
-    const Scalar<G> Bj = uvec.dot(Bcum.col(j));
-    const G exp_Bt_v   = ::smooth::exp<G>(Bj * vj);
-    g                  = composition(g, exp_Bt_v);
-    if (vel.has_value()) {
-      const Scalar<G> dBj = duvec.dot(Bcum.col(j));
-      const auto Adj      = Ad(inverse(exp_Bt_v));
-      vel.value().applyOnTheLeft(Adj);
-      vel.value().noalias() += dBj * vj;
-      if (acc.has_value()) {
-        const Scalar<G> d2Bj            = d2uvec.dot(Bcum.col(j));
-        const Tangent<G> vel_bracket_vj = ad<G>(vel.value()) * vj;
-        acc.value().applyOnTheLeft(Adj);
-        acc.value().noalias() += dBj * vel_bracket_vj;
-        acc.value().noalias() += d2Bj * vj;
-        if (jer.has_value()) {
-          const Scalar<G> d3Bj = d3uvec.dot(Bcum.col(j));
-          jer.value().applyOnTheLeft(Adj);
-          jer.value().noalias() += 2 * dBj * ad<G>(acc.value()) * vj;
-          jer.value().noalias() -= dBj * dBj * ad<G>(vel_bracket_vj) * vj;
-          jer.value().noalias() += d2Bj * vel_bracket_vj;
-          jer.value().noalias() += d3Bj * vj;
+      if (dg || dv) {
+        const TangentMap<G> D = B * dr_exp<G>(bv);
+        if (dg) { dg->middleCols(offset, width) = D; }
+        if (dv) {
+          auto V      = dv->middleCols(offset, width);
+          V.noalias() = ad<G>(v) * D;
+
+          // Differentiate [v, vj] before adding dB*vj to v. Its bracket
+          // with vj vanishes, so the diagonal update to V also comes last.
+          if (da) {
+            auto H      = da->middleCols(offset, width);
+            H.noalias() = ad<G>(a) * D;
+            H += dB * ad<G>(v);
+            H.diagonal().array() += ddB;
+            const TangentMap<G> bracket = dB * ad<G>(vj);
+            for (Eigen::Index k = 0; k <= offset; k += n) {
+              da->middleCols(k, width).noalias() -= bracket * dv->middleCols(k, width);
+            }
+          }
+          V.diagonal().array() += dB;
+        }
+      }
+      if (need_vel) { v += dB * vj; }
+      if (need_acc) {
+        const Tangent<G> bracket = ad<G>(v) * vj;
+        a += dB * bracket + ddB * vj;
+        if (jer) {
+          jer->noalias() += 2 * dB * ad<G>(a) * vj;
+          jer->noalias() -= dB * dB * ad<G>(bracket) * vj;
+          *jer += ddB * bracket + U.col(3).dot(Bcum.col(j)) * vj;
         }
       }
     }
   }
-
-  return g;
-}
-
-template<int K, LieGroup G>
-  requires(K > 0)
-SplineJacobian<G, K - 1> cspline_eval_dg_dvs(
-  std::ranges::sized_range auto && vs,
-  const MatrixType auto & Bcum,
-  const Scalar<G> & u,
-  OptSplineJacobian<G, K - 1> dvel_dvs,
-  OptSplineJacobian<G, K - 1> dacc_dvs) noexcept
-{
-  assert(std::ranges::size(vs) == K);
-  assert(Bcum.cols() == K + 1);
-  assert(Bcum.rows() == K + 1);
-
-  assert(!dacc_dvs.has_value() || dvel_dvs.has_value());  // need vel for computation
-
-  const auto U = monomial_derivatives<K, 2, Scalar<G>>(u);
-
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> uvec(U[0].data());
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> duvec(U[1].data());
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> d2uvec(U[2].data());
-
-  // derivatives w.r.t. vs
-  Eigen::Matrix<Scalar<G>, Dof<G>, Dof<G> * K> dg_dvs;
-  dg_dvs.setZero();
-  Eigen::Vector<Scalar<G>, Dof<G>> vel, acc;
-  if (dvel_dvs.has_value()) {
-    vel.setZero();
-    dvel_dvs->setZero();
-  }
-  if (dacc_dvs.has_value()) {
-    acc.setZero();
-    dacc_dvs->setZero();
-  }
-
-  if constexpr (IsCommutative<G>) {
-    // Each increment contributes its scalar basis weight times the identity.
-    for (int j = 1; j <= K; ++j) {
-      const auto offset = (j - 1) * Dof<G>;
-      dg_dvs.template middleCols<Dof<G>>(offset).diagonal().setConstant(uvec.dot(Bcum.col(j)));
-      if (dvel_dvs) {
-        dvel_dvs->template middleCols<Dof<G>>(offset).diagonal().setConstant(duvec.dot(Bcum.col(j)));
-      }
-      if (dacc_dvs) {
-        dacc_dvs->template middleCols<Dof<G>>(offset).diagonal().setConstant(d2uvec.dot(Bcum.col(j)));
-      }
-    }
-    return dg_dvs;
-  }
-
-  for (const auto & [j, vj] : utils::zip(std::views::iota(1u), vs)) {
-    const Scalar<G> Bj   = uvec.dot(Bcum.col(j));
-    const Scalar<G> dBj  = duvec.dot(Bcum.col(j));
-    const Scalar<G> d2Bj = d2uvec.dot(Bcum.col(j));
-
-    const TangentMap<G> Adj   = Ad(::smooth::exp<G>(-Bj * vj));
-    const TangentMap<G> DrExp = dr_exp<G>(-Bj * vj);
-
-    dg_dvs.leftCols((j - 1) * Dof<G>).applyOnTheLeft(Adj);
-    dg_dvs.template middleCols<Dof<G>>((j - 1) * Dof<G>) += Bj * dr_exp<G>(Bj * vj);
-
-    if (dvel_dvs.has_value() || dacc_dvs.has_value()) {
-      dvel_dvs->leftCols((j - 1) * Dof<G>).applyOnTheLeft(Adj);
-      dvel_dvs->template middleCols<Dof<G>>((j - 1) * Dof<G>) += Bj * Adj * ad<G>(vel) * DrExp;
-      dvel_dvs->template middleCols<Dof<G>>((j - 1) * Dof<G>) += dBj * TangentMap<G>::Identity();
-
-      vel.applyOnTheLeft(Adj);
-      vel += dBj * vj;
-
-      if (dacc_dvs.has_value()) {
-        dacc_dvs->leftCols((j - 1) * Dof<G>).applyOnTheLeft(Adj);
-        dacc_dvs->leftCols(j * Dof<G>) -= dBj * ad<G>(vj) * dvel_dvs->leftCols(j * Dof<G>);
-        dacc_dvs->template middleCols<Dof<G>>((j - 1) * Dof<G>) += Bj * Adj * ad<G>(acc) * DrExp;
-        dacc_dvs->template middleCols<Dof<G>>((j - 1) * Dof<G>) += dBj * ad<G>(vel);
-        dacc_dvs->template middleCols<Dof<G>>((j - 1) * Dof<G>) += d2Bj * TangentMap<G>::Identity();
-
-        acc.applyOnTheLeft(Adj);
-        acc += dBj * ad<G>(vel) * vj + d2Bj * vj;
-      }
-    }
-  }
-
-  return dg_dvs;
+  if (vel) { *vel = v; }
+  if (acc) { *acc = a; }
+  return product;
 }
 
 template<int K, std::ranges::sized_range R, LieGroup G>
   requires(K > 0)
-G cspline_eval_gs(
-  R && gs, const MatrixType auto & Bcum, Scalar<G> u, OptTangent<G> vel, OptTangent<G> acc, OptTangent<G> jer) noexcept
+G cspline_eval_gs(R && gs, const MatrixType auto & Bcum, Scalar<G> u, CSplineOutputs<G, K + 1> out) noexcept
 {
   assert(std::ranges::size(gs) == K + 1);
 
-  static constexpr auto sub = [](const auto & x1, const auto & x2) { return rminus(x2, x1); };
-  const auto vs             = gs | utils::views::pairwise_transform(sub);
-
-  return composition(*std::ranges::begin(gs), cspline_eval_vs<K, G>(vs, Bcum, u, vel, acc, jer));
-}
-
-namespace detail {
-
-// The contribution from g0 requires the full product of exponentials.
-// Return it alongside the Jacobian so fitting can also recover the spline value.
-template<int K, std::ranges::sized_range R, LieGroup G>
-  requires(K > 0)
-std::pair<SplineJacobian<G, K>, G> cspline_jacobian_and_product(
-  R && gs,
-  const MatrixType auto & Bcum,
-  const Scalar<G> & u,
-  OptSplineJacobian<G, K> dvel_dgs,
-  OptSplineJacobian<G, K> dacc_dgs) noexcept
-{
-  assert(std::ranges::size(gs) == K + 1);
-
-  static constexpr auto sub = [](const auto & x1, const auto & x2) { return rminus(x2, x1); };
-  const auto vs             = gs | utils::views::pairwise_transform(sub);
-
-  SplineJacobian<G, K - 1> dvel_dvs;
-  SplineJacobian<G, K - 1> dacc_dvs;
-  const auto dg_dvs = [&] {
-    // Acceleration depends on velocity even when only acceleration was requested.
-    if (dacc_dgs) { return cspline_eval_dg_dvs<K, G>(vs, Bcum, u, dvel_dvs, dacc_dvs); }
-    if (dvel_dgs) { return cspline_eval_dg_dvs<K, G>(vs, Bcum, u, dvel_dvs); }
-    return cspline_eval_dg_dvs<K, G>(vs, Bcum, u);
-  }();
-
-  // derivatives w.r.t. xs
-  SplineJacobian<G, K> dg_dgs;
-  dg_dgs.setZero();
-  if (dvel_dgs.has_value()) { dvel_dgs->setZero(); }
-  if (dacc_dgs.has_value()) { dacc_dgs->setZero(); }
-
-  const auto U = monomial_derivatives<K, 0, Scalar<G>>(u);
-  Eigen::Map<const Eigen::Vector<Scalar<G>, K + 1>> uvec(U[0].data());
-
-  G exp_series = Identity<G>();
-  for (const auto & [j, vj] : utils::zip(std::views::iota(0u), vs)) {
-    const TangentMap<G> DrExpinv = dr_expinv<G>(vj);
-    const TangentMap<G> DlExpinv = -ad<G>(vj) + DrExpinv;  // cheaper formula
-    dg_dgs.template middleCols<Dof<G>>(j * Dof<G>) -= dg_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DlExpinv;
-    dg_dgs.template middleCols<Dof<G>>((j + 1) * Dof<G>) += dg_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DrExpinv;
-    if (dvel_dgs.has_value()) {
-      dvel_dgs->template middleCols<Dof<G>>(j * Dof<G>) -= dvel_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DlExpinv;
-      dvel_dgs->template middleCols<Dof<G>>((j + 1) * Dof<G>) +=
-        dvel_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DrExpinv;
-    }
-    if (dacc_dgs.has_value()) {
-      dacc_dgs->template middleCols<Dof<G>>(j * Dof<G>) -= dacc_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DlExpinv;
-      dacc_dgs->template middleCols<Dof<G>>((j + 1) * Dof<G>) +=
-        dacc_dvs.template middleCols<Dof<G>>(j * Dof<G>) * DrExpinv;
-    }
-
-    const Scalar<G> Bj = uvec.dot(Bcum.col(1 + j));
-    exp_series         = composition(exp_series, smooth::exp<G>(Bj * vj));
+  std::array<Tangent<G>, static_cast<std::size_t>(K)> vs;
+  auto it       = std::ranges::begin(gs);
+  const G first = *it;
+  G previous    = first;
+  for (auto & v : vs) {
+    const auto & next = *++it;
+    v                 = rminus(next, previous);
+    previous          = next;
   }
 
-  // g also depends on g0 directly (in addition to through v1)
-  dg_dgs.template leftCols<Dof<G>>() += Ad(inverse(exp_series));
+  // Store increment Jacobians in the last K blocks of the requested outputs.
+  // The chain rule below converts them to knot Jacobians in place.
+  const auto n     = dof(first);
+  const auto width = Eigen::fix<Dof<G>>(static_cast<int>(n));
+  CSplineOutputs<G, K> inc{.vel = out.vel, .acc = out.acc, .jer = out.jer};
+  if (out.dg) { inc.dg = out.dg->rightCols(K * n); }
+  if (out.dvel) { inc.dvel = out.dvel->rightCols(K * n); }
+  if (out.dacc) { inc.dacc = out.dacc->rightCols(K * n); }
+  const G product = cspline_eval_vs<K, G>(vs, Bcum, u, inc);
 
-  return {std::move(dg_dgs), std::move(exp_series)};
-}
+  if (out.dg || out.dvel || out.dacc) {
+    if (out.dg) { out.dg->leftCols(width) = Ad(inverse(product)); }
+    if (out.dvel) { out.dvel->leftCols(width).setZero(); }
+    if (out.dacc) { out.dacc->leftCols(width).setZero(); }
 
-}  // namespace detail
-
-template<int K, std::ranges::sized_range R, LieGroup G>
-  requires(K > 0)
-SplineJacobian<G, K> cspline_eval_dg_dgs(
-  R && gs,
-  const MatrixType auto & Bcum,
-  const Scalar<G> & u,
-  OptSplineJacobian<G, K> dvel_dgs,
-  OptSplineJacobian<G, K> dacc_dgs) noexcept
-{
-  return detail::cspline_jacobian_and_product<K, R, G>(std::forward<R>(gs), Bcum, u, dvel_dgs, dacc_dgs).first;
+    Eigen::Index offset = 0;
+    for (const auto & vj : vs) {
+      const TangentMap<G> right = dr_expinv<G>(vj);
+      const TangentMap<G> left  = right - ad<G>(vj);
+      const auto chain          = [&](auto & J) {
+        if (!J) { return; }
+        auto block = J->middleCols(offset + n, width);
+        J->middleCols(offset, width).noalias() -= block * left;
+        block.applyOnTheRight(right);
+      };
+      chain(out.dg);
+      chain(out.dvel);
+      chain(out.dacc);
+      offset += n;
+    }
+  }
+  return composition(first, product);
 }
 
 SMOOTH_END_NAMESPACE

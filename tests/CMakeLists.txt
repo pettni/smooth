@@ -103,6 +103,7 @@ add_smooth_test(test_utils)
 # ALGO TESTS
 
 add_smooth_test(test_cspline)
+add_smooth_test(test_cspline_combined)
 add_smooth_test(test_diff)
 add_smooth_test(test_diff_analytic)
 add_smooth_test(test_hessian)

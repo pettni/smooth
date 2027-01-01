@@ -82,8 +82,7 @@ CastT<S, G> BSpline<K, G>::operator()(const S & t, OptTangent<CastT<S, G>> vel, 
     // clang-format on
     Bum.template cast<S>(),
     u,
-    vel,
-    acc);
+    {.vel = vel, .acc = acc});
 
   if (vel.has_value()) { vel.value() /= S(m_dt); }
   if (acc.has_value()) { acc.value() /= S(m_dt * m_dt); }
