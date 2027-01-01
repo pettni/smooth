@@ -1,27 +1,34 @@
-name: build_and_test
+name: CI
 
 on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         project: [smooth, smooth_feedback]
-    env:
-      CMAKE_BUILD_PARALLEL_LEVEL: 2
 
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -33,7 +40,10 @@ jobs:
       - name: Install fmt
         if: matrix.project == 'smooth'
         run: |
-          git clone --depth 1 --branch 12.2.1 https://github.com/fmtlib/fmt.git deps/fmt
+          git init deps/fmt
+          # fmt 12.2.1
+          git -C deps/fmt fetch --depth 1 https://github.com/fmtlib/fmt.git 208219daff58f2a7438f6931cc2ddc358acf33ef
+          git -C deps/fmt checkout --detach FETCH_HEAD
           cmake -S deps/fmt -B deps/fmt/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
             -DFMT_TEST=OFF -DFMT_DOC=OFF
           cmake --build deps/fmt/build
@@ -41,7 +51,10 @@ jobs:
 
       - name: Install autodiff
         run: |
-          git clone --depth 1 --branch v1.1.2 https://github.com/autodiff/autodiff.git deps/autodiff
+          git init deps/autodiff
+          # autodiff v1.1.2
+          git -C deps/autodiff fetch --depth 1 https://github.com/autodiff/autodiff.git 2e2f3a2b16afcd9c04e76c8a689e9fd23ff78679
+          git -C deps/autodiff checkout --detach FETCH_HEAD
           cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
             -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
@@ -65,10 +78,11 @@ jobs:
       - name: Collect coverage
         if: matrix.project == 'smooth'
         run: |
-          lcov --capture --directory build/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
+          # GCC can report different end lines for the same GoogleTest macro.
+          lcov --capture --ignore-errors mismatch --directory build/ci/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
           lcov --list coverage.info
 
-      - uses: codecov/codecov-action@v7.2.0
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: matrix.project == 'smooth'
         with:
           files: coverage.info

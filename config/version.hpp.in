@@ -5,20 +5,20 @@
 // clang-format off
 /// \def SMOOTH_VERSION_MAJOR
 /// Defines SMOOTH major version number
-#define SMOOTH_VERSION_MAJOR @CMAKE_PROJECT_VERSION_MAJOR@
+#define SMOOTH_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
 
 /// \def RCLCPP_VERSION_MINOR
 /// Defines SMOOTH minor version number
-#define SMOOTH_VERSION_MINOR @CMAKE_PROJECT_VERSION_MINOR@
+#define SMOOTH_VERSION_MINOR @PROJECT_VERSION_MINOR@
 
 /// \def RCLCPP_VERSION_PATCH
 /// Defines SMOOTH version patch number
-#define SMOOTH_VERSION_PATCH @CMAKE_PROJECT_VERSION_PATCH@
+#define SMOOTH_VERSION_PATCH @PROJECT_VERSION_PATCH@
 // clang-format on
 
 /// \def RCLCPP_VERSION_STR
 /// Defines SMOOTH version string
-#define SMOOTH_VERSION_STR "@CMAKE_PROJECT_VERSION@"
+#define SMOOTH_VERSION_STR "@PROJECT_VERSION@"
 
 /// \def SMOOTH_VERSION_GTE
 /// Defines a macro to check whether the version of SMOOTH is greater than or equal to the

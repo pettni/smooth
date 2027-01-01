@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 project(smooth VERSION 1.1.0)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+include(GNUInstallDirs)
 
 option(BUILD_EXAMPLES "Build the examples." OFF)
 message(STATUS "BUILD_EXAMPLES set to: ${BUILD_EXAMPLES}")
@@ -13,7 +12,6 @@ message(STATUS "BUILD_TESTS set to: ${BUILD_TESTS}")
 # ---------------------------------------------------------------------------------------
 # INCLUDES
 # ---------------------------------------------------------------------------------------
-include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 # ---------------------------------------------------------------------------------------
@@ -33,11 +31,13 @@ configure_file(
 # TARGETS
 # ---------------------------------------------------------------------------------------
 add_library(smooth INTERFACE)
+add_library(smooth::smooth ALIAS smooth)
+target_compile_features(smooth INTERFACE cxx_std_20)
 target_include_directories(
   smooth
   INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
             $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
-            $<INSTALL_INTERFACE:include>
+            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 target_link_libraries(smooth INTERFACE Eigen3::Eigen)
 
@@ -84,14 +84,14 @@ configure_package_config_file(
 
 # Generate VERSION file
 write_basic_package_version_file(
-  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
-  VERSION ${PACKAGE_VERSION}
+  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
 )
 
 # Install CONFIG and VERSION files
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
-              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
+              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
         DESTINATION ${export_dest_dir}
 )
 

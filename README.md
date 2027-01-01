@@ -37,6 +37,14 @@ The following common Lie groups are implemented:
 
 # Getting started
 
+## CMake presets
+
+With CMake 3.25 or newer, Ninja and the test dependencies installed, run
+`cmake --preset default`, then `cmake --build --preset debug` and
+`ctest --preset debug`. Use `release` for an optimized build.
+`cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
+coverage and sanitizers in Debug.
+
 ## Download and Build
 
 Clone the repository and install it
@@ -280,7 +288,7 @@ features such as [concepts](https://en.cppreference.com/w/cpp/language/constrain
 [doc-link]: https://pettni.github.io/smooth
 
 [ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth/build_and_test.yml?style=flat-square
-[ci-link]: https://github.com/pettni/lie/actions/workflows/build_and_test.yml
+[ci-link]: https://github.com/pettni/smooth/actions/workflows/build_and_test.yml
 
 [cov-shield]: https://img.shields.io/codecov/c/gh/pettni/smooth/master?style=flat-square
 [cov-link]: https://codecov.io/gh/pettni/smooth
