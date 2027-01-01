@@ -51,10 +51,13 @@ auto dr_numerical(auto && f, auto && x)
   static_assert(Manifold<Result>, "f(x) is not a Manifold");
 
   const Scalar eps = std::sqrt(Eigen::NumTraits<Scalar>::epsilon());
-  // Purely relative steps vanish near zero when other terms dominate the result.
-  const auto step_scale = [](const auto & value) {
+
+  // Purely relative steps can vanish in a result with a nonzero offset.
+  // Point away from zero if any sample in the stencil would cross it.
+  const auto step_size = [](Scalar value, Scalar step) {
     using std::abs;
-    return std::max(Scalar(1), Scalar(abs(value)));
+    const Scalar h = step * std::max(Scalar(1), Scalar(abs(value)));
+    return value < 0 && value >= -Scalar(K) * h ? -h : h;
   };
 
   // arguments are modified below, so we create a copy of those that come in as const
@@ -82,8 +85,19 @@ auto dr_numerical(auto && f, auto && x)
 
       for (auto j = 0; j != nx_j; ++j) {
         Scalar eps_j = eps;
-        if constexpr (std::is_base_of_v<Eigen::MatrixBase<W>, W>) {
-          eps_j *= step_scale(w[j]);
+        if constexpr (RnType<W>) {
+          using std::abs;
+          const Scalar magnitude = abs(w[j]);
+          eps_j = step_size(w[j], eps);
+          // If the relative displacement exceeds sqrt(eps), cancel the leading
+          // forward error with a centered difference. Avoid crossing zero.
+          if (magnitude > eps && magnitude < std::sqrt(eps)) {
+            auto column = J.col(I0 + j);
+            with_perturbation(w, j, eps_j, [&] { column = rminus<Result>(std::apply(f, x_nc), fval); });
+            with_perturbation(w, j, -eps_j, [&] { column -= rminus<Result>(std::apply(f, x_nc), fval); });
+            column /= Scalar(2) * eps_j;
+            continue;
+          }
         }
         with_perturbation(w, j, eps_j, [&] {
           J.col(I0 + j) = rminus<Result>(std::apply(f, x_nc), fval) / eps_j;
@@ -107,7 +121,7 @@ auto dr_numerical(auto && f, auto && x)
       const auto & w = std::get<i>(x_nc);
       if constexpr (RnType<std::decay_t<decltype(w)>>) {
         for (Eigen::Index j = 0; j < dof(w); ++j) {
-          steps(offset + j) = sqrteps * step_scale(w[j]);
+          steps(offset + j) = step_size(w[j], sqrteps);
         }
       }
       offset += dof(w);

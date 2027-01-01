@@ -380,3 +380,20 @@ TEST(Differentiation, SmallCoordinatesWithOffset)
   EXPECT_NEAR(hess(0, 1), 1., 1e-6);
   EXPECT_NEAR(hess(1, 0), 1., 1e-6);
 }
+
+TEST(Differentiation, SmallCoordinateCurvature)
+{
+  Eigen::Vector2d x(1e-5, -1e-15);
+  const auto original = x;
+  auto f = [](const Eigen::Vector2d & v) {
+    EXPECT_GT(v.x(), 0.);
+    EXPECT_LT(v.y(), 0.);
+    return v.squaredNorm();
+  };
+  const auto [value, jac] = diff::dr<1, diff::Type::Numerical>(f, wrt(x));
+  EXPECT_NEAR(jac(0), 2. * x.x(), 1e-13);
+  const auto [value2, jac2, hess] = diff::dr<2, diff::Type::Numerical>(f, wrt(x));
+  EXPECT_EQ(value, value2);
+  EXPECT_TRUE(hess.isApprox(2. * Eigen::Matrix2d::Identity(), 1e-10));
+  EXPECT_EQ(x, original);
+}
