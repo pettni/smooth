@@ -16,7 +16,8 @@ concurrency:
 env:
   CMAKE_BUILD_PARALLEL_LEVEL: 2
   # Keep Eigen packet widths consistent on amd64 and amd64v3 runners.
-  CXXFLAGS: -march=x86-64
+  # GCC 15 warns on optimized Eigen reductions, including isApprox on dynamic matrices.
+  CXXFLAGS: -march=x86-64 -Wno-error=null-dereference
 
 jobs:
   build:
@@ -34,10 +35,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update
+          sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev lcov \
-            coinor-libipopt-dev liblapack-dev libblas-dev
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev lcov
+
+      - name: Install downstream solver dependencies
+        if: matrix.project == 'smooth_feedback'
+        run: sudo apt-get install -y --no-install-recommends coinor-libipopt-dev liblapack-dev libblas-dev
 
       - name: Install autodiff
         run: |
