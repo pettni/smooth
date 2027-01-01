@@ -3,6 +3,7 @@
 #pragma once
 
 #include <algorithm>
+#include <utility>
 
 #include "smooth/concepts/manifold.hpp"
 
@@ -40,7 +41,6 @@ public:
     [[maybe_unused]] const auto in_range_pred = [&](auto x) { return x >= 0 && x < ::smooth::dof(m_m0); };
     assert(std::ranges::all_of(fixed_dims, in_range_pred));
     std::sort(m_fixed_dims.begin(), m_fixed_dims.end());
-    m_calc.setZero(::smooth::dof(m_m0));
   }
 
   /**
@@ -65,18 +65,23 @@ public:
   SubManifold<M> rplus(const Eigen::MatrixBase<Derived> & a) const
   {
     assert(dof() == a.size());
-    m_calc.setZero(::smooth::dof(m_m0));
-    for (auto i = 0, j = 0, k = 0; i < m_calc.size(); ++i) {
+    if (m_fixed_dims.size() == 0) {
+      // The input can have a smaller static size for constrained instances.
+      return SubManifold(*this, traits::man<M>::rplus(m_m, a.head(a.size())));
+    }
+
+    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m0));
+    for (auto i = 0, j = 0, k = 0; i < full.size(); ++i) {
       // i: full range
       // j: reduced range
       // k: idx in fixed_dims
       if (k >= m_fixed_dims.size() || i != m_fixed_dims(k)) {
-        m_calc(i) = a(j++);
+        full(i) = a(j++);
       } else {
         ++k;
       }
     }
-    return SubManifold<M>(m_m0, traits::man<M>::rplus(m_m, m_calc), m_fixed_dims);
+    return SubManifold(*this, traits::man<M>::rplus(m_m, full));
   }
 
   /// @brief Right-minus
@@ -85,16 +90,17 @@ public:
     assert(m_fixed_dims.isApprox(other.fixed_dims()));
     assert(m_m0.isApprox(other.m0()));
 
-    m_calc = traits::man<M>::rminus(m_m, other.m());
+    if (m_fixed_dims.size() == 0) { return traits::man<M>::rminus(m_m, other.m()); }
+    const Tangent<M> full = traits::man<M>::rminus(m_m, other.m());
 
     Eigen::Vector<typename traits::man<M>::Scalar, -1> ret;
     ret.setZero(dof());
-    for (auto i = 0, j = 0, k = 0; i < m_calc.size(); ++i) {
+    for (auto i = 0, j = 0, k = 0; i < full.size(); ++i) {
       // i: full range
       // j: reduced range
       // k: idx in fixed_dims
       if (k >= m_fixed_dims.size() || i != m_fixed_dims(k)) {
-        ret(j++) = m_calc(i);
+        ret(j++) = full(i);
       } else {
         ++k;
       }
@@ -107,8 +113,10 @@ private:
   M m_m{};
   Eigen::VectorXi m_fixed_dims{};
 
-  // calculation vector
-  mutable Tangent<M> m_calc{};
+  // An update keeps the origin and the already sorted constraints.
+  SubManifold(const SubManifold & from, M && value)
+      : m_m0(from.m_m0), m_m(std::move(value)), m_fixed_dims(from.m_fixed_dims)
+  {}
 };
 
 namespace traits {

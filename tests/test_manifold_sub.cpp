@@ -3,6 +3,7 @@
 #include <gtest/gtest.h>
 
 #include "smooth/manifolds.hpp"
+#include "smooth/manifolds/any.hpp"
 #include "smooth/manifolds/submanifold.hpp"
 #include "smooth/so3.hpp"
 
@@ -34,4 +35,34 @@ TEST(SubManifold, SO3plus)
 
   const auto diff = smooth::rminus(sm_p, sm);
   ASSERT_TRUE(diff.isApprox(a));
+}
+
+TEST(SubManifold, DynamicUpdates)
+{
+  const Eigen::VectorXd x = Eigen::VectorXd::LinSpaced(5, 1., 5.);
+  const SubManifold<Eigen::VectorXd> free(x, x);
+  const auto moved = smooth::rplus(free, x.reverse());
+  EXPECT_TRUE(moved.m().isApprox(x + x.reverse()));
+  EXPECT_TRUE(smooth::rminus(moved, free).isApprox(x.reverse()));
+
+  const SubManifold<Eigen::VectorXd> constrained(x, x, Eigen::Vector2i(3, 0));
+  const Eigen::Vector3d step(1., -1., 2.);
+  const auto updated = smooth::rplus(constrained, step);
+  EXPECT_TRUE(updated.m0().isApprox(x));
+  EXPECT_TRUE(updated.fixed_dims().isApprox(Eigen::Vector2i(0, 3)));
+  EXPECT_TRUE(updated.m().isApprox(Eigen::Vector<double, 5>(1., 3., 2., 4., 7.)));
+  EXPECT_TRUE(smooth::rminus(updated, constrained).isApprox(step));
+  EXPECT_TRUE(smooth::rplus(updated, -step).m().isApprox(x));
+}
+
+TEST(SubManifold, TypeErasedTrial)
+{
+  const SO3d x = SO3d::Identity();
+  const AnyManifold value(x);
+  const SubManifold<AnyManifold> point(value, value);
+  const Eigen::VectorXd steps = Eigen::VectorXd::LinSpaced(6, 0., 0.5);
+  const auto trial            = smooth::rplus(point, steps.tail(3));
+  EXPECT_TRUE(trial.m().get<SO3d>().isApprox(smooth::rplus(x, steps.tail(3))));
+  EXPECT_TRUE(trial.m0().get<SO3d>().isApprox(x));
+  EXPECT_TRUE(point.m().get<SO3d>().isApprox(x));
 }
