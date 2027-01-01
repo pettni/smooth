@@ -6,6 +6,16 @@
 #include "smooth/so2.hpp"
 #include "smooth/so3.hpp"
 
+TEST(SO3, FloatTangentExpressions)
+{
+  const Eigen::Vector3f w(1.f, 0.25f, 0.5f);
+  const Eigen::Vector3d neg_w = -w.cast<double>();
+
+  EXPECT_EQ(smooth::SO3f::ad(Eigen::Vector3f::Unit(0))(2, 1), 1.f);
+  EXPECT_TRUE(smooth::SO3f::exp(-w).isApprox(smooth::SO3d::exp(neg_w).cast<float>()));
+  EXPECT_TRUE(smooth::SO3f::dr_exp(-w).isApprox(smooth::SO3d::dr_exp(neg_w).cast<float>()));
+}
+
 TEST(SO3, Quaternion)
 {
   for (auto i = 0u; i != 5; ++i) {

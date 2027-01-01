@@ -54,6 +54,31 @@ TEST(Sparse, d2exp_nonzeros)
   ASSERT_EQ(smooth::d2_exp_sparse_pattern<BundleT3>.nonZeros(), 10 + 27 + 27 + 36 * 3);
 }
 
+TEST(Sparse, FloatFirstGenerator)
+{
+  const auto & rotation = smooth::generators_sparse<smooth::SO3f>[0];
+  EXPECT_EQ(rotation.coeff(1, 2), -1.f);
+  EXPECT_EQ(rotation.coeff(2, 1), 1.f);
+
+  const auto & translation = smooth::generators_sparse<smooth::SE3f>[0];
+  EXPECT_EQ(translation.coeff(1, 5), -1.f);
+  EXPECT_EQ(translation.coeff(2, 4), 1.f);
+}
+
+TEST(Sparse, FloatSE3Jacobians)
+{
+  // Exercise the first component of both three-vectors in the translation-rotation block.
+  const smooth::Tangent<smooth::SE3f> a(1.f, 2.f, 3.f, 1.f, 0.f, 0.f);
+  const smooth::Tangent<smooth::SE3d> a_double = a.cast<double>();
+  auto sp                                      = smooth::d_exp_sparse_pattern<smooth::SE3f>;
+
+  // The dense and sparse float paths share the same Jacobian implementation.
+  smooth::dr_exp_sparse<smooth::SE3f>(sp, a);
+  EXPECT_TRUE(Eigen::MatrixXf(sp).isApprox(smooth::dr_exp<smooth::SE3d>(a_double).cast<float>()));
+  smooth::dr_expinv_sparse<smooth::SE3f>(sp, a);
+  EXPECT_TRUE(Eigen::MatrixXf(sp).isApprox(smooth::dr_expinv<smooth::SE3d>(a_double).cast<float>()));
+}
+
 template<smooth::LieGroup G>
 class Sparse : public ::testing::Test
 {};
