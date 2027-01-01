@@ -2,52 +2,75 @@ name: build_and_test
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
-  workflow_dispatch: ~
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
-
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
+      matrix:
+        project: [smooth, smooth_feedback]
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
 
     steps:
-    - uses: actions/checkout@v2
-    - uses: lukka/get-cmake@latest
+      - uses: actions/checkout@v7.0.1
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-        lcov \
-        libboost-dev \
-        libeigen3-dev \
-        libfmt-dev \
-        libgtest-dev \
-        ninja-build
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev lcov \
+            coinor-libipopt-dev liblapack-dev libblas-dev
 
-    - name: Install autodiff
-      run: |
-        git clone --branch v1.0.3 https://github.com/autodiff/autodiff.git ${{ github.workspace }}/deps/autodiff
-        cmake                                                  \
-          -S ${{ github.workspace }}/deps/autodiff             \
-          -B ${{ github.workspace }}/deps/autodiff/build       \
-          -DAUTODIFF_BUILD_EXAMPLES=OFF                        \
-          -DAUTODIFF_BUILD_TESTS=OFF                           \
-          -DAUTODIFF_BUILD_PYTHON=OFF
-        cmake --build ${{ github.workspace }}/deps/autodiff/build
-        sudo cmake --install ${{ github.workspace }}/deps/autodiff/build
+      - name: Install fmt
+        if: matrix.project == 'smooth'
+        run: |
+          git clone --depth 1 --branch 12.2.1 https://github.com/fmtlib/fmt.git deps/fmt
+          cmake -S deps/fmt -B deps/fmt/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DFMT_TEST=OFF -DFMT_DOC=OFF
+          cmake --build deps/fmt/build
+          sudo cmake --install deps/fmt/build
 
-    - name: Run cmake workflow
-      working-directory: ${{ github.workspace }}
-      run: cmake --workflow --preset ci
+      - name: Install autodiff
+        run: |
+          git clone --depth 1 --branch v1.1.2 https://github.com/autodiff/autodiff.git deps/autodiff
+          cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
+            -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
+            -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
+          sudo cmake --install deps/autodiff/build
 
-    - name: Analyze coverage
-      working-directory: ${{ github.workspace }}
-      run: |
-        lcov -c --no-external --directory include -d build/tests/CMakeFiles -o coverage.info
-        lcov --list coverage.info
-        bash <(curl -s https://codecov.io/bash) -f coverage.info -t ${{ secrets.CODECOV_TOKEN }}
+      - name: Build and test smooth
+        if: matrix.project == 'smooth'
+        run: cmake --workflow --preset ci
+
+      - name: Test downstream against this checkout
+        if: matrix.project == 'smooth_feedback'
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/smooth"
+          cmake --install build
+          git clone --depth 1 https://github.com/pettni/smooth_feedback.git deps/feedback
+          cmake -S deps/feedback -B feedback-build -G Ninja \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/smooth" -DBUILD_TESTS=ON
+          cmake --build feedback-build
+          ctest --test-dir feedback-build --output-on-failure --no-tests=error
+
+      - name: Collect coverage
+        if: matrix.project == 'smooth'
+        run: |
+          lcov --capture --directory build/tests/CMakeFiles --no-external --base-directory "$PWD" -o coverage.info
+          lcov --list coverage.info
+
+      - uses: codecov/codecov-action@v7.2.0
+        if: matrix.project == 'smooth'
+        with:
+          files: coverage.info
+          disable_search: true
+          token: ${{ secrets.CODECOV_TOKEN }}
