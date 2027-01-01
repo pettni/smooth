@@ -27,7 +27,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev coinor-libipopt-dev lcov
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev lcov \
+            coinor-libipopt-dev liblapack-dev libblas-dev
 
       - name: Install autodiff
         run: |
