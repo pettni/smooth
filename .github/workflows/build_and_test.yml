@@ -54,6 +54,10 @@ jobs:
 
       - name: Test downstream against this checkout
         if: matrix.project == 'smooth_feedback'
+        env:
+          # Ubuntu's Ipopt initializes Open MPI before main. Its memory patcher conflicts with ASan.
+          OMPI_MCA_memory: "^patcher"
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/mpi.lsan
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/smooth"
           cmake --install build

@@ -1,0 +1,5 @@
+# Open MPI initialization and its runtime plugins retain allocations at exit.
+leak:libmpi.so
+leak:libopen-pal.so
+leak:libpmix.so
+leak:libhsa-runtime64.so
