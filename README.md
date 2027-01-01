@@ -248,6 +248,20 @@ smooth::minimize(f, smooth::wrt(g1));
 // Now g1 == g2.inverse()
 ```
 
+The default `smooth::MinimizeOptions` uses `CeresStrategy`. To choose another
+trust-region strategy, pass it by value in the options.
+
+```cpp
+const smooth::MinimizeOptionsFor<smooth::DisneyStrategy> opts{.max_iter = 50};
+smooth::minimize(f, smooth::wrt(g1), opts);
+```
+
+Each solve copies `opts.strat` once and updates that copy across trials.
+A custom strategy owns its state and provides `double get_delta() const` and
+`bool step_and_update(double rho)`. The latter updates the radius and returns
+whether to accept the step. Configure its initial state with
+`smooth::MinimizeOptionsFor<MyStrategy> opts{.strat = initial_strategy}`.
+
 #### Block-structured least squares
 
 If each residual depends on only a few variables, you can supply local

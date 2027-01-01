@@ -3,9 +3,8 @@
 #pragma once
 
 #include <chrono>
-#include <functional>
-#include <memory>
 #include <optional>
+#include <type_traits>
 #include <utility>
 
 #include <Eigen/Sparse>
@@ -25,14 +24,12 @@
 
 SMOOTH_BEGIN_NAMESPACE
 
-struct MinimizeOptions
+/// Solver settings with a value-type trust-region strategy.
+template<TrustRegionStrategy Strategy>
+struct MinimizeOptionsFor
 {
-  /// Called once per solve. Return a fresh, non-null strategy.
-  /// Replaces the shared strat field. For example, use
-  /// `opts.make_strategy = [] { return std::make_unique<smooth::DisneyStrategy>(); };`
-  std::function<std::unique_ptr<TrustRegionStrategy>()> make_strategy = [] {
-    return std::make_unique<CeresStrategy>();
-  };
+  /// Initial state. Each solve updates its own copy, including on rejected trials.
+  Strategy strat{};
   /// relative parameter tolerance for convergence
   double ptol{1e-6};
   /// relative function tolerance for convergence
@@ -43,6 +40,9 @@ struct MinimizeOptions
   bool verbose{false};
 };
 
+/// Default solver settings. Use MinimizeOptionsFor<DisneyStrategy> to select another strategy.
+using MinimizeOptions = MinimizeOptionsFor<CeresStrategy>;
+
 struct SolveResult
 {
   enum class Status { Ftol, Ptol, MaxIters } status;
@@ -52,13 +52,20 @@ struct SolveResult
 
 namespace detail {
 
-template<class Model>
-SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions & opts)
+// The third argument to minimize can be either a callback or options.
+template<class T>
+inline constexpr bool is_minimize_options = false;
+
+template<class S>
+inline constexpr bool is_minimize_options<MinimizeOptionsFor<S>> = true;
+
+template<class Model, TrustRegionStrategy Strategy>
+SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptionsFor<Strategy> & opts)
 {
   std::optional<SolveResult::Status> status = {};
   const auto t0                             = std::chrono::high_resolution_clock::now();
   auto iter                                 = 0u;
-  const auto strat                          = opts.make_strategy();
+  auto strat                                = opts.strat;
   typename Model::Workspace workspace;
   std::optional<Model> model;
   Eigen::Vector<double, Model::Cols> d;
@@ -91,7 +98,7 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
       const auto & diagonal = model->diagonal();
       d                     = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
     }
-    const double Delta = strat->get_delta();
+    const double Delta = strat.get_delta();
     const auto dx      = model->solve(d, 1. / Delta);
 
     const double step_norm = d.cwiseProduct(dx).stableNorm();
@@ -102,14 +109,14 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
         status = SolveResult::Status::Ptol;
         break;
       }
-      strat->step_and_update(0.);
+      strat.step_and_update(0.);
       continue;
     }
 
     const auto xp         = wrt_rplus(x, dx);
     const double actu_red = 1. - fpow<2>(Model::trial_norm(f, xp) / r_n);
     const double rho      = actu_red / pred_red;
-    const bool take_step  = strat->step_and_update(rho);
+    const bool take_step  = strat.step_and_update(rho);
 
     if (opts.verbose) {
 #ifdef SMOOTH_HAS_FMT
@@ -196,18 +203,18 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
  * All arguments in x as well as the return type \f$f(x)\f$ must satisfy
  * the Manifold concept.
  */
-template<diff::Type D, class F, class X>
-SolveResult minimize(F && f, X && x, auto && cb, const MinimizeOptions & opts = {})
-  requires(!std::is_same_v<std::decay_t<decltype(cb)>, MinimizeOptions>)
+template<diff::Type D, class F, class X, TrustRegionStrategy Strategy = CeresStrategy>
+SolveResult minimize(F && f, X && x, auto && cb, const MinimizeOptionsFor<Strategy> & opts = {})
+  requires(!detail::is_minimize_options<std::remove_cvref_t<decltype(cb)>>)
 {
   using Model = detail::JacobianModel<D, std::remove_reference_t<F>, std::remove_reference_t<X>>;
   return detail::minimize_impl<Model>(f, x, cb, opts);
 }
 
 /// Solve using complete row groups supplied by the wrapped objective.
-template<diff::Type D, class F>
-SolveResult minimize(detail::BlockObjective<F> f, auto && x, auto && cb, const MinimizeOptions & opts = {})
-  requires(!std::is_same_v<std::decay_t<decltype(cb)>, MinimizeOptions>)
+template<diff::Type D, class F, TrustRegionStrategy Strategy = CeresStrategy>
+SolveResult minimize(detail::BlockObjective<F> f, auto && x, auto && cb, const MinimizeOptionsFor<Strategy> & opts = {})
+  requires(!detail::is_minimize_options<std::remove_cvref_t<decltype(cb)>>)
 {
   static_assert(D == diff::Type::Default || D == diff::Type::Analytic, "Differentiate local blocks inside linearize()");
   return detail::minimize_impl<detail::BlockModel>(f.function, x, cb, opts);
@@ -227,31 +234,11 @@ SolveResult minimize(detail::BlockObjective<F> f, auto && x, auto && cb, const M
  * All arguments in x as well as the return type \f$f(x)\f$ must satisfy
  * the Manifold concept.
  */
-template<diff::Type D>
-SolveResult minimize(auto && f, auto && x, const MinimizeOptions & opts = {})
+template<diff::Type D = diff::Type::Default, TrustRegionStrategy Strategy = CeresStrategy>
+SolveResult minimize(auto && f, auto && x, const MinimizeOptionsFor<Strategy> & opts = {})
 {
   static constexpr auto do_nothing = [](const auto &...) {};
   return minimize<D>(std::forward<decltype(f)>(f), std::forward<decltype(x)>(x), do_nothing, opts);
-}
-
-/**
- * @brief Find a minimum of the non-linear least-squares problem
- *
- * \f[
- *  \min_{x} \sum_i \| f(x)_i \|^2
- * \f]
- *
- * @param f residuals to minimize
- * @param x reference tuple of arguments to f
- * @param opts solver options
- *
- * All arguments in x as well as the return type \f$f(x)\f$ must satisfy
- * the Manifold concept.
- */
-SolveResult minimize(auto && f, auto && x, const MinimizeOptions & opts = {})
-{
-  static constexpr auto do_nothing = [](const auto &...) {};
-  return minimize<diff::Type::Default>(std::forward<decltype(f)>(f), std::forward<decltype(x)>(x), do_nothing, opts);
 }
 
 SMOOTH_END_NAMESPACE

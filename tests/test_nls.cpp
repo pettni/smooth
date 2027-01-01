@@ -1,6 +1,5 @@
 // Copyright (C) 2021-2022 Petter Nilsson. MIT License.
 
-#include <memory>
 #include <utility>
 
 #include <Eigen/Sparse>
@@ -185,20 +184,23 @@ TEST(NLS, ReuseConstOptions)
 
 TEST(NLS, CustomStrategyRetainsStateOnlyWithinSolve)
 {
-  struct RejectFirst : smooth::TrustRegionStrategy
+  struct RejectFirst
   {
+    explicit RejectFirst(double delta) : retry_delta(delta) {}
+    double retry_delta;
     bool rejected = false;
-    double get_delta() const override { return rejected ? 0.5 : 1.; }
-    bool step_and_update(double) override { return std::exchange(rejected, true); }
+    double get_delta() const { return rejected ? retry_delta : 1.; }
+    bool step_and_update(double) { return std::exchange(rejected, true); }
   };
 
-  const smooth::MinimizeOptions opts{.make_strategy = [] { return std::make_unique<RejectFirst>(); }, .max_iter = 2};
+  const smooth::MinimizeOptionsFor<RejectFirst> opts{.strat = RejectFirst{0.5}, .max_iter = 2};
   auto f = [](double x) { return Eigen::Vector2d(x, 0.); };
   for (int i = 0; i < 2; ++i) {
     double x = 3.;
     smooth::minimize(f, smooth::wrt(x), opts);
     // Only the second trial is accepted, with damping 1 / delta = 2.
     EXPECT_NEAR(x, 2., 1e-6);
+    EXPECT_FALSE(opts.strat.rejected);
   }
 }
 
@@ -206,13 +208,13 @@ TEST(NLS, StationaryResiduals)
 {
   struct NoSteps : smooth::CeresStrategy
   {
-    bool step_and_update(double) override
+    bool step_and_update(double)
     {
       ADD_FAILURE() << "Stationary residuals should not update the trust region";
       return false;
     }
   };
-  const smooth::MinimizeOptions opts{.make_strategy = [] { return std::make_unique<NoSteps>(); }};
+  const smooth::MinimizeOptionsFor<NoSteps> opts;
   double x           = 0;
   unsigned callbacks = 0;
   auto cb            = [&](double) { ++callbacks; };
