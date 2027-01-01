@@ -7,6 +7,7 @@
 #include "smooth/compat/odeint.hpp"
 
 #include <boost/numeric/odeint.hpp>
+#include <functional>
 
 #include "smooth/bundle.hpp"
 #include "smooth/so3.hpp"
@@ -58,7 +59,7 @@ int main(int, char const **)
     runge_kutta4<state_t, double, deriv_t, double, boost::numeric::odeint::vector_space_algebra>();
 
   boost::numeric::odeint::integrate_const(
-    stepper, ode, state, 0., 10., 0.01, [&tvec, &gvec](const state_t & s, double t) {
+    std::ref(stepper), ode, state, 0., 10., 0.01, [&tvec, &gvec](const state_t & s, double t) {
       tvec.push_back(t);
       gvec.push_back(s);
     });
