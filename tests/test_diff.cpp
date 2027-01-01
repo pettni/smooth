@@ -367,3 +367,11 @@ TEST(Differentiation, ReuseSinglePerturbations)
   expected << 2., 0., 0., 0., 2., 1., 0., 1., 0.;
   EXPECT_TRUE(hess.isApprox(expected, 1e-6));
 }
+
+TEST(Differentiation, RepresentableStep)
+{
+  Eigen::Vector3d x(0.1, -1.1, 0.);
+  const auto [value, jac] = diff::dr<1, diff::Type::Numerical>([](Eigen::Vector3d v) { return v; }, wrt(x));
+  EXPECT_EQ(value, x);
+  EXPECT_EQ(jac, Eigen::Matrix3d::Identity());
+}

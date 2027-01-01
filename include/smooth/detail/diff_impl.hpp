@@ -78,8 +78,9 @@ auto dr_numerical(auto && f, auto && x)
       for (auto j = 0; j != nx_j; ++j) {
         Scalar eps_j = eps;
         if constexpr (std::is_base_of_v<Eigen::MatrixBase<W>, W>) {
-          // scale step size if we are in Rn
-          eps_j *= abs(w[j]);
+          // Use the displacement that survives rounding in the input coordinate.
+          const typename W::Scalar perturbed = static_cast<typename W::Scalar>(w[j] + eps * abs(w[j]));
+          eps_j = perturbed - w[j];
           if (eps_j == Scalar(0.)) { eps_j = eps; }
         }
         with_perturbation(w, j, eps_j, [&] {
