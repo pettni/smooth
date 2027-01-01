@@ -300,7 +300,7 @@ features such as [concepts](https://en.cppreference.com/w/cpp/language/constrain
 [doc-link]: https://pettni.github.io/smooth/
 [ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/smooth/build_and_test.yml?branch=master&label=CI&style=flat-square
 [ci-link]: https://github.com/pettni/smooth/actions/workflows/build_and_test.yml
-[cov-shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpettni%2Fsmooth%2Fcoverage%2Fcoverage.json&query=%24.line_percent&suffix=%25&label=coverage&color=blue&style=flat-square
-[cov-link]: https://github.com/pettni/smooth/actions/workflows/build_and_test.yml?query=branch%3Amaster
+[cov-shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpettni.github.io%2Fsmooth%2Fcoverage%2Fbadge%2Fcoverage.json&query=%24.line_percent&suffix=%25&label=coverage&color=blue&style=flat-square
+[cov-link]: https://pettni.github.io/smooth/coverage/
 [license-shield]: https://img.shields.io/github/license/pettni/smooth?style=flat-square
 [license-link]: https://github.com/pettni/smooth/blob/master/LICENSE
