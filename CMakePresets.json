@@ -1,66 +1,102 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 25,
-    "patch": 0
-  },
   "configurePresets": [
     {
       "name": "default",
-      "displayName": "Ninja Multi-Config",
-      "description": "Default build using Ninja generator",
       "generator": "Ninja Multi-Config",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_CONFIGURATION_TYPES": "Release;Debug",
-        "BUILD_TESTS": "ON",
-        "BUILD_EXAMPLES": "ON",
-        "ENABLE_TEST_COVERAGE": "ON",
-        "ENABLE_TEST_SANITIZERS": "ON"
-      },
-      "environment": {},
-      "vendor": {}
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "BUILD_TESTS": true,
+        "BUILD_EXAMPLES": true
+      }
+    },
+    {
+      "name": "ci",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build/ci",
+      "cacheVariables": {
+        "ENABLE_TEST_COVERAGE": true,
+        "ENABLE_TEST_SANITIZERS": true,
+        "CMAKE_REQUIRE_FIND_PACKAGE_autodiff": true
+      }
     }
   ],
   "buildPresets": [
     {
-      "name": "default",
+      "name": "release",
       "configurePreset": "default",
       "configuration": "Release"
     },
     {
       "name": "debug",
-      "inherits": "default",
+      "configurePreset": "default",
       "configuration": "Debug"
+    },
+    {
+      "name": "ci-release",
+      "configurePreset": "ci",
+      "configuration": "Release"
+    },
+    {
+      "name": "ci-debug",
+      "configurePreset": "ci",
+      "configuration": "Debug"
+    },
+    {
+      "name": "default",
+      "inherits": "release"
     }
   ],
   "testPresets": [
     {
-      "name": "default",
+      "name": "release",
       "configurePreset": "default",
       "configuration": "Release",
       "output": {
         "outputOnFailure": true
       },
       "execution": {
-        "noTestsAction": "error",
-        "stopOnFailure": true
+        "noTestsAction": "error"
       }
     },
     {
       "name": "debug",
-      "inherits": "default",
-      "configuration": "Debug"
-    }
-  ],
-  "packagePresets": [
+      "configurePreset": "default",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "ci-release",
+      "configurePreset": "ci",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "ci-debug",
+      "configurePreset": "ci",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
     {
       "name": "default",
-      "configurePreset": "default",
-      "generators": [
-        "TGZ"
-      ]
+      "inherits": "release"
     }
   ],
   "workflowPresets": [
@@ -69,26 +105,25 @@
       "steps": [
         {
           "type": "configure",
-          "name": "default"
+          "name": "ci"
         },
         {
           "type": "build",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "test",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "build",
-          "name": "default"
+          "name": "ci-release"
         },
         {
           "type": "test",
-          "name": "default"
+          "name": "ci-release"
         }
       ]
     }
   ]
 }
-

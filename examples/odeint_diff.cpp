@@ -5,6 +5,7 @@
  */
 
 #include <boost/numeric/odeint.hpp>
+#include <functional>
 
 #include "smooth/bundle.hpp"
 #include "smooth/compat/odeint.hpp"
@@ -49,13 +50,13 @@ int main(int, char const **)
 
   state_t state1(X1, X1 + d), state2(X2, X2 + d);
 
-  boost::numeric::odeint::integrate_const(stepper, ode, state1, 0., 10., 0.01, [&](const state_t & s, double t) {
+  boost::numeric::odeint::integrate_const(std::ref(stepper), ode, state1, 0., 10., 0.01, [&](const state_t & s, double t) {
     tvec.push_back(t);
     v1.push_back(s.part<1>() - s.part<0>());
   });
 
   boost::numeric::odeint::integrate_const(
-    stepper, ode, state2, 0., 10., 0.01, [&](const state_t & s, double) { v2.push_back(s.part<1>() - s.part<0>()); });
+    std::ref(stepper), ode, state2, 0., 10., 0.01, [&](const state_t & s, double) { v2.push_back(s.part<1>() - s.part<0>()); });
 
 #ifdef ENABLE_PLOTTING
   matplot::figure();

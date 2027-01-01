@@ -1,47 +1,56 @@
-name: build_and_test
+name: CI
 
 on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
+  # Keep Eigen packet widths consistent on amd64 and amd64v3 runners.
+  # GCC 15 warns on optimized Eigen reductions, including isApprox on dynamic matrices.
+  CXXFLAGS: -march=x86-64 -Wno-error=null-dereference
+
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    outputs:
+      coverage: ${{ steps.report.outputs.percent }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         project: [smooth, smooth_feedback]
-    env:
-      CMAKE_BUILD_PARALLEL_LEVEL: 2
 
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
-          sudo apt-get update
+          sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev lcov \
-            coinor-libipopt-dev liblapack-dev libblas-dev
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev lcov
 
-      - name: Install fmt
-        if: matrix.project == 'smooth'
-        run: |
-          git clone --depth 1 --branch 12.2.1 https://github.com/fmtlib/fmt.git deps/fmt
-          cmake -S deps/fmt -B deps/fmt/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DFMT_TEST=OFF -DFMT_DOC=OFF
-          cmake --build deps/fmt/build
-          sudo cmake --install deps/fmt/build
+      - name: Install downstream solver dependencies
+        if: matrix.project == 'smooth_feedback'
+        run: sudo apt-get install -y --no-install-recommends coinor-libipopt-dev liblapack-dev libblas-dev
 
       - name: Install autodiff
         run: |
-          git clone --depth 1 --branch v1.1.2 https://github.com/autodiff/autodiff.git deps/autodiff
+          git init deps/autodiff
+          # autodiff v1.1.2
+          git -C deps/autodiff fetch --depth 1 https://github.com/autodiff/autodiff.git 2e2f3a2b16afcd9c04e76c8a689e9fd23ff78679
+          git -C deps/autodiff checkout --detach FETCH_HEAD
           cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
             -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
@@ -53,6 +62,10 @@ jobs:
 
       - name: Test downstream against this checkout
         if: matrix.project == 'smooth_feedback'
+        env:
+          # Ubuntu's Ipopt initializes Open MPI before main. Its memory patcher conflicts with ASan.
+          OMPI_MCA_memory: "^patcher"
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/mpi.lsan
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/smooth"
           cmake --install build
@@ -62,16 +75,53 @@ jobs:
           cmake --build feedback-build
           ctest --test-dir feedback-build --output-on-failure --no-tests=error
 
-      - name: Collect coverage
+      - name: Collect library coverage
         if: matrix.project == 'smooth'
+        id: report
         run: |
-          lcov --capture --directory build/tests/CMakeFiles --base-directory "$PWD" \
-            --include "$PWD/include/*" -o coverage.info
-          lcov --summary coverage.info
+          lcov --capture --directory build/ci/tests/CMakeFiles --base-directory "$PWD" \
+            --include "$PWD/include/*" --exclude "$PWD/include/smooth/external/*" -o coverage.info
+          awk -F: '/^LF:/ { total += $2 } /^LH:/ { hit += $2 }
+            END { if (!total) exit 1; printf "percent=%.1f%%\n", 100 * hit / total }' coverage.info >> "$GITHUB_OUTPUT"
+          genhtml coverage.info --output-directory coverage --prefix "$PWD"
+          {
+            echo '### Library coverage'
+            echo '```'
+            lcov --summary coverage.info 2>&1
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: codecov/codecov-action@v7.2.0
+      - name: Save HTML and LCOV reports
         if: matrix.project == 'smooth'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          files: coverage.info
-          disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}
+          name: coverage
+          path: |
+            coverage/
+            coverage.info
+          if-no-files-found: error
+
+  badge:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Generate Shields endpoint
+        env:
+          COVERAGE: ${{ needs.build.outputs.coverage }}
+        run: |
+          mkdir badge
+          jq -n --arg value "$COVERAGE" \
+            '{schemaVersion: 1, label: "coverage", message: $value, color: "blue"}' > badge/coverage.json
+      - name: Publish coverage badge
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: coverage
+          publish_dir: ./badge
