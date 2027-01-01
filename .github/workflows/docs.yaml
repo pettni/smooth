@@ -6,12 +6,14 @@ on:
 
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
-      - uses: mattnotmitt/doxygen-action@v1
+      - uses: actions/checkout@v7.0.1
+      - uses: mattnotmitt/doxygen-action@v1.3.3
       - run: sudo cp -r media doc/
-      - uses: peaceiris/actions-gh-pages@v3
+      - uses: peaceiris/actions-gh-pages@v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
