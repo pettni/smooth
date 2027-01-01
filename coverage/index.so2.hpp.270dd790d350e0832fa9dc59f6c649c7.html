@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>GCC Code Coverage Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+  </head>
+
+  <body>
+    <header>
+      <h1>GCC Code Coverage Report</h1>
+
+      <hr/>
+
+      <div class="summary">
+<div>
+  <table class="legend">
+    <tr>
+      <th scope="row">Directory:</th>
+      <td>include/smooth/</td>
+    </tr>
+    <tr>
+      <th scope="row">File:</th>
+      <td>include/smooth/detail/so2.hpp</td>
+    </tr>
+    <tr>
+      <th scope="row">Date:</th>
+      <td>2027-01-01 18:08:39</td>
+    </tr>
+  </table>
+</div>
+<div>
+  <table class="coverage">
+    <tr>
+      <th></th>
+      <th scope="col">Exec</th>
+      <th scope="col">Total</th>
+      <th scope="col">Coverage</th>
+    </tr>
+    <tr>
+      <th scope="row">Lines:</th>
+      <td>18</td>
+      <td>18</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Functions:</th>
+      <td>24</td>
+      <td>24</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Branches:</th>
+      <td>90</td>
+      <td>170</td>
+      <td class="coverage-low">52.9%</td>
+    </tr>
+  </table>
+</div>
+      </div>
+
+      <hr/>
+    </header>
+
+    <nav>
+<details>
+  <summary>List of functions</summary>
+  <table class="listOfFunctions">
+    <tr>
+      <th>Function (Line)</th>
+      <th>Call count</th>
+      <th>Block coverage</th>
+    </tr>
+    <tr><td><a href="#l58">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt; &gt;::composition(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 58)</a></td><td>called 270 times, returned 270 times</td><td>70.0%</td></tr>
+    <tr><td><a href="#l71">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt; &gt;::exp(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 71)</a></td><td>called 180 times, returned 180 times</td><td>69.0%</td></tr>
+    <tr><td><a href="#l63">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt; &gt;::inverse(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 63)</a></td><td>called 90 times, returned 90 times</td><td>70.0%</td></tr>
+    <tr><td><a href="#l65">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt; &gt;::log(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 1, 1, 0, 1, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 65)</a></td><td>called 90 times, returned 90 times</td><td>73.0%</td></tr>
+    <tr><td><a href="#l56">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt; &gt;::matrix(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;autodiff::detail::Dual&lt;double, double&gt;, autodiff::detail::Dual&lt;double, double&gt; &gt;, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 56)</a></td><td>called 360 times, returned 360 times</td><td>73.0%</td></tr>
+    <tr><td><a href="#l77">smooth::v1_1::SO2Impl&lt;autodiff::detail::Dual&lt;double, double&gt; &gt;::hat(Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;double, double&gt;, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;autodiff::detail::Dual&lt;double, double&gt;, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 77)</a></td><td>called 160 times, returned 160 times</td><td>70.0%</td></tr>
+    <tr><td><a href="#l58">smooth::v1_1::SO2Impl&lt;double&gt;::composition(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 58)</a></td><td>called 7068 times, returned 7068 times</td><td>81.0%</td></tr>
+    <tr><td><a href="#l71">smooth::v1_1::SO2Impl&lt;double&gt;::exp(Eigen::Ref&lt;Eigen::Matrix&lt;double, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 71)</a></td><td>called 4896 times, returned 4896 times</td><td>72.0%</td></tr>
+    <tr><td><a href="#l77">smooth::v1_1::SO2Impl&lt;double&gt;::hat(Eigen::Ref&lt;Eigen::Matrix&lt;double, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 77)</a></td><td>called 6126 times, returned 6126 times</td><td>72.0%</td></tr>
+    <tr><td><a href="#l63">smooth::v1_1::SO2Impl&lt;double&gt;::inverse(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 63)</a></td><td>called 3557 times, returned 3557 times</td><td>72.0%</td></tr>
+    <tr><td><a href="#l65">smooth::v1_1::SO2Impl&lt;double&gt;::log(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 1, 1, 0, 1, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 65)</a></td><td>called 1118 times, returned 1118 times</td><td>81.0%</td></tr>
+    <tr><td><a href="#l56">smooth::v1_1::SO2Impl&lt;double&gt;::matrix(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 56)</a></td><td>called 12790 times, returned 12790 times</td><td>74.0%</td></tr>
+    <tr><td><a href="#l47">smooth::v1_1::SO2Impl&lt;double&gt;::setIdentity(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 47)</a></td><td>called 104 times, returned 104 times</td><td>67.0%</td></tr>
+    <tr><td><a href="#l49">smooth::v1_1::SO2Impl&lt;double&gt;::setRandom(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 49)</a></td><td>called 801 times, returned 801 times</td><td>75.0%</td></tr>
+    <tr><td><a href="#l79">smooth::v1_1::SO2Impl&lt;double&gt;::vee(Eigen::Ref&lt;Eigen::Matrix&lt;double, 2, 2, 0, 2, 2&gt; const, 0, Eigen::OuterStride&lt;-1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;double, 1, 1, 0, 1, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 79)</a></td><td>called 640 times, returned 640 times</td><td>81.0%</td></tr>
+    <tr><td><a href="#l58">smooth::v1_1::SO2Impl&lt;float&gt;::composition(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 58)</a></td><td>called 442 times, returned 442 times</td><td>81.0%</td></tr>
+    <tr><td><a href="#l71">smooth::v1_1::SO2Impl&lt;float&gt;::exp(Eigen::Ref&lt;Eigen::Matrix&lt;float, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 71)</a></td><td>called 482 times, returned 482 times</td><td>74.0%</td></tr>
+    <tr><td><a href="#l77">smooth::v1_1::SO2Impl&lt;float&gt;::hat(Eigen::Ref&lt;Eigen::Matrix&lt;float, 1, 1, 0, 1, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 77)</a></td><td>called 617 times, returned 617 times</td><td>72.0%</td></tr>
+    <tr><td><a href="#l63">smooth::v1_1::SO2Impl&lt;float&gt;::inverse(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 63)</a></td><td>called 161 times, returned 161 times</td><td>72.0%</td></tr>
+    <tr><td><a href="#l65">smooth::v1_1::SO2Impl&lt;float&gt;::log(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 1, 1, 0, 1, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 65)</a></td><td>called 292 times, returned 292 times</td><td>82.0%</td></tr>
+    <tr><td><a href="#l56">smooth::v1_1::SO2Impl&lt;float&gt;::matrix(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt; const, 0, Eigen::InnerStride&lt;1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 2, 0, 2, 2&gt;, 0, Eigen::OuterStride&lt;-1&gt; &gt;) (line 56)</a></td><td>called 752 times, returned 752 times</td><td>74.0%</td></tr>
+    <tr><td><a href="#l47">smooth::v1_1::SO2Impl&lt;float&gt;::setIdentity(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 47)</a></td><td>called 3 times, returned 3 times</td><td>67.0%</td></tr>
+    <tr><td><a href="#l49">smooth::v1_1::SO2Impl&lt;float&gt;::setRandom(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 1, 0, 2, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 49)</a></td><td>called 360 times, returned 360 times</td><td>77.0%</td></tr>
+    <tr><td><a href="#l79">smooth::v1_1::SO2Impl&lt;float&gt;::vee(Eigen::Ref&lt;Eigen::Matrix&lt;float, 2, 2, 0, 2, 2&gt; const, 0, Eigen::OuterStride&lt;-1&gt; &gt; const&amp;, Eigen::Ref&lt;Eigen::Matrix&lt;float, 1, 1, 0, 1, 1&gt;, 0, Eigen::InnerStride&lt;1&gt; &gt;) (line 79)</a></td><td>called 120 times, returned 120 times</td><td>81.0%</td></tr>
+  </table>
+</details>
+
+    </nav>
+
+    <main>
+<div class="file-source">
+  <table>
+    <tr>
+      <th align="right">Line</th>
+      <th align="right">Branch</th>
+      <th align="right">Exec</th>
+      <th align="left">Source</th>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l1" href="#l1">1</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="c1">// Copyright (C) 2021-2022 Petter Nilsson. MIT License.</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l2" href="#l2">2</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l3" href="#l3">3</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#pragma once</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l4" href="#l4">4</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l5" href="#l5">5</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Eigen/Core&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l6" href="#l6">6</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l7" href="#l7">7</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;common.hpp&quot;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l8" href="#l8">8</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l9" href="#l9">9</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">SMOOTH_BEGIN_NAMESPACE</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l10" href="#l10">10</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l11" href="#l11">11</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm">/**</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l12" href="#l12">12</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * @brief SO(2) Lie Group represented as U(1)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l13" href="#l13">13</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> *</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l14" href="#l14">14</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Memory layout</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l15" href="#l15">15</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * -------------</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l16" href="#l16">16</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Group:    qz qw</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l17" href="#l17">17</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Tangent:  Ωz</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l18" href="#l18">18</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> *</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l19" href="#l19">19</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Lie group Matrix form</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l20" href="#l20">20</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * ---------------------</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l21" href="#l21">21</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * [ qw -qz ]</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l22" href="#l22">22</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * [ qz  qw ]</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l23" href="#l23">23</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> *</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l24" href="#l24">24</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Lie algebra Matrix form</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l25" href="#l25">25</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * -----------------------</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l26" href="#l26">26</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * [ 0 -Ωz ]</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l27" href="#l27">27</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * [ Ωz  0 ]</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l28" href="#l28">28</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> *</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l29" href="#l29">29</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Constraints</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l30" href="#l30">30</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * -----------</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l31" href="#l31">31</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Group:   qz * qz + qw * qw = 1</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l32" href="#l32">32</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> * Tangent: -pi &lt; Ωz &lt;= pi</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l33" href="#l33">33</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm"> */</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l34" href="#l34">34</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">_Scalar</span><span class="o">&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l35" href="#l35">35</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">class</span><span class="w"> </span><span class="nc">SO2Impl</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l36" href="#l36">36</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l37" href="#l37">37</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">public</span><span class="o">:</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l38" href="#l38">38</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Scalar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_Scalar</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l39" href="#l39">39</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l40" href="#l40">40</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">RepSize</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l41" href="#l41">41</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Dim</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l42" href="#l42">42</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Dof</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l43" href="#l43">43</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsCommutative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l44" href="#l44">44</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l45" href="#l45">45</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="n">SMOOTH_DEFINE_REFS</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l46" href="#l46">46</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l47" href="#l47">47</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">2/4</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 107 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 10 taken 107 times.</div>
+          <div class="notTakenBranch">&cross; Branch 11 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">113</td>
+      <td class="src partialCoveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setIdentity</span><span class="p">(</span><span class="n">GRefOut</span><span class="w"> </span><span class="n">g_out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">g_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l48" href="#l48">48</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l49" href="#l49">49</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2221</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setRandom</span><span class="p">(</span><span class="n">GRefOut</span><span class="w"> </span><span class="n">g_out</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l50" href="#l50">50</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l51" href="#l51">51</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l52" href="#l52">52</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2221</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Scalar</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">internal</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">random_impl</span><span class="o">&lt;</span><span class="n">Scalar</span><span class="o">&gt;::</span><span class="n">run</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">M_PI</span><span class="p">));</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l53" href="#l53">53</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">4/7</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 801 times.</div>
+          <div class="takenBranch">&check; Branch 5 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 6 not taken.</div>
+          <div class="takenBranch">&check; Branch 10 taken 801 times.</div>
+          <div class="notTakenBranch">&cross; Branch 11 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 13 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">2221</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">g_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">u</span><span class="p">),</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">u</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l54" href="#l54">54</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2221</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l55" href="#l55">55</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l56" href="#l56">56</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">15/30</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 13902 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 8 taken 13902 times.</div>
+          <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
+          <div class="takenBranch">&check; Branch 14 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 15 not taken.</div>
+          <div class="takenBranch">&check; Branch 16 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 17 not taken.</div>
+          <div class="takenBranch">&check; Branch 18 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 19 not taken.</div>
+          <div class="takenBranch">&check; Branch 22 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 23 not taken.</div>
+          <div class="takenBranch">&check; Branch 24 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 25 not taken.</div>
+          <div class="takenBranch">&check; Branch 26 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 27 not taken.</div>
+          <div class="takenBranch">&check; Branch 28 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 29 not taken.</div>
+          <div class="takenBranch">&check; Branch 32 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 33 not taken.</div>
+          <div class="takenBranch">&check; Branch 34 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 35 not taken.</div>
+          <div class="takenBranch">&check; Branch 36 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 37 not taken.</div>
+          <div class="takenBranch">&check; Branch 38 taken 13542 times.</div>
+          <div class="notTakenBranch">&cross; Branch 39 not taken.</div>
+          <div class="takenBranch">&check; Branch 42 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 43 not taken.</div>
+          <div class="takenBranch">&check; Branch 46 taken 360 times.</div>
+          <div class="notTakenBranch">&cross; Branch 47 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">17487</td>
+      <td class="src partialCoveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">GRefIn</span><span class="w"> </span><span class="n">g_in</span><span class="p">,</span><span class="w"> </span><span class="n">MRefOut</span><span class="w"> </span><span class="n">m_out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">m_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">g_in</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="n">g_in</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">g_in</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">g_in</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l57" href="#l57">57</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l58" href="#l58">58</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">9854</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">composition</span><span class="p">(</span><span class="n">GRefIn</span><span class="w"> </span><span class="n">g_in1</span><span class="p">,</span><span class="w"> </span><span class="n">GRefIn</span><span class="w"> </span><span class="n">g_in2</span><span class="p">,</span><span class="w"> </span><span class="n">GRefOut</span><span class="w"> </span><span class="n">g_out</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l59" href="#l59">59</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l60" href="#l60">60</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">22/42</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 7 taken 270 times.</div>
+          <div class="takenBranch">&check; Branch 8 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 7510 times.</div>
+          <div class="takenBranch">&check; Branch 13 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 14 not taken.</div>
+          <div class="takenBranch">&check; Branch 16 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 17 not taken.</div>
+          <div class="takenBranch">&check; Branch 20 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 21 not taken.</div>
+          <div class="takenBranch">&check; Branch 22 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 23 not taken.</div>
+          <div class="takenBranch">&check; Branch 26 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 27 not taken.</div>
+          <div class="takenBranch">&check; Branch 28 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 29 not taken.</div>
+          <div class="takenBranch">&check; Branch 30 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 31 not taken.</div>
+          <div class="takenBranch">&check; Branch 34 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 35 not taken.</div>
+          <div class="takenBranch">&check; Branch 36 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 37 not taken.</div>
+          <div class="takenBranch">&check; Branch 38 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 39 not taken.</div>
+          <div class="takenBranch">&check; Branch 40 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 41 not taken.</div>
+          <div class="takenBranch">&check; Branch 42 taken 7510 times.</div>
+          <div class="notTakenBranch">&cross; Branch 43 not taken.</div>
+          <div class="takenBranch">&check; Branch 49 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 50 not taken.</div>
+          <div class="takenBranch">&check; Branch 55 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 56 not taken.</div>
+          <div class="takenBranch">&check; Branch 64 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 65 not taken.</div>
+          <div class="takenBranch">&check; Branch 70 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 71 not taken.</div>
+          <div class="takenBranch">&check; Branch 78 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 79 not taken.</div>
+          <div class="takenBranch">&check; Branch 82 taken 270 times.</div>
+          <div class="notTakenBranch">&cross; Branch 83 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">9854</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">g_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">g_in1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g_in2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g_in1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g_in2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">g_in1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g_in2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g_in1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">g_in2</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l61" href="#l61">61</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">9854</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l62" href="#l62">62</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l63" href="#l63">63</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">9/18</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 3718 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 6 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 7 not taken.</div>
+          <div class="takenBranch">&check; Branch 8 taken 3718 times.</div>
+          <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 13 not taken.</div>
+          <div class="takenBranch">&check; Branch 14 taken 3718 times.</div>
+          <div class="notTakenBranch">&cross; Branch 15 not taken.</div>
+          <div class="takenBranch">&check; Branch 16 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 17 not taken.</div>
+          <div class="takenBranch">&check; Branch 18 taken 3718 times.</div>
+          <div class="notTakenBranch">&cross; Branch 19 not taken.</div>
+          <div class="takenBranch">&check; Branch 22 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 23 not taken.</div>
+          <div class="takenBranch">&check; Branch 26 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 27 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">4872</td>
+      <td class="src partialCoveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">inverse</span><span class="p">(</span><span class="n">GRefIn</span><span class="w"> </span><span class="n">g_in</span><span class="p">,</span><span class="w"> </span><span class="n">GRefOut</span><span class="w"> </span><span class="n">g_out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">g_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">-</span><span class="n">g_in</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">g_in</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l64" href="#l64">64</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l65" href="#l65">65</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2664</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">GRefIn</span><span class="w"> </span><span class="n">g_in</span><span class="p">,</span><span class="w"> </span><span class="n">TRefOut</span><span class="w"> </span><span class="n">a_out</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l66" href="#l66">66</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l67" href="#l67">67</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">atan2</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l68" href="#l68">68</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">7/13</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 1410 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 6 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 7 not taken.</div>
+          <div class="takenBranch">&check; Branch 8 taken 1410 times.</div>
+          <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 1208 times.</div>
+          <div class="takenBranch">&check; Branch 13 taken 292 times.</div>
+          <div class="notTakenBranch">&cross; Branch 14 not taken.</div>
+          <div class="takenBranch">&check; Branch 18 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 19 not taken.</div>
+          <div class="takenBranch">&check; Branch 22 taken 90 times.</div>
+          <div class="notTakenBranch">&cross; Branch 23 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">2664</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">a_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">atan2</span><span class="p">(</span><span class="n">g_in</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">g_in</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l69" href="#l69">69</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2664</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l70" href="#l70">70</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l71" href="#l71">71</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">7232</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">TRefIn</span><span class="w"> </span><span class="n">a_in</span><span class="p">,</span><span class="w"> </span><span class="n">GRefOut</span><span class="w"> </span><span class="n">g_out</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l72" href="#l72">72</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l73" href="#l73">73</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l74" href="#l74">74</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">13/23</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 5378 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 6 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 7 not taken.</div>
+          <div class="takenBranch">&check; Branch 8 taken 4896 times.</div>
+          <div class="takenBranch">&check; Branch 9 taken 482 times.</div>
+          <div class="notTakenBranch">&cross; Branch 10 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 13 not taken.</div>
+          <div class="takenBranch">&check; Branch 14 taken 4896 times.</div>
+          <div class="takenBranch">&check; Branch 15 taken 482 times.</div>
+          <div class="takenBranch">&check; Branch 16 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 17 not taken.</div>
+          <div class="takenBranch">&check; Branch 18 taken 4896 times.</div>
+          <div class="notTakenBranch">&cross; Branch 19 not taken.</div>
+          <div class="takenBranch">&check; Branch 20 taken 482 times.</div>
+          <div class="notTakenBranch">&cross; Branch 21 not taken.</div>
+          <div class="takenBranch">&check; Branch 24 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 25 not taken.</div>
+          <div class="takenBranch">&check; Branch 30 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 31 not taken.</div>
+          <div class="takenBranch">&check; Branch 34 taken 180 times.</div>
+          <div class="notTakenBranch">&cross; Branch 35 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">7232</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">g_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">a_in</span><span class="p">.</span><span class="n">x</span><span class="p">()),</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">a_in</span><span class="p">.</span><span class="n">x</span><span class="p">());</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l75" href="#l75">75</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">7232</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l76" href="#l76">76</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l77" href="#l77">77</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">15/27</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 6743 times.</div>
+          <div class="takenBranch">&check; Branch 5 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 6 not taken.</div>
+          <div class="takenBranch">&check; Branch 9 taken 160 times.</div>
+          <div class="takenBranch">&check; Branch 10 taken 6743 times.</div>
+          <div class="notTakenBranch">&cross; Branch 11 not taken.</div>
+          <div class="takenBranch">&check; Branch 14 taken 6743 times.</div>
+          <div class="notTakenBranch">&cross; Branch 15 not taken.</div>
+          <div class="takenBranch">&check; Branch 17 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 18 not taken.</div>
+          <div class="takenBranch">&check; Branch 20 taken 6743 times.</div>
+          <div class="notTakenBranch">&cross; Branch 21 not taken.</div>
+          <div class="takenBranch">&check; Branch 23 taken 160 times.</div>
+          <div class="takenBranch">&check; Branch 24 taken 6743 times.</div>
+          <div class="notTakenBranch">&cross; Branch 25 not taken.</div>
+          <div class="takenBranch">&check; Branch 27 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 28 not taken.</div>
+          <div class="takenBranch">&check; Branch 30 taken 6743 times.</div>
+          <div class="notTakenBranch">&cross; Branch 31 not taken.</div>
+          <div class="takenBranch">&check; Branch 33 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 34 not taken.</div>
+          <div class="takenBranch">&check; Branch 37 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 38 not taken.</div>
+          <div class="takenBranch">&check; Branch 44 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 45 not taken.</div>
+          <div class="takenBranch">&check; Branch 48 taken 160 times.</div>
+          <div class="notTakenBranch">&cross; Branch 49 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">10380</td>
+      <td class="src partialCoveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hat</span><span class="p">(</span><span class="n">TRefIn</span><span class="w"> </span><span class="n">a_in</span><span class="p">,</span><span class="w"> </span><span class="n">MRefOut</span><span class="w"> </span><span class="n">A_out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">A_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="n">a_in</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">a_in</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l78" href="#l78">78</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l79" href="#l79">79</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+        <summary class="linebranchSummary">3/6</summary>
+        <div class="linebranchContents">
+          <div class="takenBranch">&check; Branch 4 taken 760 times.</div>
+          <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
+          <div class="takenBranch">&check; Branch 8 taken 760 times.</div>
+          <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
+          <div class="takenBranch">&check; Branch 12 taken 760 times.</div>
+          <div class="notTakenBranch">&cross; Branch 13 not taken.</div>
+        </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">1520</td>
+      <td class="src partialCoveredLine"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">vee</span><span class="p">(</span><span class="n">MRefIn</span><span class="w"> </span><span class="n">A_in</span><span class="p">,</span><span class="w"> </span><span class="n">TRefOut</span><span class="w"> </span><span class="n">a_out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a_out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">A_in</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">A_in</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Scalar</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l80" href="#l80">80</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l81" href="#l81">81</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l82" href="#l82">82</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">SMOOTH_END_NAMESPACE</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l83" href="#l83">83</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+  </table>
+</div>
+      <hr/>
+    </main>
+
+    <footer>
+      Generated by: <a href="http://gcovr.com/en/7.2">GCOVR (Version 7.2)</a>
+    </footer>
+  </body>
+</html>
