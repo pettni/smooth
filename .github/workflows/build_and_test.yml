@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [smooth, smooth_feedback]
+        preset: [ci-debug, ci-release, smooth_feedback]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,7 +40,7 @@ jobs:
             cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr
 
       - name: Install downstream solver dependencies
-        if: matrix.project == 'smooth_feedback'
+        if: matrix.preset == 'smooth_feedback'
         run: sudo apt-get install -y --no-install-recommends coinor-libipopt-dev liblapack-dev libblas-dev
 
       - name: Install autodiff
@@ -54,11 +54,14 @@ jobs:
           sudo cmake --install deps/autodiff/build
 
       - name: Build and test smooth
-        if: matrix.project == 'smooth'
-        run: cmake --workflow --preset ci
+        if: matrix.preset != 'smooth_feedback'
+        run: |
+          cmake --preset ci
+          cmake --build --preset ${{ matrix.preset }}
+          ctest --preset ${{ matrix.preset }}
 
       - name: Test downstream against this checkout
-        if: matrix.project == 'smooth_feedback'
+        if: matrix.preset == 'smooth_feedback'
         env:
           # Ubuntu's Ipopt initializes Open MPI before main. Its memory patcher conflicts with ASan.
           OMPI_MCA_memory: "^patcher"
@@ -73,7 +76,7 @@ jobs:
           ctest --test-dir feedback-build --output-on-failure --no-tests=error
 
       - name: Collect library coverage
-        if: matrix.project == 'smooth'
+        if: matrix.preset == 'ci-debug'
         run: |
           mkdir -p coverage/badge
           gcovr build/ci/tests/CMakeFiles --filter include/ --exclude include/smooth/external/ \
@@ -85,7 +88,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save HTML and LCOV reports
-        if: matrix.project == 'smooth'
+        if: matrix.preset == 'ci-debug'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
