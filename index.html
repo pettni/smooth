@@ -285,15 +285,42 @@ Non-linear least squares optimization</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now g1 == g2.inverse()</span></div>
 <div class="ttc" id="amanifold_8hpp_html_aae2778b33d13e4a38977b17a19525726"><div class="ttname"><a href="manifold_8hpp.html#aae2778b33d13e4a38977b17a19525726">cast</a></div><div class="ttdeci">CastT&lt; NewScalar, M &gt; cast(const M &amp;m)</div><div class="ttdoc">Cast to different scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00154">manifold.hpp:154</a></div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+</div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Block-structured least squares</h4>
+<p>If each residual depends on only a few variables, you can supply local Jacobians without building a global one. Keep <span class="tt">operator()</span> for trial evaluations and implement <span class="tt">linearize</span> for the accepted state.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>Problem</div>
+<div class="line">{</div>
+<div class="line">  Eigen::Vector2d operator()(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">  </span>{</div>
+<div class="line">    <span class="keywordflow">return</span> {a - 1., b - a - 2.};</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">void</span> linearize(smooth::BlockAccumulator &amp; out, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">  </span>{</div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> r = (*this)(a, b);</div>
+<div class="line">    out.add_row(r[0], std::array{1.}, std::array&lt;Eigen::Index, 1&gt;{0});</div>
+<div class="line">    out.add_row(r[1], std::array{-1., 1.}, std::array&lt;Eigen::Index, 2&gt;{0, 1});</div>
+<div class="line">  }</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line">Problem problem;</div>
+<div class="line"><span class="keywordtype">double</span> a = 0., b = 0.;</div>
+<div class="line">smooth::minimize(smooth::block_objective(problem), smooth::wrt(a, b));</div>
+<div class="line"><span class="comment">// a = 1, b = 3</span></div>
+</div><!-- fragment --><p>Columns index the concatenated <b>tangent</b> coordinates in <span class="tt">wrt</span> order. Emit complete rows in the same order and with the same weighting as <span class="tt">operator()</span>. Splitting a row across calls would lose cross terms. For a group of rows, use <span class="tt">out.add(r, J, columns)</span> with a double-precision residual column and its local right Jacobian. You can obtain both from <span class="tt">smooth::diff::dr&lt;1&gt;</span> on the relevant arguments. Omit <span class="tt">columns</span> when <span class="tt">J</span> already spans the full tangent in order. The accumulator consumes the inputs immediately, so local buffers can be reused.</p>
+<p>This opt-in path stores the residuals and a dense normal matrix. It is intended for many measurements and a modest number of active coordinates. Keep the regular sparse Jacobian path for large sparse systems. The <span class="tt">block_objective</span> adapter borrows the objective for the duration of the solve.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Piecewise polynomial curve evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="spline_8hpp.html" title="Piecewise polynomial splines on lie groups.">spline/spline.hpp</a>.</p>
 <p>These splines are piecewise defined via <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial">Bernstein polynomials</a> and pass through the control points. See examples/spline_fit.cpp for usage.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 B-spline evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="bspline_8hpp.html" title="B-splines on Lie groups.">spline/bspline.hpp</a>.</p>
 <p>The B-spline basis functions have local support, A B-spline generally does not pass through its control points. See examples/spline_fit.cpp and examples/bspline.cpp for usage.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Compatibility</h1>
 <p>Utility headers for interfacing with adjacent software are included.</p>
 <ul>
@@ -302,7 +329,7 @@ Compatibility</h1>
 <li><a class="el" href="odeint_8hpp.html" title="boost::odeint compatability header.">compat/odeint.hpp</a>: Numerical integration using <a href="https://www.boost.org/doc/libs/1_76_0/libs/numeric/odeint/doc/html/index.html"><span class="tt">boost::odeint</span></a></li>
 <li><a class="el" href="ros_8hpp.html" title="ROS message compatablity header.">compat/ros.hpp</a>: Memory mapping of <a href="https://www.ros.org/">ROS/ROS2</a> message types</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Related Projects</h1>
 <ul>
 <li><a href="https://pettni.github.io/smooth_feedback">smooth_feedback</a> utilizes <span class="tt">smooth</span> for control and estimation on Lie groups.</li>

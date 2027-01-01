@@ -134,8 +134,10 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="center"><img src="tr__solver_8hpp__dep__incl.png" border="0" usemap="#ainclude_2smooth_2optim_2tr__solver_8hppdep" loading="lazy" alt=""/></div>
 <map name="ainclude_2smooth_2optim_2tr__solver_8hppdep" id="ainclude_2smooth_2optim_2tr__solver_8hppdep">
 <area shape="rect" title="Trust region algorithms for determining step size." alt="" coords="19,5,183,50"/>
-<area shape="rect" href="optim_8hpp_source.html" title=" " alt="" coords="5,98,197,126"/>
-<area shape="poly" title=" " alt="" coords="103,64,103,98,99,96,99,68"/>
+<area shape="rect" href="linearization_8hpp_source.html" title=" " alt="" coords="19,98,183,143"/>
+<area shape="poly" title=" " alt="" coords="102,63,104,98,98,97,100,68"/>
+<area shape="rect" href="optim_8hpp_source.html" title=" " alt="" coords="5,191,197,218"/>
+<area shape="poly" title=" " alt="" coords="103,157,103,191,99,189,99,160"/>
 </map>
 </div>
 </div>
@@ -341,7 +343,7 @@ template&lt;typename D2, typename D3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>{dx, λ} where dx is the (approximate) minimizer of (1) and λ is the corresponding Lagrange multiplier for the inequality constraints.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The current implementation sets the Lagrange multiplier to λ = 1 / Δ.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Theory</h1>
 <p>It can be shown that (1) is equivalent to </p><div class="fragment"><div class="line">min 0.5 ( || J dx + r ||^2 + λ || D dx ||^2 )           (2)</div>
 </div><!-- fragment --><p>for some λ that satisfies the complimentarity condition λ (|| D dx || - Δ) = 0.</p>

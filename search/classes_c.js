@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['workspace_0',['Workspace',['../structlp2d_1_1detail_1_1Workspace.html',1,'lp2d::detail']]]
+  ['trustregionstrategy_0',['TrustRegionStrategy',['../classTrustRegionStrategy.html',1,'']]]
 ];

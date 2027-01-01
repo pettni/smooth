@@ -1,5 +1,7 @@
 <map id="include/smooth/optim/tr_solver.hpp" name="include/smooth/optim/tr_solver.hpp">
 <area shape="rect" id="Node000001" title="Trust region algorithms for determining step size." alt="" coords="19,5,183,50"/>
-<area shape="rect" id="Node000002" href="$optim_8hpp_source.html" title=" " alt="" coords="5,98,197,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,64,103,98,99,96,99,68"/>
+<area shape="rect" id="Node000002" href="$linearization_8hpp_source.html" title=" " alt="" coords="19,98,183,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,63,104,98,98,97,100,68"/>
+<area shape="rect" id="Node000003" href="$optim_8hpp_source.html" title=" " alt="" coords="5,191,197,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,157,103,191,99,189,99,160"/>
 </map>
