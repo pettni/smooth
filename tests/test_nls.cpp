@@ -207,3 +207,35 @@ TEST(NLS, RetryAtSamePoint)
   EXPECT_EQ(f.jacobians, static_cast<int>(callbacks - 1));
   EXPECT_EQ(f.evaluations, f.jacobians + static_cast<int>(result.iter));
 }
+
+TEST(NLS, BorrowedJacobianAndInPlaceResidual)
+{
+  struct Residual : Eigen::Vector2d
+  {
+    explicit Residual(double x) : Eigen::Vector2d(x * x - 2., 0.) {}
+    Residual(const Residual &) = delete;
+  };
+  struct Objective
+  {
+    Eigen::SparseMatrix<double> J{2, 1};
+    int trials = 0, updates = 0;
+    Residual operator()(double x)
+    {
+      ++trials;
+      return Residual(x);
+    }
+    std::tuple<Residual, const Eigen::SparseMatrix<double> &> value_and_jacobian(double x)
+    {
+      ++updates;
+      J.coeffRef(0, 0) = 2. * x;
+      return std::tuple<Residual, const Eigen::SparseMatrix<double> &>(x, J);
+    }
+  } f;
+
+  double x = .01;
+  int callbacks = 0;
+  smooth::minimize<smooth::diff::Type::Analytic>(f, smooth::wrt(x), [&](double) { ++callbacks; });
+  EXPECT_NEAR(x, std::sqrt(2.), 1e-6);
+  EXPECT_GT(f.trials, f.updates);
+  EXPECT_EQ(f.updates, callbacks - 1);
+}

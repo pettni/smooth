@@ -248,6 +248,51 @@ smooth::minimize(f, smooth::wrt(g1));
 // Now g1 == g2.inverse()
 ```
 
+#### Block-structured least squares
+
+If each residual depends on only a few variables, you can supply local
+Jacobians without building a global one. Keep `operator()` for trial
+evaluations and implement `linearize` for the accepted state.
+
+```cpp
+#include <array>
+#include <smooth/optim.hpp>
+
+struct Problem
+{
+  Eigen::Vector2d operator()(double a, double b) const
+  {
+    return {a - 1., b - a - 2.};
+  }
+
+  void linearize(smooth::BlockAccumulator & out, double a, double b) const
+  {
+    const auto r = (*this)(a, b);
+    out.add_row(r[0], std::array{1.}, std::array<Eigen::Index, 1>{0});
+    out.add_row(r[1], std::array{-1., 1.}, std::array<Eigen::Index, 2>{0, 1});
+  }
+};
+
+Problem problem;
+double a = 0., b = 0.;
+smooth::minimize(smooth::block_objective(problem), smooth::wrt(a, b));
+// a = 1, b = 3
+```
+
+Columns index the concatenated **tangent** coordinates in `wrt` order.
+Emit complete rows in the same order and with the same weighting as
+`operator()`. Splitting a row across calls would lose cross terms.
+For a group of rows, use `out.add(r, J, columns)` with a double-precision
+residual column and its local right Jacobian. You can obtain both from
+`smooth::diff::dr<1>` on the relevant arguments. Omit `columns` when
+`J` already spans the full tangent in order. The accumulator consumes
+the inputs immediately, so local buffers can be reused.
+
+This opt-in path stores the residuals and a dense normal matrix. It is
+intended for many measurements and a modest number of active coordinates.
+Keep the regular sparse Jacobian path for large sparse systems. The
+`block_objective` adapter borrows the objective for the duration of the solve.
+
 ### Piecewise polynomial curve evaluation and fitting
 
 Available for `LieGroup` types, see spline/spline.hpp.
