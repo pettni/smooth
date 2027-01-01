@@ -1,4 +1,5 @@
 <map id="smooth::Map&lt; geometry_msgs::msg::Quaternion &gt;" name="smooth::Map&lt; geometry_msgs::msg::Quaternion &gt;">
-<area shape="rect" id="node1" title="Memory mapping of ROS message as Lie group type." alt="" coords="10,109,182,151"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,5,187,61"/>
+<area shape="rect" id="Node000001" title="Memory mapping of ROS message as Lie group type." alt="" coords="8,115,203,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,206,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,81,108,115,103,114,104,85"/>
 </map>

@@ -1,5 +1,7 @@
 <map id="Bundle&lt; _Gs &gt;" name="Bundle&lt; _Gs &gt;">
-<area shape="rect" id="node1" title="Storage implementation of Bundle lie group." alt="" coords="37,169,145,196"/>
-<area shape="rect" id="node2" href="$classBundleBase.html" title=" " alt="" coords="19,80,162,121"/>
-<area shape="rect" id="node3" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,5,176,32"/>
+<area shape="rect" id="Node000001" title="Storage implementation of Bundle lie group." alt="" coords="41,174,162,201"/>
+<area shape="rect" id="Node000002" href="$classBundleBase.html" title=" " alt="" coords="22,81,181,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,140,104,174,99,172,100,143"/>
+<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,5,198,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,46,104,81,99,80,100,51"/>
 </map>

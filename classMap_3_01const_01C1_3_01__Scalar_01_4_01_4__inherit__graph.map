@@ -1,5 +1,7 @@
 <map id="Map&lt; const C1&lt; _Scalar &gt; &gt;" name="Map&lt; const C1&lt; _Scalar &gt; &gt;">
-<area shape="rect" id="node1" title="Const memory mapping of C1 Lie group." alt="" coords="5,169,192,196"/>
-<area shape="rect" id="node2" href="$classC1Base.html" title=" " alt="" coords="25,80,172,121"/>
-<area shape="rect" id="node3" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="13,5,184,32"/>
+<area shape="rect" id="Node000001" title="Const memory mapping of C1 Lie group." alt="" coords="5,174,218,201"/>
+<area shape="rect" id="Node000002" href="$classC1Base.html" title=" " alt="" coords="30,81,193,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,140,114,174,109,172,110,143"/>
+<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="15,5,208,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,46,114,81,109,80,110,51"/>
 </map>

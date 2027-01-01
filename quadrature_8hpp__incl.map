@@ -1,11 +1,21 @@
 <map id="include/smooth/polynomial/quadrature.hpp" name="include/smooth/polynomial/quadrature.hpp">
-<area shape="rect" id="node1" title="Compile&#45;time quadrature scheme generation." alt="" coords="62,5,236,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="73,244,124,271"/>
-<area shape="rect" id="node3" title=" " alt="" coords="26,95,98,121"/>
-<area shape="rect" id="node4" title=" " alt="" coords="123,95,175,121"/>
-<area shape="rect" id="node5" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="200,95,277,121"/>
-<area shape="rect" id="node8" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="254,169,374,196"/>
-<area shape="rect" id="node6" title=" " alt="" coords="87,169,152,196"/>
-<area shape="rect" id="node7" title=" " alt="" coords="177,169,230,196"/>
-<area shape="rect" id="node9" title=" " alt="" coords="257,244,372,271"/>
+<area shape="rect" id="Node000001" title="Compile&#45;time quadrature scheme generation." alt="" coords="59,5,258,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="75,249,130,277"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,53,43,72,17,99,10,117,9,136,13,155,22,173,48,208,77,238,72,240,44,212,17,176,8,156,3,136,4,116,12,97,39,68,76,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,98,104,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="133,53,94,89,90,86,136,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="129,98,188,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,48,161,83,156,82,158,53"/>
+<area shape="rect" id="Node000005" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="213,98,296,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="184,48,230,87,225,88,184,53"/>
+<area shape="rect" id="Node000008" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="266,174,401,201"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="237,48,277,68,310,96,327,126,334,159,329,157,322,128,306,100,274,72,237,53"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="90,174,158,201"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="229,128,162,168,159,164,233,125"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="183,174,241,201"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="249,124,229,162,225,158,245,128"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="269,124,311,163,306,163,268,129"/>
+<area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="294,204,146,251,144,246,290,200"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="268,249,398,277"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="335,200,335,235,331,232,331,204"/>
 </map>

@@ -1,8 +1,13 @@
 <map id="include/smooth/manifolds/variant.hpp" name="include/smooth/manifolds/variant.hpp">
-<area shape="rect" id="node1" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="25,5,196,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,56,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="80,95,141,121"/>
-<area shape="rect" id="node4" href="$manifold_8hpp.html" title=" " alt="" coords="165,95,363,121"/>
-<area shape="rect" id="node5" title=" " alt="" coords="153,169,239,196"/>
-<area shape="rect" id="node6" title=" " alt="" coords="263,169,398,196"/>
+<area shape="rect" id="Node000001" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="23,5,213,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,60,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,53,59,89,55,85,97,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="84,98,152,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,48,120,83,115,82,117,53"/>
+<area shape="rect" id="Node000004" href="$manifold_8hpp.html" title=" " alt="" coords="176,98,398,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="163,48,249,90,244,92,162,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="168,174,260,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="277,125,239,165,236,160,272,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="284,174,434,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="301,124,338,163,333,162,299,129"/>
 </map>

@@ -1,8 +1,14 @@
 <map id="include/smooth/lie_groups/native.hpp" name="include/smooth/lie_groups/native.hpp">
-<area shape="rect" id="node1" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="30,5,161,47"/>
-<area shape="rect" id="node2" href="$lie__group_8hpp.html" title=" " alt="" coords="26,95,165,136"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5,184,57,211"/>
-<area shape="rect" id="node4" title=" " alt="" coords="53,259,138,285"/>
-<area shape="rect" id="node5" href="$manifold_8hpp.html" title=" " alt="" coords="133,184,228,211"/>
-<area shape="rect" id="node6" title=" " alt="" coords="163,259,297,285"/>
+<area shape="rect" id="Node000001" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="29,5,174,50"/>
+<area shape="rect" id="Node000002" href="$lie__group_8hpp.html" title=" " alt="" coords="26,98,178,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,48,104,83,99,82,101,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,191,65,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,145,57,180,53,177,85,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="56,266,147,294"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="104,142,104,251,99,250,99,144"/>
+<area shape="rect" id="Node000005" href="$manifold_8hpp.html" title=" " alt="" coords="139,191,246,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="126,140,169,179,164,180,125,146"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="179,218,131,259,128,254,174,220"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="172,266,322,294"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="203,216,231,254,226,253,201,221"/>
 </map>

@@ -1,4 +1,9 @@
 <map id="SE3Base&lt; _Derived &gt;" name="SE3Base&lt; _Derived &gt;">
-<area shape="rect" id="node1" title="Base class for SE3 Lie group types." alt="" coords="20,80,169,107"/>
-<area shape="rect" id="node2" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,184,32"/>
+<area shape="rect" id="Node000001" title="Base class for SE3 Lie group types." alt="" coords="43,81,208,109"/>
+<area shape="rect" id="Node000003" href="$classSE3.html" title=" " alt="" coords="5,157,110,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="106,120,71,158,68,154,100,121"/>
+<area shape="rect" id="Node000004" href="$classSE3.html" title=" " alt="" coords="134,157,253,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,118,184,156,179,156,147,123"/>
+<area shape="rect" id="Node000002" href="$classLieGroupBase.html" title=" " alt="" coords="26,5,225,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,47,128,81,123,80,124,51"/>
 </map>

@@ -1,6 +1,9 @@
 <map id="include/smooth/spline/spline.hpp" name="include/smooth/spline/spline.hpp">
-<area shape="rect" id="node1" title="Piecewise polynomial splines on lie groups." alt="" coords="177,5,325,47"/>
-<area shape="rect" id="node2" href="$dubins_8hpp.html" title="Generate Dubins curves as Spline." alt="" coords="5,95,153,136"/>
-<area shape="rect" id="node3" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="177,95,325,136"/>
-<area shape="rect" id="node4" href="$reparameterize_8hpp.html" title="Reparamterize a Spline to satisfy derivative constraints." alt="" coords="349,95,497,136"/>
+<area shape="rect" id="Node000001" title="Piecewise polynomial splines on lie groups." alt="" coords="193,5,358,50"/>
+<area shape="rect" id="Node000002" href="$dubins_8hpp.html" title="Generate Dubins curves as Spline." alt="" coords="5,98,170,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,56,133,100,131,95,214,58"/>
+<area shape="rect" id="Node000003" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="193,98,358,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,64,278,99,273,96,274,68"/>
+<area shape="rect" id="Node000004" href="$reparameterize_8hpp.html" title="Reparamterize a Spline to satisfy derivative constraints." alt="" coords="381,98,546,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="335,55,422,98,416,98,334,60"/>
 </map>

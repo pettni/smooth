@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['trustregionstrategy_430',['TrustRegionStrategy',['../classTrustRegionStrategy.html',1,'']]]
+  ['trustregionstrategy_0',['TrustRegionStrategy',['../classTrustRegionStrategy.html',1,'']]]
 ];

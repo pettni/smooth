@@ -1,8 +1,13 @@
 <map id="include/smooth/polynomial/basis.hpp" name="include/smooth/polynomial/basis.hpp">
-<area shape="rect" id="node1" title="Compile&#45;time polynomial manipulation." alt="" coords="35,5,209,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,71,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="95,95,149,121"/>
-<area shape="rect" id="node4" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="173,95,293,121"/>
-<area shape="rect" id="node5" title=" " alt="" coords="154,169,205,196"/>
-<area shape="rect" id="node6" title=" " alt="" coords="229,169,343,196"/>
+<area shape="rect" id="Node000001" title="Compile&#45;time polynomial manipulation." alt="" coords="28,5,227,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,74,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,53,67,89,63,85,106,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="98,98,157,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,48,130,83,125,82,126,53"/>
+<area shape="rect" id="Node000004" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="181,98,316,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,48,219,88,214,90,159,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="162,174,218,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="241,125,212,164,208,159,236,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="242,174,373,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="260,124,290,162,285,161,258,129"/>
 </map>

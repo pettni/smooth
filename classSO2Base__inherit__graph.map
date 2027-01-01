@@ -1,4 +1,9 @@
 <map id="SO2Base&lt; _Derived &gt;" name="SO2Base&lt; _Derived &gt;">
-<area shape="rect" id="node1" title="Base class for SO2 Lie group types." alt="" coords="19,80,170,107"/>
-<area shape="rect" id="node2" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,184,32"/>
+<area shape="rect" id="Node000001" title="Base class for SO2 Lie group types." alt="" coords="43,81,210,109"/>
+<area shape="rect" id="Node000003" href="$classSO2.html" title=" " alt="" coords="5,157,112,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,120,72,158,69,154,101,121"/>
+<area shape="rect" id="Node000004" href="$classSO2.html" title=" " alt="" coords="135,157,256,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="151,118,186,156,181,156,148,123"/>
+<area shape="rect" id="Node000002" href="$classLieGroupBase.html" title=" " alt="" coords="27,5,226,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,47,129,81,124,80,125,51"/>
 </map>

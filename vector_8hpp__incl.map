@@ -1,10 +1,17 @@
 <map id="include/smooth/manifolds/vector.hpp" name="include/smooth/manifolds/vector.hpp">
-<area shape="rect" id="node1" title="Trait specialization to make std::vector&lt;Manifold&gt; a Manifold." alt="" coords="133,5,304,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,80,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="104,95,165,121"/>
-<area shape="rect" id="node4" title=" " alt="" coords="189,95,248,121"/>
-<area shape="rect" id="node5" href="$manifold_8hpp.html" title=" " alt="" coords="271,95,470,121"/>
-<area shape="rect" id="node8" title=" " alt="" coords="495,95,647,121"/>
-<area shape="rect" id="node6" title=" " alt="" coords="260,169,345,196"/>
-<area shape="rect" id="node7" title=" " alt="" coords="370,169,505,196"/>
+<area shape="rect" id="Node000001" title="Trait specialization to make std::vector&lt;Manifold&gt; a Manifold." alt="" coords="139,5,329,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,90,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,53,92,94,90,89,186,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="114,98,179,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,49,173,89,170,85,209,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="203,98,265,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,48,237,84,232,81,233,53"/>
+<area shape="rect" id="Node000005" href="$manifold_8hpp.html" title=" " alt="" coords="290,98,512,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="279,48,363,90,358,91,278,53"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="536,98,708,126"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="330,46,548,93,543,95,329,52"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="282,174,373,201"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="390,125,353,165,350,160,385,127"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="398,174,548,201"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="415,124,452,163,447,162,413,129"/>
 </map>

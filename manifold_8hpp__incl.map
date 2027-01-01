@@ -1,5 +1,7 @@
 <map id="include/smooth/concepts/manifold.hpp" name="include/smooth/concepts/manifold.hpp">
-<area shape="rect" id="node1" title=" " alt="" coords="31,5,198,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,91,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="115,95,250,121"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="31,5,215,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,97,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,49,74,88,71,84,102,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,98,272,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,48,177,86,172,86,141,53"/>
 </map>

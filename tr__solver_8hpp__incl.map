@@ -1,12 +1,21 @@
 <map id="include/smooth/optim/tr_solver.hpp" name="include/smooth/optim/tr_solver.hpp">
-<area shape="rect" id="node1" title="Trust region algorithms for determining step size." alt="" coords="305,5,452,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,80,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="104,95,157,121"/>
-<area shape="rect" id="node4" title=" " alt="" coords="181,95,248,121"/>
-<area shape="rect" id="node5" title=" " alt="" coords="273,95,325,121"/>
-<area shape="rect" id="node6" title=" " alt="" coords="349,95,408,121"/>
-<area shape="rect" id="node7" title=" " alt="" coords="433,95,543,121"/>
-<area shape="rect" id="node8" title=" " alt="" coords="568,95,667,121"/>
-<area shape="rect" id="node9" title=" " alt="" coords="691,95,843,121"/>
-<area shape="rect" id="node10" title=" " alt="" coords="867,95,1002,121"/>
+<area shape="rect" id="Node000001" title="Trust region algorithms for determining step size." alt="" coords="328,5,492,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,90,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,50,105,100,104,95,328,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="114,98,173,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="342,51,188,100,186,95,337,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="197,98,271,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="366,50,277,94,275,89,361,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="295,98,354,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="390,49,351,89,348,84,385,51"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="379,98,441,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="412,49,412,84,408,81,408,52"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="466,98,586,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="441,48,498,89,492,88,440,53"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="611,98,716,126"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="478,48,611,93,606,93,477,53"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="740,98,904,126"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="492,43,744,94,739,95,492,48"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="928,98,1079,126"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="492,37,915,96,910,99,492,43"/>
 </map>

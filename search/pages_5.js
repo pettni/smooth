@@ -1,0 +1,6 @@
+var searchData=
+[
+  ['fitting_0',['fitting',['../index.html#autotoc_md14',1,'B-spline evaluation and fitting'],['../index.html#autotoc_md13',1,'Piecewise polynomial curve evaluation and fitting']]],
+  ['for_20robotics_1',['Lie Theory for Robotics',['../index.html',1,'']]],
+  ['form_2',['form',['../classC1Base.html#autotoc_md20',1,'Lie algebra matrix form'],['../classGalileiBase.html#autotoc_md24',1,'Lie algebra matrix form'],['../classSE2Base.html#autotoc_md29',1,'Lie algebra matrix form'],['../classSE3Base.html#autotoc_md33',1,'Lie algebra matrix form'],['../classSE__K__3Base.html#autotoc_md37',1,'Lie algebra matrix form'],['../classSO2Base.html#autotoc_md41',1,'Lie algebra matrix form'],['../classSO3Base.html#autotoc_md45',1,'Lie algebra matrix form'],['../classC1Base.html#autotoc_md19',1,'Lie group matrix form'],['../classGalileiBase.html#autotoc_md23',1,'Lie group matrix form'],['../classSE2Base.html#autotoc_md28',1,'Lie group matrix form'],['../classSE3Base.html#autotoc_md32',1,'Lie group matrix form'],['../classSE__K__3Base.html#autotoc_md36',1,'Lie group matrix form'],['../classSO2Base.html#autotoc_md40',1,'Lie group matrix form'],['../classSO3Base.html#autotoc_md44',1,'Lie group matrix form']]]
+];

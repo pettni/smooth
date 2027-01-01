@@ -1,5 +1,7 @@
 <map id="SE_K_3&lt; _Scalar, K &gt;" name="SE_K_3&lt; _Scalar, K &gt;">
-<area shape="rect" id="node1" title="Storage implementation of &#160;Lie group." alt="" coords="15,169,166,196"/>
-<area shape="rect" id="node2" href="$classSE__K__3Base.html" title=" " alt="" coords="12,80,169,121"/>
-<area shape="rect" id="node3" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,5,176,32"/>
+<area shape="rect" id="Node000001" title="Storage implementation of &#160;Lie group." alt="" coords="20,174,183,201"/>
+<area shape="rect" id="Node000002" href="$classSE__K__3Base.html" title=" " alt="" coords="20,81,183,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,140,104,174,99,172,100,143"/>
+<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,5,198,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,46,104,81,99,80,100,51"/>
 </map>

@@ -1,8 +1,14 @@
 <map id="include/smooth/polynomial/static_matrix.hpp" name="include/smooth/polynomial/static_matrix.hpp">
-<area shape="rect" id="node1" title="Utilities for compile&#45;time matrix algebra." alt="" coords="68,5,243,47"/>
-<area shape="rect" id="node2" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="131,95,305,136"/>
-<area shape="rect" id="node3" href="$quadrature_8hpp.html" title="Compile&#45;time quadrature scheme generation." alt="" coords="5,184,180,225"/>
-<area shape="rect" id="node4" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="205,184,359,225"/>
-<area shape="rect" id="node5" href="$bspline_8hpp.html" title="B&#45;splines on Lie groups." alt="" coords="208,273,356,315"/>
-<area shape="rect" id="node6" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="208,363,356,404"/>
+<area shape="rect" id="Node000001" title="Utilities for compile&#45;time matrix algebra." alt="" coords="73,5,272,50"/>
+<area shape="rect" id="Node000002" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="141,98,340,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,60,227,97,222,98,198,65"/>
+<area shape="rect" id="Node000003" href="$quadrature_8hpp.html" title="Compile&#45;time quadrature scheme generation." alt="" coords="5,191,204,235"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="147,66,132,99,118,147,110,191,105,189,112,146,127,97,149,61"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="194,154,139,192,135,188,197,150"/>
+<area shape="rect" id="Node000004" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="228,191,400,235"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="268,152,299,190,294,191,267,157"/>
+<area shape="rect" id="Node000005" href="$bspline_8hpp.html" title="B&#45;splines on Lie groups." alt="" coords="232,283,396,328"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="315,249,316,284,311,282,312,253"/>
+<area shape="rect" id="Node000006" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="232,376,396,421"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="316,342,316,377,312,374,312,346"/>
 </map>

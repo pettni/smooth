@@ -1,9 +1,15 @@
 <map id="include/smooth/manifolds/variant.hpp" name="include/smooth/manifolds/variant.hpp">
-<area shape="rect" id="node1" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="271,5,441,47"/>
-<area shape="rect" id="node2" href="$manifolds_8hpp.html" title="Meta header to include all Manifold concept model specifications." alt="" coords="259,95,453,121"/>
-<area shape="rect" id="node3" href="$autodiff_8hpp.html" title="autodiff compatability header." alt="" coords="5,169,163,211"/>
-<area shape="rect" id="node4" href="$ceres_8hpp.html" title="ceres compatability header." alt="" coords="187,169,344,211"/>
-<area shape="rect" id="node5" href="$odeint_8hpp.html" title="boost::odeint compatability header." alt="" coords="368,169,525,211"/>
-<area shape="rect" id="node6" href="$diff_8hpp.html" title="Differentiation on Manifolds." alt="" coords="549,177,704,203"/>
-<area shape="rect" id="node7" href="$optim_8hpp_source.html" title=" " alt="" coords="541,259,712,285"/>
+<area shape="rect" id="Node000001" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="295,5,485,50"/>
+<area shape="rect" id="Node000002" href="$manifolds_8hpp.html" title="Meta header to include all Manifold concept model specifications." alt="" coords="281,98,499,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="391,64,392,99,387,96,388,68"/>
+<area shape="rect" id="Node000003" href="$autodiff_8hpp.html" title="autodiff compatability header." alt="" coords="5,174,180,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,132,172,176,171,171,329,128"/>
+<area shape="rect" id="Node000004" href="$ceres_8hpp.html" title="ceres compatability header." alt="" coords="204,174,378,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="365,134,319,175,316,171,360,137"/>
+<area shape="rect" id="Node000005" href="$odeint_8hpp.html" title="boost::odeint compatability header." alt="" coords="403,174,577,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="418,133,466,173,461,173,417,138"/>
+<area shape="rect" id="Node000006" href="$diff_8hpp.html" title="Differentiation on Manifolds." alt="" coords="601,182,776,210"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="453,128,643,181,638,182,452,133"/>
+<area shape="rect" id="Node000007" href="$optim_8hpp_source.html" title=" " alt="" coords="593,266,784,294"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="690,224,691,268,686,264,687,228"/>
 </map>

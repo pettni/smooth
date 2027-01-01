@@ -1,7 +1,12 @@
 <map id="include/smooth/concepts/lie_group.hpp" name="include/smooth/concepts/lie_group.hpp">
-<area shape="rect" id="node1" title=" " alt="" coords="12,5,179,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,57,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="53,169,138,196"/>
-<area shape="rect" id="node4" href="$manifold_8hpp.html" title=" " alt="" coords="133,95,228,121"/>
-<area shape="rect" id="node5" title=" " alt="" coords="163,169,297,196"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="10,5,193,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,65,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,53,57,87,53,84,85,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="56,174,147,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,49,104,158,99,158,99,51"/>
+<area shape="rect" id="Node000004" href="$manifold_8hpp.html" title=" " alt="" coords="139,98,246,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="126,48,169,87,164,88,125,53"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="179,125,131,166,128,161,174,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="172,174,322,201"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="203,124,231,162,226,161,201,129"/>
 </map>

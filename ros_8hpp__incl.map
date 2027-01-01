@@ -1,14 +1,30 @@
 <map id="include/smooth/compat/ros.hpp" name="include/smooth/compat/ros.hpp">
-<area shape="rect" id="node1" title="ROS message compatablity header." alt="" coords="263,5,421,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,95,204,121"/>
-<area shape="rect" id="node3" title=" " alt="" coords="229,95,455,121"/>
-<area shape="rect" id="node4" href="$se3_8hpp_source.html" title=" " alt="" coords="479,95,594,121"/>
-<area shape="rect" id="node5" title=" " alt="" coords="335,319,421,345"/>
-<area shape="rect" id="node6" title=" " alt="" coords="578,244,693,271"/>
-<area shape="rect" id="node7" title=" " alt="" coords="717,244,834,271"/>
-<area shape="rect" id="node8" title=" " alt="" coords="661,169,764,196"/>
-<area shape="rect" id="node9" href="$lie__group__base_8hpp_source.html" title=" " alt="" coords="191,244,325,271"/>
-<area shape="rect" id="node11" href="$so3_8hpp_source.html" title=" " alt="" coords="469,169,535,196"/>
-<area shape="rect" id="node10" title=" " alt="" coords="176,319,311,345"/>
-<area shape="rect" id="node12" title=" " alt="" coords="451,244,553,271"/>
+<area shape="rect" id="Node000001" title="ROS message compatablity header." alt="" coords="290,5,464,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,227,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="306,53,174,95,171,91,310,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="250,98,504,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="379,48,380,83,375,81,376,53"/>
+<area shape="rect" id="Node000004" href="$se3_8hpp_source.html" title=" " alt="" coords="528,98,653,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="434,48,545,91,540,93,434,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="380,325,471,353"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="570,125,538,149,507,175,482,208,462,245,435,312,431,308,457,242,478,205,503,172,535,145,565,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="634,249,760,277"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="601,123,682,237,677,236,599,128"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="785,249,916,277"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="605,124,649,160,705,199,752,223,800,244,794,243,750,227,703,204,646,164,604,129"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="715,174,829,201"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="623,124,729,167,723,168,623,129"/>
+<area shape="rect" id="Node000009" href="$lie__group__base_8hpp_source.html" title=" " alt="" coords="224,249,371,277"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="525,125,460,145,424,159,391,176,351,206,319,239,316,235,347,202,388,171,422,154,458,140,530,123"/>
+<area shape="rect" id="Node000011" href="$so3_8hpp_source.html" title=" " alt="" coords="517,174,590,201"/>
+<area shape="poly" id="edge11_Node000004_Node000011" title=" " alt="" coords="586,125,569,162,565,158,582,128"/>
+<area shape="poly" id="edge9_Node000009_Node000005" title=" " alt="" coords="321,275,392,317,387,317,320,280"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="205,325,355,353"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="296,276,289,311,285,308,292,279"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="539,201,487,251,442,314,439,310,483,248,534,203"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="580,199,661,242,656,242,579,205"/>
+<area shape="poly" id="edge14_Node000011_Node000007" title=" " alt="" coords="590,195,785,245,780,245,590,200"/>
+<area shape="poly" id="edge16_Node000011_Node000009" title=" " alt="" coords="514,200,359,247,357,242,519,199"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="497,249,610,277"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="555,200,555,235,551,232,552,204"/>
 </map>

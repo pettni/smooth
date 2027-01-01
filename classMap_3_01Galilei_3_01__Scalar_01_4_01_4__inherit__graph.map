@@ -1,5 +1,7 @@
 <map id="Map&lt; Galilei&lt; _Scalar &gt; &gt;" name="Map&lt; Galilei&lt; _Scalar &gt; &gt;">
-<area shape="rect" id="node1" title="Memory mapping of Galilei Lie group." alt="" coords="5,169,176,196"/>
-<area shape="rect" id="node2" href="$classGalileiBase.html" title=" " alt="" coords="5,80,176,121"/>
-<area shape="rect" id="node3" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,5,176,32"/>
+<area shape="rect" id="Node000001" title="Memory mapping of Galilei Lie group." alt="" coords="5,174,204,201"/>
+<area shape="rect" id="Node000002" href="$classGalileiBase.html" title=" " alt="" coords="7,81,202,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,140,107,174,102,172,103,143"/>
+<area shape="rect" id="Node000003" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="8,5,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,46,107,81,102,80,103,51"/>
 </map>

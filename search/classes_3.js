@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['disneystrategy_342',['DisneyStrategy',['../classDisneyStrategy.html',1,'']]]
+  ['disneystrategy_0',['DisneyStrategy',['../classDisneyStrategy.html',1,'']]]
 ];

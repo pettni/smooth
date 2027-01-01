@@ -1,18 +1,37 @@
 <map id="include/smooth/lie_sparse.hpp" name="include/smooth/lie_sparse.hpp">
-<area shape="rect" id="node1" title="Sparse versions of certain Lie group methods." alt="" coords="182,5,309,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="5,102,104,129"/>
-<area shape="rect" id="node3" title=" " alt="" coords="129,102,234,129"/>
-<area shape="rect" id="node4" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="258,102,363,129"/>
-<area shape="rect" id="node16" title=" " alt="" coords="387,95,541,136"/>
-<area shape="rect" id="node5" href="$lie__group_8hpp.html" title=" " alt="" coords="152,259,307,285"/>
-<area shape="rect" id="node10" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="161,184,305,211"/>
-<area shape="rect" id="node11" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="329,184,449,211"/>
-<area shape="rect" id="node13" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="473,184,617,211"/>
-<area shape="rect" id="node6" title=" " alt="" coords="139,333,191,360"/>
-<area shape="rect" id="node7" title=" " alt="" coords="187,408,272,435"/>
-<area shape="rect" id="node8" href="$manifold_8hpp.html" title=" " alt="" coords="267,333,362,360"/>
-<area shape="rect" id="node9" title=" " alt="" coords="297,408,431,435"/>
-<area shape="rect" id="node12" title=" " alt="" coords="331,259,488,285"/>
-<area shape="rect" id="node14" title=" " alt="" coords="513,259,578,285"/>
-<area shape="rect" id="node15" title=" " alt="" coords="603,259,723,285"/>
+<area shape="rect" id="Node000001" title="Sparse versions of certain Lie group methods." alt="" coords="194,5,335,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,111,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,53,103,102,100,98,217,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="135,106,253,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,53,216,95,212,92,249,48"/>
+<area shape="rect" id="Node000004" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="277,106,394,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="282,48,318,94,313,94,281,53"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="417,98,590,143"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="322,48,435,91,430,93,322,53"/>
+<area shape="rect" id="Node000005" href="$lie__group_8hpp.html" title=" " alt="" coords="158,266,329,294"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="293,136,211,167,176,182,159,192,155,201,154,209,163,227,180,243,203,258,198,259,177,247,158,230,149,210,150,200,155,189,173,177,209,162,297,133"/>
+<area shape="rect" id="Node000010" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="168,191,329,218"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="319,137,275,182,271,178,323,133"/>
+<area shape="rect" id="Node000011" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="354,191,487,218"/>
+<area shape="poly" id="edge12_Node000004_Node000011" title=" " alt="" coords="349,132,399,180,394,180,349,137"/>
+<area shape="rect" id="Node000013" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="511,191,669,218"/>
+<area shape="poly" id="edge15_Node000004_Node000013" title=" " alt="" coords="376,132,538,185,533,187,376,137"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="147,342,206,370"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="234,293,200,332,197,329,229,296"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="198,418,289,445"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="245,293,246,403,241,401,241,296"/>
+<area shape="rect" id="Node000008" href="$manifold_8hpp.html" title=" " alt="" coords="280,342,388,370"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="260,292,309,332,303,332,259,297"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="320,369,273,410,270,405,315,371"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="314,418,464,445"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="345,368,372,406,367,404,343,373"/>
+<area shape="poly" id="edge11_Node000010_Node000005" title=" " alt="" coords="249,217,248,252,243,250,246,221"/>
+<area shape="poly" id="edge13_Node000011_Node000005" title=" " alt="" coords="387,220,290,262,288,258,391,218"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="353,266,531,294"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="426,217,436,252,431,250,423,221"/>
+<area shape="poly" id="edge17_Node000013_Node000005" title=" " alt="" coords="525,220,321,265,320,260,530,218"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="554,266,626,294"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="592,217,592,252,588,249,588,221"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="650,266,786,294"/>
+<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="613,216,685,259,680,258,612,222"/>
 </map>
