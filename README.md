@@ -248,6 +248,9 @@ smooth::minimize(f, smooth::wrt(g1));
 // Now g1 == g2.inverse()
 ```
 
+See the [design proposal for block-structured least squares](docs/least-squares.md)
+for the proposed optimizer changes and migration examples.
+
 ### Piecewise polynomial curve evaluation and fitting
 
 Available for `LieGroup` types, see spline/spline.hpp.
