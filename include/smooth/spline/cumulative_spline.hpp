@@ -7,8 +7,10 @@
  * @brief Evaluation of cumulative Lie group splines.
  */
 
+#include <array>
 #include <cassert>
 #include <optional>
+#include <utility>
 
 #include "../detail/traits.hpp"
 #include "../lie_groups.hpp"
@@ -121,6 +123,36 @@ SplineJacobian<G, K> cspline_eval_dg_dgs(
   R && gs,
   const MatrixType auto & Bcum,
   const Scalar<G> & u,
+  OptSplineJacobian<G, K> dvel_dgs = {},
+  OptSplineJacobian<G, K> dacc_dgs = {}) noexcept;
+
+/**
+ * @brief Evaluate a cumulative spline and its right Jacobian with respect to the knots.
+ *
+ * Returns the same pair as calling cspline_eval_gs and cspline_eval_dg_dgs
+ * at the same parameter, sharing the relative logarithms and product of exponentials.
+ * All optional outputs may be requested independently. Time derivatives are with
+ * respect to u, before scaling by the duration of the interval.
+ *
+ * @param[in] gs range of K+1 knots
+ * @param[in] Bcum cumulative basis coefficient matrix of size (K+1) x (K+1)
+ * @param[in] u spline parameter
+ * @param[out] vel velocity
+ * @param[out] acc acceleration
+ * @param[out] jer jerk
+ * @param[out] dvel_dgs velocity Jacobian with respect to the knots
+ * @param[out] dacc_dgs acceleration Jacobian with respect to the knots
+ * @return pair of spline value and its knot Jacobian
+ */
+template<int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_value_t<R>>
+  requires(K > 0)
+std::pair<G, SplineJacobian<G, K>> cspline_eval_gs_with_jacobian(
+  R && gs,
+  const MatrixType auto & Bcum,
+  const Scalar<G> & u,
+  OptTangent<G> vel                = {},
+  OptTangent<G> acc                = {},
+  OptTangent<G> jer                = {},
   OptSplineJacobian<G, K> dvel_dgs = {},
   OptSplineJacobian<G, K> dacc_dgs = {}) noexcept;
 
