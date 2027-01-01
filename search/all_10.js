@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['quadrature_2ehpp_0',['quadrature.hpp',['../quadrature_8hpp.html',1,'']]],
-  ['quat_1',['quat',['../classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe',1,'SO3Base::quat()'],['../classSO3Base.html#af8710a125c9852d1a268f33f06279893',1,'SO3Base::quat() const']]]
+  ['quadrature_2ehpp_226',['quadrature.hpp',['../quadrature_8hpp.html',1,'']]],
+  ['quat_227',['quat',['../classSO3Base.html#add49f666d48b6fb9f7a81c655f8d0c0d',1,'SO3Base::quat() requires is_mutable'],['../classSO3Base.html#a3fd0b9a11b91438470b1f22d900ee348',1,'SO3Base::quat() const']]]
 ];

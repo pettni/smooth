@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['jacobi_5fbasis_0',['jacobi_basis',['../basis_8hpp.html#a117677545bdf8851c5a8d50009431c58',1,'detail']]]
+  ['jacobi_5fbasis_519',['jacobi_basis',['../basis_8hpp.html#a166de243c11bd87572aa79bb1ed8b9fd',1,'detail']]]
 ];

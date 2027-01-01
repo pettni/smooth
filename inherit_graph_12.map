@@ -1,7 +1,51 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,5,161,46"/>
-<area shape="rect" id="Node000001" href="$classBundleBase.html" title=" " alt="" coords="209,5,351,46"/>
-<area shape="poly" id="edge15_Node000000_Node000001" title=" " alt="" coords="176,23,209,23,209,28,176,28"/>
-<area shape="rect" id="Node000002" href="$classBundle.html" title="Storage implementation of Bundle lie group." alt="" coords="399,13,506,38"/>
-<area shape="poly" id="edge16_Node000001_Node000002" title=" " alt="" coords="367,23,398,23,398,28,367,28"/>
+<area shape="rect" id="node1" href="$classLieGroupBase.html" title="Base class for Lie group types." alt="" coords="5,738,176,765"/>
+<area shape="rect" id="node2" href="$classBundleBase.html" title=" " alt="" coords="249,5,391,47"/>
+<area shape="rect" id="node4" href="$classBundleBase.html" title=" " alt="" coords="235,71,405,112"/>
+<area shape="rect" id="node6" href="$classBundleBase.html" title=" " alt="" coords="231,136,409,177"/>
+<area shape="rect" id="node8" href="$classC1Base.html" title=" " alt="" coords="234,202,406,229"/>
+<area shape="rect" id="node10" href="$classC1Base.html" title=" " alt="" coords="247,253,393,295"/>
+<area shape="rect" id="node12" href="$classC1Base.html" title=" " alt="" coords="227,319,413,360"/>
+<area shape="rect" id="node14" href="$classGalileiBase.html" title=" " alt="" coords="235,384,405,425"/>
+<area shape="rect" id="node16" href="$classGalileiBase.html" title=" " alt="" coords="253,449,387,491"/>
+<area shape="rect" id="node18" href="$classGalileiBase.html" title=" " alt="" coords="237,515,403,556"/>
+<area shape="rect" id="node20" href="$classSE2Base.html" title=" " alt="" coords="226,581,414,607"/>
+<area shape="rect" id="node22" href="$classSE2Base.html" title=" " alt="" coords="243,632,397,673"/>
+<area shape="rect" id="node24" href="$classSE2Base.html" title=" " alt="" coords="243,697,397,739"/>
+<area shape="rect" id="node26" href="$classSE3Base.html" title=" " alt="" coords="243,763,397,804"/>
+<area shape="rect" id="node28" href="$classSE3Base.html" title=" " alt="" coords="243,828,397,869"/>
+<area shape="rect" id="node30" href="$classSE3Base.html" title=" " alt="" coords="226,894,414,921"/>
+<area shape="rect" id="node32" href="$classSE__K__3Base.html" title=" " alt="" coords="239,945,401,987"/>
+<area shape="rect" id="node34" href="$classSE__K__3Base.html" title=" " alt="" coords="229,1011,411,1052"/>
+<area shape="rect" id="node36" href="$classSE__K__3Base.html" title=" " alt="" coords="241,1076,399,1117"/>
+<area shape="rect" id="node38" href="$classSO2Base.html" title=" " alt="" coords="241,1141,399,1183"/>
+<area shape="rect" id="node40" href="$classSO2Base.html" title=" " alt="" coords="224,1207,416,1234"/>
+<area shape="rect" id="node42" href="$classSO2Base.html" title=" " alt="" coords="241,1259,399,1300"/>
+<area shape="rect" id="node44" href="$classSO3Base.html" title=" " alt="" coords="224,1325,416,1351"/>
+<area shape="rect" id="node46" href="$classSO3Base.html" title=" " alt="" coords="241,1376,399,1417"/>
+<area shape="rect" id="node48" href="$classSO3Base.html" title=" " alt="" coords="241,1441,399,1483"/>
+<area shape="rect" id="node3" href="$classBundle.html" title="Storage implementation of Bundle lie group." alt="" coords="508,13,616,39"/>
+<area shape="rect" id="node5" href="$classMap_3_01const_01Bundle_3_01__Gs_8_8_8_01_4_01_4.html" title="Const memory mapping of Bundle Lie group." alt="" coords="491,71,633,112"/>
+<area shape="rect" id="node7" href="$classMap_3_01Bundle_3_01__Gs_8_8_8_01_4_01_4.html" title="Memory mapping of Bundle Lie group." alt="" coords="480,143,644,170"/>
+<area shape="rect" id="node9" href="$classC1.html" title="Storage implementation of C1 Lie group." alt="" coords="510,202,614,229"/>
+<area shape="rect" id="node11" href="$classMap_3_01const_01C1_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of C1 Lie group." alt="" coords="469,261,655,287"/>
+<area shape="rect" id="node13" href="$classMap_3_01C1_3_01__Scalar_01_4_01_4.html" title="Memory mapping of C1 Lie group." alt="" coords="487,326,637,353"/>
+<area shape="rect" id="node15" href="$classMap_3_01Galilei_3_01__Scalar_01_4_01_4.html" title="Memory mapping of Galilei Lie group." alt="" coords="477,391,647,418"/>
+<area shape="rect" id="node17" href="$classGalilei.html" title="Storage implementation of Galilei Lie group." alt="" coords="500,457,624,483"/>
+<area shape="rect" id="node19" href="$classMap_3_01const_01Galilei_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of Galilei Lie group." alt="" coords="497,515,627,556"/>
+<area shape="rect" id="node21" href="$classSE2.html" title="Storage implementation of SE2 Lie group." alt="" coords="506,581,618,607"/>
+<area shape="rect" id="node23" href="$classMap_3_01SE2_3_01__Scalar_01_4_01_4.html" title="Memory mapping of SE2 Lie group." alt="" coords="483,639,641,666"/>
+<area shape="rect" id="node25" href="$classMap_3_01const_01SE2_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of SE2 Lie group." alt="" coords="465,705,659,731"/>
+<area shape="rect" id="node27" href="$classMap_3_01const_01SE3_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of SE3 Lie group." alt="" coords="465,770,659,797"/>
+<area shape="rect" id="node29" href="$classMap_3_01SE3_3_01__Scalar_01_4_01_4.html" title="Memory mapping of SE3 Lie group." alt="" coords="483,835,641,862"/>
+<area shape="rect" id="node31" href="$classSE3.html" title="Storage implementation of SE3 Lie group." alt="" coords="506,894,618,921"/>
+<area shape="rect" id="node33" href="$classMap_3_01SE__K__3_3_01__Scalar_00_01__K_01_4_01_4.html" title="Memory mapping of SE_K_3 Lie group." alt="" coords="480,945,644,987"/>
+<area shape="rect" id="node35" href="$classMap_3_01const_01SE__K__3_3_01__Scalar_00_01__K_01_4_01_4.html" title="Const memory mapping of SE_K_3 Lie group." alt="" coords="488,1011,636,1052"/>
+<area shape="rect" id="node37" href="$classSE__K__3.html" title="Storage implementation of &#160;Lie group." alt="" coords="487,1083,637,1110"/>
+<area shape="rect" id="node39" href="$classMap_3_01const_01SO2_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of SO2 Lie group." alt="" coords="464,1149,660,1175"/>
+<area shape="rect" id="node41" href="$classSO2.html" title="Storage implementation of SO2 Lie group." alt="" coords="505,1207,619,1234"/>
+<area shape="rect" id="node43" href="$classMap_3_01SO2_3_01__Scalar_01_4_01_4.html" title="Memory mapping of SO2 Lie group." alt="" coords="481,1266,643,1293"/>
+<area shape="rect" id="node45" href="$classSO3.html" title="Storage implementation of SO3 Lie group." alt="" coords="505,1325,619,1351"/>
+<area shape="rect" id="node47" href="$classMap_3_01const_01SO3_3_01__Scalar_01_4_01_4.html" title="Const memory mapping of SO3 Lie group." alt="" coords="464,1383,660,1410"/>
+<area shape="rect" id="node49" href="$classMap_3_01SO3_3_01__Scalar_01_4_01_4.html" title="Memory mapping of SO3 Lie group." alt="" coords="481,1449,643,1475"/>
 </map>

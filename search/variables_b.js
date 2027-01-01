@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['partdof_0',['PartDof',['../classBundleBase.html#a88c4e5a6c02b1ee0e3e08658ae023826',1,'BundleBase']]],
-  ['partstart_1',['PartStart',['../classBundleBase.html#ac618f1ba076ca66ba5e075d9655aab3b',1,'BundleBase']]],
-  ['ptol_2',['ptol',['../structMinimizeOptions.html#a4de1d325e7d0436ae3d23375e1873459',1,'MinimizeOptions']]]
+  ['optdeg_605',['OptDeg',['../structspline__specs_1_1NoConstraints.html#a720efeb1d940e09d9a1ab1c8ec417212',1,'spline_specs::NoConstraints::OptDeg()'],['../structspline__specs_1_1FixedDerCubic.html#a4bfa9659a356c7c4b385955adf9d7ea2',1,'spline_specs::FixedDerCubic::OptDeg()'],['../structspline__specs_1_1MinDerivative.html#ab7830c12c09f8664dfef1b1ae553fb79',1,'spline_specs::MinDerivative::OptDeg()']]]
 ];

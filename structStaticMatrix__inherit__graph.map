@@ -1,5 +1,4 @@
 <map id="StaticMatrix&lt; _Scalar, _Rows, _Cols &gt;" name="StaticMatrix&lt; _Scalar, _Rows, _Cols &gt;">
-<area shape="rect" id="Node000001" title="Elementary structure for compile&#45;time matrix algebra." alt="" coords="23,94,173,135"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,191,46"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,62,101,94,95,94,95,62"/>
+<area shape="rect" id="node1" title="Elementary structure for compile&#45;time matrix algebra." alt="" coords="23,95,174,136"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,5,192,47"/>
 </map>
