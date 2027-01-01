@@ -27,8 +27,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev lcov \
+            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev lcov \
             coinor-libipopt-dev liblapack-dev libblas-dev
+
+      - name: Install fmt
+        if: matrix.project == 'smooth'
+        run: |
+          git clone --depth 1 --branch 12.2.1 https://github.com/fmtlib/fmt.git deps/fmt
+          cmake -S deps/fmt -B deps/fmt/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DFMT_TEST=OFF -DFMT_DOC=OFF
+          cmake --build deps/fmt/build
+          sudo cmake --install deps/fmt/build
 
       - name: Install autodiff
         run: |
