@@ -218,7 +218,7 @@ derivatives are provided.
 With $g_2$ fixed, solve
 
 $$
-\underset{g_1}{\operatorname{argmin}}\, \lVert \log(g_1 \circ g_2) \rVert^2.
+\underset{g_1}{\operatorname{argmin}} \lVert \log(g_1 \circ g_2) \rVert^2.
 $$
 
 ```cpp
