@@ -1,27 +1,27 @@
 <map id="include/smooth/spline/bspline.hpp" name="include/smooth/spline/bspline.hpp">
-<area shape="rect" id="node1" title="B&#45;splines on Lie groups." alt="" coords="611,5,759,47"/>
-<area shape="rect" id="node2" title=" " alt="" coords="468,95,529,121"/>
-<area shape="rect" id="node3" href="$common_8hpp_source.html" title=" " alt="" coords="941,177,1037,203"/>
-<area shape="rect" id="node10" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="554,95,705,121"/>
-<area shape="rect" id="node25" title=" " alt="" coords="781,95,934,121"/>
-<area shape="rect" id="node4" title=" " alt="" coords="956,259,1023,285"/>
-<area shape="rect" id="node5" title=" " alt="" coords="875,483,960,509"/>
-<area shape="rect" id="node6" href="$lie__group_8hpp.html" title=" " alt="" coords="767,333,932,360"/>
-<area shape="rect" id="node7" title=" " alt="" coords="930,408,982,435"/>
-<area shape="rect" id="node8" href="$manifold_8hpp.html" title=" " alt="" coords="759,408,854,435"/>
-<area shape="rect" id="node9" title=" " alt="" coords="715,483,850,509"/>
-<area shape="rect" id="node11" title=" " alt="" coords="282,259,347,285"/>
-<area shape="rect" id="node12" title=" " alt="" coords="328,333,448,360"/>
-<area shape="rect" id="node13" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="653,177,768,203"/>
-<area shape="rect" id="node19" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="148,177,300,203"/>
-<area shape="rect" id="node24" title=" " alt="" coords="467,169,629,211"/>
-<area shape="rect" id="node14" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="788,259,932,285"/>
-<area shape="rect" id="node15" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="593,259,713,285"/>
-<area shape="rect" id="node17" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="425,259,569,285"/>
-<area shape="rect" id="node16" title=" " alt="" coords="575,333,732,360"/>
-<area shape="rect" id="node18" title=" " alt="" coords="473,333,538,360"/>
-<area shape="rect" id="node20" title=" " alt="" coords="200,259,253,285"/>
-<area shape="rect" id="node21" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="56,259,176,285"/>
-<area shape="rect" id="node22" title=" " alt="" coords="144,333,195,360"/>
-<area shape="rect" id="node23" title=" " alt="" coords="5,333,120,360"/>
+<area shape="rect" id="node1" title="B&#45;splines on Lie groups." alt="" coords="482,5,630,47"/>
+<area shape="rect" id="node2" title=" " alt="" coords="339,95,400,121"/>
+<area shape="rect" id="node3" href="$common_8hpp_source.html" title=" " alt="" coords="935,177,1031,203"/>
+<area shape="rect" id="node10" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="425,95,575,121"/>
+<area shape="rect" id="node25" title=" " alt="" coords="651,95,805,121"/>
+<area shape="rect" id="node4" title=" " alt="" coords="949,259,1016,285"/>
+<area shape="rect" id="node5" title=" " alt="" coords="969,483,1055,509"/>
+<area shape="rect" id="node6" href="$lie__group_8hpp.html" title=" " alt="" coords="760,333,925,360"/>
+<area shape="rect" id="node7" title=" " alt="" coords="767,408,819,435"/>
+<area shape="rect" id="node8" href="$manifold_8hpp.html" title=" " alt="" coords="843,408,938,435"/>
+<area shape="rect" id="node9" title=" " alt="" coords="810,483,945,509"/>
+<area shape="rect" id="node11" title=" " alt="" coords="197,333,248,360"/>
+<area shape="rect" id="node12" title=" " alt="" coords="227,259,293,285"/>
+<area shape="rect" id="node13" title=" " alt="" coords="321,333,441,360"/>
+<area shape="rect" id="node14" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="605,177,720,203"/>
+<area shape="rect" id="node20" href="$basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="91,177,243,203"/>
+<area shape="rect" id="node24" title=" " alt="" coords="419,169,581,211"/>
+<area shape="rect" id="node15" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="781,259,925,285"/>
+<area shape="rect" id="node16" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="587,259,707,285"/>
+<area shape="rect" id="node18" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="419,259,563,285"/>
+<area shape="rect" id="node17" title=" " alt="" coords="568,333,725,360"/>
+<area shape="rect" id="node19" title=" " alt="" coords="466,333,531,360"/>
+<area shape="rect" id="node21" title=" " alt="" coords="149,259,203,285"/>
+<area shape="rect" id="node22" href="$static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="5,259,125,285"/>
+<area shape="rect" id="node23" title=" " alt="" coords="8,333,123,360"/>
 </map>

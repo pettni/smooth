@@ -74,6 +74,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle">
@@ -83,7 +84,8 @@ $(function() {
 
 <p>Evaluation of cumulative Lie group splines.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;cassert&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cassert&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &quot;../detail/traits.hpp&quot;</code><br />
 <code>#include &quot;<a class="el" href="lie__groups_8hpp_source.html">../lie_groups.hpp</a>&quot;</code><br />
@@ -95,28 +97,28 @@ Include dependency graph for cumulative_spline.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="cumulative__spline_8hpp__incl.png" border="0" usemap="#ainclude_2smooth_2spline_2cumulative__spline_8hpp" alt=""/></div>
 <map name="ainclude_2smooth_2spline_2cumulative__spline_8hpp" id="ainclude_2smooth_2spline_2cumulative__spline_8hpp">
-<area shape="rect" title="Evaluation of cumulative Lie group splines." alt="" coords="358,5,513,47"/>
-<area shape="rect" title=" " alt="" coords="5,184,71,211"/>
-<area shape="rect" title=" " alt="" coords="317,184,383,211"/>
-<area shape="rect" title=" " alt="" coords="993,259,1113,285"/>
-<area shape="rect" href="lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="609,102,723,129"/>
-<area shape="rect" href="basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="139,102,291,129"/>
-<area shape="rect" href="common_8hpp_source.html" title=" " alt="" coords="387,102,483,129"/>
-<area shape="rect" title=" " alt="" coords="1091,95,1252,136"/>
-<area shape="rect" href="lie__group_8hpp.html" title=" " alt="" coords="639,259,794,285"/>
-<area shape="rect" href="native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="703,184,847,211"/>
-<area shape="rect" href="rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="509,184,629,211"/>
-<area shape="rect" href="scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="871,184,1015,211"/>
-<area shape="rect" title=" " alt="" coords="739,333,791,360"/>
-<area shape="rect" title=" " alt="" coords="502,408,587,435"/>
-<area shape="rect" href="manifold_8hpp.html" title=" " alt="" coords="620,333,715,360"/>
-<area shape="rect" title=" " alt="" coords="612,408,747,435"/>
-<area shape="rect" title=" " alt="" coords="458,259,615,285"/>
-<area shape="rect" title=" " alt="" coords="903,259,968,285"/>
-<area shape="rect" title=" " alt="" coords="239,184,293,211"/>
-<area shape="rect" href="static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="95,184,215,211"/>
-<area shape="rect" title=" " alt="" coords="183,259,234,285"/>
-<area shape="rect" title=" " alt="" coords="45,259,159,285"/>
+<area shape="rect" title="Evaluation of cumulative Lie group splines." alt="" coords="409,5,564,47"/>
+<area shape="rect" title=" " alt="" coords="5,259,56,285"/>
+<area shape="rect" title=" " alt="" coords="290,184,355,211"/>
+<area shape="rect" title=" " alt="" coords="481,184,548,211"/>
+<area shape="rect" title=" " alt="" coords="449,259,569,285"/>
+<area shape="rect" href="lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="728,102,843,129"/>
+<area shape="rect" href="basis_8hpp.html" title="Compile&#45;time polynomial manipulation." alt="" coords="173,102,325,129"/>
+<area shape="rect" href="common_8hpp_source.html" title=" " alt="" coords="481,102,577,129"/>
+<area shape="rect" title=" " alt="" coords="867,95,1029,136"/>
+<area shape="rect" href="lie__group_8hpp.html" title=" " alt="" coords="743,259,897,285"/>
+<area shape="rect" href="native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="791,184,935,211"/>
+<area shape="rect" href="rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="1009,184,1129,211"/>
+<area shape="rect" href="scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="572,184,716,211"/>
+<area shape="rect" title=" " alt="" coords="745,333,797,360"/>
+<area shape="rect" title=" " alt="" coords="664,408,749,435"/>
+<area shape="rect" href="manifold_8hpp.html" title=" " alt="" coords="821,333,915,360"/>
+<area shape="rect" title=" " alt="" coords="801,408,935,435"/>
+<area shape="rect" title=" " alt="" coords="991,259,1148,285"/>
+<area shape="rect" title=" " alt="" coords="611,259,677,285"/>
+<area shape="rect" title=" " alt="" coords="212,184,265,211"/>
+<area shape="rect" href="static__matrix_8hpp.html" title="Utilities for compile&#45;time matrix algebra." alt="" coords="68,184,188,211"/>
+<area shape="rect" title=" " alt="" coords="80,259,195,285"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -132,56 +134,45 @@ This graph shows which files directly or indirectly include this file:</div>
 </div>
 <p><a href="cumulative__spline_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCSplineOutputs.html">CSplineOutputs&lt; G, N &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional outputs for cumulative spline evaluation with N inputs.  <a href="structCSplineOutputs.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a09be2e46e4bb7aa4cf4d1112b64bb791"><td class="memTemplParams" colspan="2">template&lt;int K, LieGroup G&gt; </td></tr>
-<tr class="memitem:a09be2e46e4bb7aa4cf4d1112b64bb791"><td class="memTemplItemLeft" align="right" valign="top">SMOOTH_BEGIN_NAMESPACE&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#a09be2e46e4bb7aa4cf4d1112b64bb791">requires</a> (K &gt; 0) inline G cspline_eval_vs(std</td></tr>
-<tr class="memdesc:a09be2e46e4bb7aa4cf4d1112b64bb791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a cumulative spline of order \(K\) from differences.  <a href="cumulative__spline_8hpp.html#a09be2e46e4bb7aa4cf4d1112b64bb791">More...</a><br /></td></tr>
-<tr class="separator:a09be2e46e4bb7aa4cf4d1112b64bb791"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:affa0e10e22653bf124a35325b8f75009"><td class="memTemplParams" colspan="2">template&lt;int K, LieGroup G&gt; </td></tr>
-<tr class="memitem:affa0e10e22653bf124a35325b8f75009"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#affa0e10e22653bf124a35325b8f75009">requires</a> (K &gt; 0) SplineJacobian&lt; G</td></tr>
-<tr class="memdesc:affa0e10e22653bf124a35325b8f75009"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derivatives of a cumulative spline w.r.t. the differences.  <a href="cumulative__spline_8hpp.html#affa0e10e22653bf124a35325b8f75009">More...</a><br /></td></tr>
-<tr class="separator:affa0e10e22653bf124a35325b8f75009"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad55c0f2de9c787ecaca7bebb858b3581"><td class="memItemLeft" align="right" valign="top"><a id="ad55c0f2de9c787ecaca7bebb858b3581"></a>
-K&#160;</td><td class="memItemRight" valign="bottom"><b>cspline_eval_dg_dvs</b> (std::ranges::sized_range auto &amp;&amp;vs, const MatrixType auto &amp;Bcum, const <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; G &gt; &amp;u, OptSplineJacobian&lt; G, K - 1 &gt; dvel_dvs={}, OptSplineJacobian&lt; G, K - 1 &gt; dacc_dvs={}) noexcept</td></tr>
-<tr class="separator:ad55c0f2de9c787ecaca7bebb858b3581"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afe559b32d9c0671c6fb7b3aef6212fc4"><td class="memTemplParams" colspan="2">template&lt;int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_value_t&lt;R&gt;&gt; </td></tr>
-<tr class="memitem:afe559b32d9c0671c6fb7b3aef6212fc4"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#afe559b32d9c0671c6fb7b3aef6212fc4">requires</a> (K &gt; 0) inline G cspline_eval_gs(R &amp;&amp;gs</td></tr>
-<tr class="memdesc:afe559b32d9c0671c6fb7b3aef6212fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a cumulative basis spline of order K from coefficients.  <a href="cumulative__spline_8hpp.html#afe559b32d9c0671c6fb7b3aef6212fc4">More...</a><br /></td></tr>
-<tr class="separator:afe559b32d9c0671c6fb7b3aef6212fc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa26a3e11f7af8f9738bcc6392fdee6d"><td class="memTemplParams" colspan="2">template&lt;int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_value_t&lt;R&gt;&gt; </td></tr>
-<tr class="memitem:aaa26a3e11f7af8f9738bcc6392fdee6d"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#aaa26a3e11f7af8f9738bcc6392fdee6d">requires</a> (K &gt; 0) SplineJacobian&lt; G</td></tr>
-<tr class="memdesc:aaa26a3e11f7af8f9738bcc6392fdee6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derivatives of a cumulative spline w.r.t. the coefficients.  <a href="cumulative__spline_8hpp.html#aaa26a3e11f7af8f9738bcc6392fdee6d">More...</a><br /></td></tr>
-<tr class="separator:aaa26a3e11f7af8f9738bcc6392fdee6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a343515770f18f6e720968b499b27ab11"><td class="memItemLeft" align="right" valign="top"><a id="a343515770f18f6e720968b499b27ab11"></a>
-K&#160;</td><td class="memItemRight" valign="bottom"><b>cspline_eval_dg_dgs</b> (R &amp;&amp;gs, const MatrixType auto &amp;Bcum, const <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; G &gt; &amp;u, OptSplineJacobian&lt; G, K &gt; dvel_dgs={}, OptSplineJacobian&lt; G, K &gt; dacc_dgs={}) noexcept</td></tr>
-<tr class="separator:a343515770f18f6e720968b499b27ab11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ab8b82a75a5a6602d2a586707d64a2b"><td class="memTemplParams" colspan="2">template&lt;int K, LieGroup G&gt; </td></tr>
+<tr class="memitem:a6ab8b82a75a5a6602d2a586707d64a2b"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#a6ab8b82a75a5a6602d2a586707d64a2b">requires</a> (K &gt; 0) G cspline_eval_vs(std</td></tr>
+<tr class="memdesc:a6ab8b82a75a5a6602d2a586707d64a2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the product of exponentials for K tangent increments.  <a href="cumulative__spline_8hpp.html#a6ab8b82a75a5a6602d2a586707d64a2b">More...</a><br /></td></tr>
+<tr class="separator:a6ab8b82a75a5a6602d2a586707d64a2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebb715b788ff2ca5fdbb60278cf22eb9"><td class="memTemplParams" colspan="2">template&lt;int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_value_t&lt;R&gt;&gt; </td></tr>
+<tr class="memitem:aebb715b788ff2ca5fdbb60278cf22eb9"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="cumulative__spline_8hpp.html#aebb715b788ff2ca5fdbb60278cf22eb9">requires</a> (K &gt; 0) G cspline_eval_gs(R &amp;&amp;gs</td></tr>
+<tr class="memdesc:aebb715b788ff2ca5fdbb60278cf22eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a cumulative spline from K+1 knots.  <a href="cumulative__spline_8hpp.html#aebb715b788ff2ca5fdbb60278cf22eb9">More...</a><br /></td></tr>
+<tr class="separator:aebb715b788ff2ca5fdbb60278cf22eb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a478a86286e20b8dc9ce052031ad1a4bd"><td class="memItemLeft" align="right" valign="top"><a id="a478a86286e20b8dc9ce052031ad1a4bd"></a>
-OptTangent&lt; G &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>acc</b> = {}</td></tr>
-<tr class="separator:a478a86286e20b8dc9ce052031ad1a4bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abda355beee05089ea351a2c6e570de28"><td class="memItemLeft" align="right" valign="top"><a id="abda355beee05089ea351a2c6e570de28"></a>
-OptTangent&lt; G &gt; OptTangent&lt; G &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>jer</b> = {}) noexcept</td></tr>
-<tr class="separator:abda355beee05089ea351a2c6e570de28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c63933cbf660035029b7d23ce4dcd73"><td class="memItemLeft" align="right" valign="top"><a id="a6c63933cbf660035029b7d23ce4dcd73"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>noexcept</b></td></tr>
+<tr class="separator:a6c63933cbf660035029b7d23ce4dcd73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a439ddc2dfe4a8987db3a91dae93e6aea"><td class="memItemLeft" align="right" valign="top"><a id="a439ddc2dfe4a8987db3a91dae93e6aea"></a>
 const MatrixType auto &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Bcum</b></td></tr>
 <tr class="separator:a439ddc2dfe4a8987db3a91dae93e6aea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a701b91d1cc22a4d4ccc83a537c2b6ae8"><td class="memItemLeft" align="right" valign="top"><a id="a701b91d1cc22a4d4ccc83a537c2b6ae8"></a>
 const MatrixType auto <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; G &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>u</b></td></tr>
 <tr class="separator:a701b91d1cc22a4d4ccc83a537c2b6ae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5b9ee7598734d46116e4bd3ff6c36dd1"><td class="memItemLeft" align="right" valign="top"><a id="a5b9ee7598734d46116e4bd3ff6c36dd1"></a>
-const MatrixType auto <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; G &gt; OptTangent&lt; G &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>vel</b> = {}</td></tr>
-<tr class="separator:a5b9ee7598734d46116e4bd3ff6c36dd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60b0bc4bd4f419b1cd67bace3721eed3"><td class="memItemLeft" align="right" valign="top"><a id="a60b0bc4bd4f419b1cd67bace3721eed3"></a>
+const MatrixType auto <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; G &gt; <a class="el" href="structCSplineOutputs.html">CSplineOutputs</a>&lt; G, K+1 &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>out</b> = {}) noexcept</td></tr>
+<tr class="separator:a60b0bc4bd4f419b1cd67bace3721eed3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Evaluation of cumulative Lie group splines. </p>
 
 <p class="definition">Definition in file <a class="el" href="cumulative__spline_8hpp_source.html">cumulative_spline.hpp</a>.</p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="afe559b32d9c0671c6fb7b3aef6212fc4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe559b32d9c0671c6fb7b3aef6212fc4">&#9670;&nbsp;</a></span>requires() <span class="overload">[1/4]</span></h2>
+<a id="aebb715b788ff2ca5fdbb60278cf22eb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebb715b788ff2ca5fdbb60278cf22eb9">&#9670;&nbsp;</a></span>requires() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -208,89 +199,22 @@ template&lt;int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_v
       </table>
 </div><div class="memdoc">
 
-<p>Evaluate a cumulative basis spline of order K from coefficients. </p>
-<p class="formulaDsp">
-\[ g = g_0 * \prod_{i=1}^{K} \exp ( \tilde B_i(u) * v_i ), \]
-</p>
-<p> where \( \tilde B \) are cumulative basis functions and \( v_i = g_i - g_{i-1} \).</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">K</td><td>spline order</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Evaluate a cumulative spline from K+1 knots. </p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> pose = cspline_eval_gs&lt;3&gt;(knots, Bcum, u, {.vel = v, .dg = J});</div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">gs</td><td>LieGroup control points \( g_0, g_1, \ldots, g_K \) (must be of size K + 1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>matrix of cumulative base coefficients (size K+1 x K+1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>time point to evaluate spline at (clamped to [0, 1]) </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">vel</td><td>calculate first order derivative w.r.t. u </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">acc</td><td>calculate second order derivative w.r.t. u </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">jer</td><td>calculate third order derivative w.r.t. u </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gs</td><td>range of K+1 knots </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>cumulative basis matrix of size (K+1) x (K+1) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>spline parameter </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>time derivatives and Jacobians with respect to the knots </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a09be2e46e4bb7aa4cf4d1112b64bb791"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09be2e46e4bb7aa4cf4d1112b64bb791">&#9670;&nbsp;</a></span>requires() <span class="overload">[2/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int K, LieGroup G&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">SMOOTH_BEGIN_NAMESPACE requires </td>
-          <td>(</td>
-          <td class="paramtype">K&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">0&#160;</td>
-          <td class="paramname">&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Evaluate a cumulative spline of order \(K\) from differences. </p>
-<p class="formulaDsp">
-\[ g = \prod_{i=1}^{K} \exp ( \tilde B_i(u) * v_i ) \]
-</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">K</td><td>spline order (number of basis functions) </td></tr>
-    <tr><td class="paramname">G</td><td>lie group type </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">vs</td><td>range of differences v_i (must be of size K) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>matrix of cumulative base coefficients (size K+1 x K+1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>time point to evaluate spline at (clamped to [0, 1]) </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">vel</td><td>calculate first order derivative w.r.t. u </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">acc</td><td>calculate second order derivative w.r.t. u </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">jer</td><td>calculate third order derivative w.r.t. u</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>g </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="cumulative__spline_8hpp_source.html#l00038">38</a> of file <a class="el" href="cumulative__spline_8hpp_source.html">cumulative_spline.hpp</a>.</p>
-
-</div>
-</div>
-<a id="affa0e10e22653bf124a35325b8f75009"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#affa0e10e22653bf124a35325b8f75009">&#9670;&nbsp;</a></span>requires() <span class="overload">[3/4]</span></h2>
+<a id="a6ab8b82a75a5a6602d2a586707d64a2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ab8b82a75a5a6602d2a586707d64a2b">&#9670;&nbsp;</a></span>requires() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -317,82 +241,18 @@ template&lt;int K, LieGroup G&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Derivatives of a cumulative spline w.r.t. the differences. </p>
-<p class="formulaDsp">
-\[ \mathrm{d}^r \left( \prod_{i=1}^{K} \exp ( \tilde B_i(u) * v_i ) \right)_{v_1, \ldots, v_k} \]
-</p>
-<p> where \( \tilde B_i \) are cumulative basis functins and \( v_i = g_i - g_{i-1} \).</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">K</td><td>spline order (number of basis functions) </td></tr>
-    <tr><td class="paramname">G</td><td>lie group type </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Evaluate the product of exponentials for K tangent increments. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">vs</td><td>range of differences v_i (must be of size K) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>matrix of cumulative base coefficients (size K+1 x K+1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>time point to evaluate spline at (clamped to [0, 1]) </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">dvel_dvs</td><td>derivatives of velocity w.r.t. vs </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">dacc_dvs</td><td>derivatives of acceleration w.r.t. vs</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vs</td><td>range of K tangent increments </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>cumulative basis matrix of size (K+1) x (K+1) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>spline parameter </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>time derivatives and Jacobians with respect to the increments </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>dg_dvs derivatives of value w.r.t. vs </dd></dl>
 
-</div>
-</div>
-<a id="aaa26a3e11f7af8f9738bcc6392fdee6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa26a3e11f7af8f9738bcc6392fdee6d">&#9670;&nbsp;</a></span>requires() <span class="overload">[4/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;int K, std::ranges::sized_range R, LieGroup G = std::ranges::range_value_t&lt;R&gt;&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">requires </td>
-          <td>(</td>
-          <td class="paramtype">K&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">0&#160;</td>
-          <td class="paramname">&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Derivatives of a cumulative spline w.r.t. the coefficients. </p>
-<p class="formulaDsp">
-\[ \mathrm{d}^r \left( \prod_{i=1}^{K} \exp ( \tilde B_i(u) * v_i ) \right)_{g_0, \ldots, g_k} \]
-</p>
-<p> where \( \tilde B_i \) are cumulative basis functins and \( v_i = g_i - g_{i-1} \).</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">K</td><td>spline order (number of basis functions)</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">gs</td><td>LieGroup control points \( g_0, g_1, \ldots, g_K \) (must be of size K + 1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">Bcum</td><td>matrix of cumulative base coefficients (size K+1 x K+1) </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">u</td><td>time point to evaluate spline at (clamped to [0, 1]) </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">dvel_dgs</td><td>derivatives of velocity w.r.t. gs </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">dacc_dgs</td><td>derivatives of acceleration w.r.t. gs</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>dg_dgs derivatives of value w.r.t. gs </dd></dl>
+<p class="definition">Definition at line <a class="el" href="cumulative__spline_8hpp_source.html#l00047">47</a> of file <a class="el" href="cumulative__spline_8hpp_source.html">cumulative_spline.hpp</a>.</p>
 
 </div>
 </div>
