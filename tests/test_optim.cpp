@@ -46,16 +46,16 @@ TEST(TrustRegion, dphi)
 
 TEST(TrustRegion, ReanalyzeChangedPattern)
 {
-  detail::Factorization<Eigen::SparseMatrix<double>> factor;
+  detail::NormalEquations<Eigen::SparseMatrix<double>> equations;
   const Eigen::Vector3d d = Eigen::Vector3d::Ones();
   const Eigen::Vector3d r(2., 1., -3.);
   // Change values, then move a nonzero without changing the number of entries.
   for (int column : {1, 1, 2, 1}) {
     Eigen::Matrix3d J = Eigen::Matrix3d::Identity();
     J(0, column) = 2. + column;
-    for (double delta : {1., 5.}) {
-      const Eigen::SparseMatrix<double> sparse = J.sparseView();
-      const auto [step, lambda] = detail::trust_region_step(factor, sparse, d, r, delta);
+    equations.update(J.sparseView(), r);
+    for (double lambda : {1., 1e25, 0.2}) {
+      const auto step = equations.solve(d, lambda);
       EXPECT_TRUE(step.isApprox(solve_linear_ldlt(J, d, r, lambda), 1e-12));
     }
   }
@@ -80,4 +80,17 @@ TEST(TrustRegion, DenseRectangularStep)
   const auto [dx, lambda] = solve_trust_region(J, d, r, 2.);
   const Eigen::VectorXd gradient = J.transpose() * (J * dx + r) + lambda * d.cwiseAbs2().cwiseProduct(dx);
   EXPECT_LT(gradient.norm(), 1e-10);
+}
+
+TEST(TrustRegion, RetryWithEmptySparseColumn)
+{
+  detail::NormalEquations<Eigen::SparseMatrix<double>> equations;
+  Eigen::MatrixXd J = Eigen::MatrixXd::Random(12, 4);
+  J.col(1).setZero();
+  const Eigen::VectorXd r = Eigen::VectorXd::Random(J.rows());
+  const Eigen::VectorXd d = Eigen::VectorXd::LinSpaced(J.cols(), 0.5, 2.);
+  EXPECT_TRUE(equations.update(J.sparseView(), r).isApprox(J.colwise().squaredNorm().transpose()));
+  for (double lambda : {1e24, 0.25, 8.}) {
+    EXPECT_TRUE(equations.solve(d, lambda).isApprox(solve_linear_ldlt(J, d, r, lambda), 1e-12));
+  }
 }

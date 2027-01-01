@@ -70,7 +70,8 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
   auto iter                                 = 0u;
 
   using Jacobian = std::decay_t<std::tuple_element_t<1, decltype(diff::dr<1, D>(f, x))>>;
-  detail::Factorization<Jacobian> factor;
+  detail::NormalEquations<Jacobian> equations;
+  Eigen::Vector<double, Jacobian::ColsAtCompileTime> d;
 
   // execute callback on initial value
   std::apply(cb, x);
@@ -79,24 +80,21 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
   struct Linearization
   {
     using Values = decltype(diff::dr<1, D>(f, x));
-    using Matrix = std::decay_t<std::tuple_element_t<1, Values>>;
 
     Values values;
     double norm;
-    Eigen::Vector<double, Matrix::ColsAtCompileTime> scale;
 
     Linearization(decltype((f)) fn, decltype((x)) point)
-        : values(diff::dr<1, D>(fn, point)), norm(std::get<0>(values).stableNorm()),
-          scale(colwise_norm(std::get<1>(values)).unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); }))
+        : values(diff::dr<1, D>(fn, point)), norm(std::get<0>(values).stableNorm())
     {}
   };
   std::optional<Linearization> model;
 
   for (; iter < opts.max_iter && !status.has_value(); ++iter) {
     // A rejected trial changes the trust region, but leaves the linearization point fixed.
-    if (!model) { model.emplace(f, x); }
+    const bool retry = model.has_value();
+    if (!retry) { model.emplace(f, x); }
     const auto & [r, J] = model->values;
-    const auto & d      = model->scale;
     const double r_n    = model->norm;
 
     if (opts.verbose && iter == 0) {
@@ -114,8 +112,13 @@ SolveResult minimize(auto && f, auto && x, auto && cb, const MinimizeOptions & o
     }
 
     // trust region step
-    const double Delta      = opts.strat->get_delta();
-    const auto [dx, lambda] = detail::trust_region_step(factor, J, d, r, Delta);
+    if (!retry) {
+      // The diagonal of J'J already contains the squared column norms.
+      const auto & diagonal = equations.update(J, r);
+      d = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
+    }
+    const double Delta = opts.strat->get_delta();
+    const auto dx      = equations.solve(d, 1. / Delta);
 
     const double step_norm = d.cwiseProduct(dx).stableNorm();
     const double pred_red  = 1. - fpow<2>((r + J * dx).stableNorm() / r_n);
