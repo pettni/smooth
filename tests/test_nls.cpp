@@ -85,7 +85,7 @@ struct AnalyticSparseFunctor
     return f;
   }
 
-  Eigen::SparseMatrix<double> jacobian(const smooth::SO3d & g1, const smooth::SO3d & g2, const smooth::SO3d & g3) const
+  auto value_and_jacobian(const smooth::SO3d & g1, const smooth::SO3d & g2, const smooth::SO3d & g3)
   {
     const Eigen::Matrix3d dr_f1_g1 = smooth::SO3d::dr_expinv(g1.log());
 
@@ -110,7 +110,7 @@ struct AnalyticSparseFunctor
     }
     dr_f.makeCompressed();
 
-    return dr_f;
+    return std::make_tuple((*this)(g1, g2, g3), std::move(dr_f));
   }
 
   Eigen::Vector3d d23, d31;
@@ -128,9 +128,8 @@ TEST(NLS, AnalyticSparse)
   smooth::SO3d g1b = g1a, g2b = g2a, g3b = g3a;
   smooth::SO3d g1c = g1a, g2c = g2a, g3c = g3a;
 
-  // check that we are differentiable
-  static_assert(smooth::diff::detail::diffable_order1<decltype(f), decltype(smooth::wrt(g1a, g2a, g3a))> == true);
-  static_assert(smooth::diff::detail::diffable_order2<decltype(f), decltype(smooth::wrt(g1a, g2a, g3a))> == false);
+  using Result = decltype(smooth::diff::dr<1>(f, smooth::wrt(g1a, g2a, g3a)));
+  static_assert(std::is_same_v<std::tuple_element_t<1, Result>, Eigen::SparseMatrix<double>>);
 
   // solve with analytic diff
   smooth::minimize<smooth::diff::Type::Analytic>(f, smooth::wrt(g1a, g2a, g3a));
@@ -189,10 +188,10 @@ TEST(NLS, RetryAtSamePoint)
       ++evaluations;
       return x.array().square() - 2.;
     }
-    Eigen::Matrix2d jacobian(const Eigen::Vector2d & x)
+    std::tuple<Eigen::Vector2d, Eigen::Matrix2d> value_and_jacobian(const Eigen::Vector2d & x)
     {
       ++jacobians;
-      return (2. * x).asDiagonal();
+      return {(*this)(x), Eigen::Matrix2d((2. * x).asDiagonal())};
     }
   } f;
 

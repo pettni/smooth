@@ -334,11 +334,12 @@ struct fit_bspline_objective
     return ret;
   }
 
-  /// @brief Analytic Jacobian
-  Eigen::SparseMatrix<double> jacobian(const std::vector<G> & var) const
+  /// @brief Evaluate each residual once and reuse it in the Jacobian.
+  std::tuple<Eigen::VectorXd, Eigen::SparseMatrix<double>> value_and_jacobian(const std::vector<G> & var) const
   {
     using namespace std::views;
 
+    Eigen::VectorXd residual(Dof<G> * NumData);
     Eigen::SparseMatrix<double, Eigen::RowMajor> Jac;
     Jac.resize(Dof<G> * NumData, Dof<G> * NumPts);
     Jac.reserve(Eigen::Matrix<int, -1, 1>::Constant(Dof<G> * NumData, Dof<G> * (K + 1)));
@@ -352,6 +353,7 @@ struct fit_bspline_objective
       const auto [dg_dgs, product] =
         cspline_jacobian_and_product<K, decltype(points) &, G>(points, M, u, {}, {});
       const Tangent<G> resi = rminus(composition(points.front(), product), gi);
+      residual.segment<Dof<G>>(i * Dof<G>) = resi;
 
       const Eigen::Matrix<double, Dof<G>, Dof<G>> d_resi_vali          = dr_expinv<G>(resi);
       const Eigen::Matrix<double, Dof<G>, (K + 1) * Dof<G>> d_resi_pts = d_resi_vali * dg_dgs;
@@ -365,7 +367,7 @@ struct fit_bspline_objective
 
     Jac.makeCompressed();
 
-    return Jac;
+    return {std::move(residual), Jac};
   }
 };
 

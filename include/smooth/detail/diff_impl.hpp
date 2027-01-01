@@ -148,19 +148,6 @@ auto dr_numerical(auto && f, auto && x)
   }
 }
 
-/// @brief Callable types that provide first-order derivative
-template<class F, class Wrt>
-concept diffable_order1 = requires(F && f, Wrt && wrt) {
-  std::apply(f, wrt);
-  std::apply(std::bind_front(std::mem_fn(&std::decay_t<decltype(f)>::jacobian), f), wrt);
-};  // NOLINT
-
-/// @brief Callable types that provide second-order derivative
-template<class F, class Wrt>
-concept diffable_order2 = diffable_order1<F, Wrt> && requires(F && f, Wrt && wrt) {
-  std::apply(std::bind_front(std::mem_fn(&std::decay_t<decltype(f)>::hessian), f), wrt);
-};  // NOLINT
-
 }  // namespace detail
 
 template<std::size_t K, Type D>
@@ -198,43 +185,29 @@ auto dr(auto && f, auto && x)
     static_assert(D != Type::Ceres, "compat/ceres.hpp header must be included before diff.hpp");
 #endif
 
-  } else if constexpr (D == Type::Analytic) {
-    // Analytic
-
-    if constexpr (K == 1) {
-      return std::make_tuple(
-        std::apply(f, x),
-        std::apply(
-          [&f](auto &&... args) -> decltype(auto) { return f.jacobian(std::forward<decltype(args)>(args)...); }, x));
-    } else if constexpr (K == 2) {
-      return std::make_tuple(
-        std::apply(f, x),
-        std::apply(
-          [&f](auto &&... args) -> decltype(auto) { return f.jacobian(std::forward<decltype(args)>(args)...); }, x),
-        std::apply(
-          [&f](auto &&... args) -> decltype(auto) { return f.hessian(std::forward<decltype(args)>(args)...); }, x));
-    }
-
-  } else if constexpr (D == Type::Default) {
-    // Default
-
-    // If analytical derivatives exist
-    if constexpr (K == 1 && detail::diffable_order1<F, Wrt>) {
-      return dr<K, Type::Analytic>(std::forward<F>(f), std::forward<Wrt>(x));
-    } else if constexpr (K == 2 && detail::diffable_order2<F, Wrt>) {
-      return dr<K, Type::Analytic>(std::forward<F>(f), std::forward<Wrt>(x));
-    } else {
-      // Use best available method
-      static constexpr Type DefaultType =
+  } else {
+    // Check the same arguments we invoke with, including overloaded and templated members.
+    return std::apply(
+      [&](auto &... args) {
+        if constexpr (K == 1 && requires { f.value_and_jacobian(args...); }) {
+          return f.value_and_jacobian(args...);
+        } else if constexpr (K == 2 && requires { f.value_and_jacobian(args...); f.hessian(args...); }) {
+          return std::tuple_cat(f.value_and_jacobian(args...), std::make_tuple(f.hessian(args...)));
+        } else if constexpr (D == Type::Analytic) {
+          static_assert(
+            D != Type::Analytic, "Analytic derivatives require value_and_jacobian and, for order 2, hessian");
+        } else {
 #ifdef SMOOTH_DIFF_AUTODIFF
-        Type::Autodiff;
+          constexpr Type fallback = Type::Autodiff;
 #elif defined SMOOTH_DIFF_CERES
-        Type::Ceres;
+          constexpr Type fallback = Type::Ceres;
 #else
-        Type::Numerical;
+          constexpr Type fallback = Type::Numerical;
 #endif
-      return dr<K, DefaultType>(std::forward<F>(f), std::forward<Wrt>(x));
-    }
+          return dr<K, fallback>(std::forward<F>(f), std::forward<Wrt>(x));
+        }
+      },
+      x);
   }
 }
 

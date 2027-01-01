@@ -30,10 +30,10 @@ struct Functor
     return (x - xd.template cast<Scalar>()).squaredNorm() / Scalar(2);
   }
 
-  Eigen::RowVector<double, smooth::Dof<G>> jacobian(const smooth::CastT<double, G> & x) const
+  auto value_and_jacobian(const smooth::CastT<double, G> & x) const
   {
     const auto e = rminus(x, xd);
-    return smooth::dr_rminus_squarednorm<G>(e);
+    return std::make_tuple(e.squaredNorm() / 2., smooth::dr_rminus_squarednorm<G>(e));
   }
 
   template<typename Scalar>
@@ -65,6 +65,7 @@ TEST(Hessian, RminusSE2)
     const auto [j, dj_num] = smooth::diff::dr<1, smooth::diff::Type::Numerical>(
       [&f](const auto & var) { return f.jacobian_ad(var); }, smooth::wrt(x));
 
+    ASSERT_NEAR(f_anal, f_num, 1e-12);
     ASSERT_TRUE(j.transpose().isApprox(drf_num, 1e-3));
     ASSERT_TRUE(drf_anal.isApprox(drf_num, 1e-3));
 
@@ -94,6 +95,7 @@ TEST(Hessian, RminusSE3)
     const auto [j, dj_num] = smooth::diff::dr<1, smooth::diff::Type::Numerical>(
       [&f](const auto & var) { return f.jacobian_ad(var); }, smooth::wrt(x));
 
+    ASSERT_NEAR(f_anal, f_num, 1e-12);
     ASSERT_TRUE(j.transpose().isApprox(drf_num, 1e-3));
     ASSERT_TRUE(drf_anal.isApprox(drf_num, 1e-3));
 

@@ -7,6 +7,7 @@
  * @brief Differentiation on Manifolds.
  */
 
+#include <tuple>
 #include <utility>
 
 #include "manifolds.hpp"
@@ -24,8 +25,7 @@ enum class Type {
               ///< compat/autodiff.hpp
   Ceres,      ///< Uses the Ceres (http://ceres-solver.org) built-in autodiff; requires \p
               ///< compat/ceres.hpp
-  Analytic,   ///< Hand-coded derivative. Type must have a function named 'jacobian' : x -> Mat
-              ///< (order 1) and 'hesssian': x -> Mat (order 2) that compute the derivatives.
+  Analytic,   ///< Hand-coded value_and_jacobian(args...) and, for order 2, hessian(args...).
   Default     ///< Select based on availability (Analytic > Autodiff > Ceres > Numerical)
 };
 
@@ -34,6 +34,10 @@ enum class Type {
  *
  * @tparam K differentiation order (0, 1 or 2)
  * @tparam D differentiation method to use
+ *
+ * For analytic differentiation, provide value_and_jacobian(args...) returning a tuple
+ * of the function value and its right Jacobian. Order 2 additionally calls hessian(args...).
+ * Order 0 and optimizer trial steps use operator()(args...) alone.
  *
  * First derivatives are returned as a matrix df s.t.
  * df(i, j) = dfi / dxj, where fi is the i:th degree of freedom of f, and xj the j:th degree of
