@@ -1,5 +1,8 @@
 // Copyright (C) 2021-2022 Petter Nilsson. MIT License.
 
+#include <memory>
+#include <utility>
+
 #include <Eigen/Sparse>
 #include <gtest/gtest.h>
 
@@ -149,19 +152,75 @@ TEST(NLS, AnalyticSparse)
   ASSERT_TRUE(g3a.isApprox(g3c, 1e-5));
 }
 
+TEST(NLS, ReuseConstOptions)
+{
+  struct Objective
+  {
+    Eigen::Vector2d operator()(double x) const { return {x * x - 2., 0.}; }
+    void linearize(smooth::BlockAccumulator & out, double x) const { out.add((*this)(x), Eigen::Vector2d(2. * x, 0.)); }
+  } f;
+
+  auto check = [](auto objective, const char * solver) {
+    SCOPED_TRACE(solver);
+    const smooth::MinimizeOptions opts;
+    const auto copy = opts;
+    auto solve      = [&](const smooth::MinimizeOptions & options) {
+      double x          = .01;
+      const auto result = smooth::minimize(objective, smooth::wrt(x), options);
+      EXPECT_NEAR(x, std::sqrt(2.), 1e-6);
+      return result;
+    };
+
+    const auto first = solve(opts);
+    ASSERT_NE(first.status, smooth::SolveResult::Status::MaxIters);
+    for (const auto * options : {&opts, &copy, &opts, &copy}) {
+      const auto result = solve(*options);
+      EXPECT_EQ(result.iter, first.iter);
+      EXPECT_EQ(result.status, first.status);
+    }
+  };
+  check(f, "ordinary");
+  check(smooth::block_objective(f), "block");
+}
+
+TEST(NLS, CustomStrategyRetainsStateOnlyWithinSolve)
+{
+  struct RejectFirst : smooth::TrustRegionStrategy
+  {
+    bool rejected = false;
+    double get_delta() const override { return rejected ? 0.5 : 1.; }
+    bool step_and_update(double) override { return std::exchange(rejected, true); }
+  };
+
+  const smooth::MinimizeOptions opts{.make_strategy = [] { return std::make_unique<RejectFirst>(); }, .max_iter = 2};
+  auto f = [](double x) { return Eigen::Vector2d(x, 0.); };
+  for (int i = 0; i < 2; ++i) {
+    double x = 3.;
+    smooth::minimize(f, smooth::wrt(x), opts);
+    // Only the second trial is accepted, with damping 1 / delta = 2.
+    EXPECT_NEAR(x, 2., 1e-6);
+  }
+}
+
 TEST(NLS, StationaryResiduals)
 {
-  smooth::MinimizeOptions opts;
-  const double initial_delta = opts.strat->get_delta();
-  double x = 0;
+  struct NoSteps : smooth::CeresStrategy
+  {
+    bool step_and_update(double) override
+    {
+      ADD_FAILURE() << "Stationary residuals should not update the trust region";
+      return false;
+    }
+  };
+  const smooth::MinimizeOptions opts{.make_strategy = [] { return std::make_unique<NoSteps>(); }};
+  double x           = 0;
   unsigned callbacks = 0;
-  auto cb = [&](double) { ++callbacks; };
+  auto cb            = [&](double) { ++callbacks; };
 
   for (double offset : {0., 1.}) {
-    auto f = [offset](double) { return Eigen::Vector2d(offset, 0.); };
+    auto f            = [offset](double) { return Eigen::Vector2d(offset, 0.); };
     const auto result = smooth::minimize<smooth::diff::Type::Numerical>(f, smooth::wrt(x), cb, opts);
     EXPECT_EQ(result.status, offset == 0 ? smooth::SolveResult::Status::Ftol : smooth::SolveResult::Status::Ptol);
-    EXPECT_EQ(opts.strat->get_delta(), initial_delta);
   }
   EXPECT_EQ(callbacks, 2u);
 }

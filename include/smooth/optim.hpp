@@ -3,6 +3,7 @@
 #pragma once
 
 #include <chrono>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -26,8 +27,12 @@ SMOOTH_BEGIN_NAMESPACE
 
 struct MinimizeOptions
 {
-  /// strategy
-  std::shared_ptr<TrustRegionStrategy> strat{std::make_shared<CeresStrategy>()};
+  /// Called once per solve. Return a fresh, non-null strategy.
+  /// Replaces the shared strat field. For example, use
+  /// `opts.make_strategy = [] { return std::make_unique<smooth::DisneyStrategy>(); };`
+  std::function<std::unique_ptr<TrustRegionStrategy>()> make_strategy = [] {
+    return std::make_unique<CeresStrategy>();
+  };
   /// relative parameter tolerance for convergence
   double ptol{1e-6};
   /// relative function tolerance for convergence
@@ -53,6 +58,7 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
   std::optional<SolveResult::Status> status = {};
   const auto t0                             = std::chrono::high_resolution_clock::now();
   auto iter                                 = 0u;
+  const auto strat                          = opts.make_strategy();
   typename Model::Workspace workspace;
   std::optional<Model> model;
   Eigen::Vector<double, Model::Cols> d;
@@ -85,7 +91,7 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
       const auto & diagonal = model->diagonal();
       d                     = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
     }
-    const double Delta = opts.strat->get_delta();
+    const double Delta = strat->get_delta();
     const auto dx      = model->solve(d, 1. / Delta);
 
     const double step_norm = d.cwiseProduct(dx).stableNorm();
@@ -96,14 +102,14 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptions &
         status = SolveResult::Status::Ptol;
         break;
       }
-      opts.strat->step_and_update(0.);
+      strat->step_and_update(0.);
       continue;
     }
 
     const auto xp         = wrt_rplus(x, dx);
     const double actu_red = 1. - fpow<2>(Model::trial_norm(f, xp) / r_n);
     const double rho      = actu_red / pred_red;
-    const bool take_step  = opts.strat->step_and_update(rho);
+    const bool take_step  = strat->step_and_update(rho);
 
     if (opts.verbose) {
 #ifdef SMOOTH_HAS_FMT
