@@ -21,18 +21,19 @@ robotics software, by enabling:
  * Algebraic manipulation
  * Automatic differentiation
  * Interpolation (right figure shows a B-spline of order 5 on smooth::SO3, see `examples/bspline.cpp`)
- * Numerical integration (left figure shows the solution of an ODE on ![](https://latex.codecogs.com/png.latex?\mathbb{SO}(3)\times\mathbb{R}^3), see `examples/odeint.cpp`)
+ * Numerical integration (the left figure shows an ODE on $\mathrm{SO}(3) \times \mathbb{R}^3$, see `examples/odeint.cpp`)
  * Optimization
 
 The following common Lie groups are implemented:
- * smooth::SO2: two-dimensional rotations with complex number ![](https://latex.codecogs.com/png.latex?\mathbb{C}(1)) memory representation
- * smooth::SO3: three-dimensional rotations with quaternion ![](https://latex.codecogs.com/png.latex?\mathbb{S}^3) memory representation
+ * smooth::SO2 represents two-dimensional rotations with unit complex numbers $z \in \mathbb{C}$ satisfying $|z| = 1$.
+ * smooth::SO3 represents three-dimensional rotations with unit quaternions on $\mathbb{S}^3$.
  * smooth::SE2: two-dimensional rigid motions
  * smooth::SE3: three-dimensional rigid motions
  * smooth::C1: complex numbers (excluding zero) under multiplication
  * smooth::Galilei: the [Galilean group](https://en.wikipedia.org/wiki/Galilean_transformation#Galilean_group). It includes SE\_2(3) as a special case.
  * smooth::SE_K_3: generalization of SE3 with multiple translations
- * A smooth::Bundle type to treat Lie group products ![](https://latex.codecogs.com/png.latex?G&space;=&space;G_1&space;\times&space;\ldots&space;\times&space;G_n) as a single Lie group. The Bundle type also supports regular Eigen vectors as ![](https://latex.codecogs.com/png.latex?\mathbb{R}^n\cong\mathbb{T}(n)) components
+ * smooth::Bundle treats a product $G = G_1 \times \cdots \times G_n$ as a single Lie group.
+   Eigen vectors can represent translation components $\mathbb{R}^n \cong \mathrm{T}(n)$.
  * Lie group interfaces for Eigen vectors and builtin scalars
 
 
@@ -163,7 +164,7 @@ Supported techniques (see smooth::diff::Type):
 * Automatic differentiation using [`autodiff`](https://autodiff.github.io) (must #include <smooth/compat/autodiff.hpp>)
 * Automatic differentiation using [Ceres 2.x](http://ceres-solver.org/) (must #include <smooth/compat/ceres.hpp>)
 
-Example: calculate ![](https://latex.codecogs.com/png.latex?\mathrm{d}^r&space;(\log(g_1&space;\circ&space;g_2))_{g_i}) for i=1, 2
+Compute the right derivatives of $\log(g_1 \circ g_2)$ with respect to $g_1$ and $g_2$.
 
 ```cpp
 #include <smooth/diff.hpp>
@@ -223,7 +224,11 @@ to e.g. Ceres which uses derivatives w.r.t. the parameterization.
 A sparse solver is implemented, but it is currently only available when analytical
 derivatives are provided.
 
-Example: Calculate ![](https://latex.codecogs.com/svg.image?\mathrm{argmin}_{g_1}&space;\|\log(g_1&space;\circ&space;g_2&space;)&space;\||)
+With $g_2$ fixed, solve
+
+$$
+\underset{g_1}{\operatorname{argmin}} \lVert \log(g_1 \circ g_2) \rVert^2.
+$$
 
 ```cpp
 #include <smooth/optim.hpp>
