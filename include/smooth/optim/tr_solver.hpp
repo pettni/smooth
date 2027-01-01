@@ -55,33 +55,57 @@ using Factorization = std::conditional_t<
   SparseFactorization<typename J::Scalar>,
   Eigen::LDLT<Eigen::Matrix<typename J::Scalar, J::ColsAtCompileTime, J::ColsAtCompileTime>>>;
 
-template<typename D2>
-const auto & factor_normal_matrix(
-  auto & factor,
-  const auto & J,
-  const Eigen::MatrixBase<D2> & d,
-  const double lambda)
+template<class J>
+using NormalMatrix = std::conditional_t<
+  std::is_base_of_v<Eigen::SparseMatrixBase<J>, J>,
+  Eigen::SparseMatrix<typename J::Scalar>,
+  Eigen::Matrix<typename J::Scalar, J::ColsAtCompileTime, J::ColsAtCompileTime>>;
+
+template<class J>
+void form_normal_matrix(NormalMatrix<J> & H, const J & jac)
 {
-  using JType             = std::decay_t<decltype(J)>;
-  static constexpr auto N = JType::ColsAtCompileTime;  // num variables
-
-  static constexpr bool is_sparse = std::is_base_of_v<Eigen::SparseMatrixBase<JType>, JType>;
-
-  using Ht = std::
-    conditional_t<is_sparse, Eigen::SparseMatrix<typename JType::Scalar>, Eigen::Matrix<typename JType::Scalar, N, N>>;
-
-  Ht H;
-  if constexpr (!is_sparse && N == Eigen::Dynamic && std::is_floating_point_v<typename JType::Scalar>) {
+  if constexpr (!std::is_base_of_v<Eigen::SparseMatrixBase<J>, J> && J::ColsAtCompileTime == Eigen::Dynamic &&
+                std::is_floating_point_v<typename J::Scalar>) {
     // LDLT reads only the lower triangle. Keep Eigen's unrolled product for fixed sizes.
-    H.setZero(J.cols(), J.cols());
-    H.template selfadjointView<Eigen::Lower>().rankUpdate(J.transpose());
+    H.setZero(jac.cols(), jac.cols());
+    H.template selfadjointView<Eigen::Lower>().rankUpdate(jac.transpose());
   } else {
-    H = J.transpose() * J;
+    H = jac.transpose() * jac;
   }
-  for (auto i = 0u; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
-
-  return factor.compute(H);
 }
+
+// A retry changes only the damping. Keep the undamped diagonal so large changes
+// in lambda never lose the original coefficients to cancellation.
+template<class J>
+class NormalEquations
+{
+  using Scalar = typename J::Scalar;
+  using Vector = Eigen::Vector<Scalar, J::ColsAtCompileTime>;
+
+  Factorization<J> factor;
+  NormalMatrix<J> H;
+  Vector diagonal, rhs;
+
+public:
+  const Vector & update(const J & jac, const auto & r)
+  {
+    form_normal_matrix(H, jac);
+    diagonal = std::as_const(H).diagonal();
+    rhs.noalias() = -jac.transpose() * r;
+    return diagonal;
+  }
+
+  Vector solve(const auto & d, double lambda)
+  {
+    for (Eigen::Index i = 0; i < H.rows(); ++i) { H.coeffRef(i, i) = diagonal(i) + lambda * d(i) * d(i); }
+    if constexpr (J::ColsAtCompileTime == 1 && std::is_floating_point_v<Scalar>) {
+      // Match Eigen LDLT's zero-pivot threshold without pivoting a scalar.
+      return Vector(H(0, 0) > std::numeric_limits<Scalar>::min() ? rhs(0) / H(0, 0) : Scalar(0));
+    } else {
+      return factor.compute(H).solve(rhs);
+    }
+  }
+};
 
 }  // namespace detail
 
@@ -125,7 +149,10 @@ auto solve_linear_ldlt(
   static constexpr auto N = JType::ColsAtCompileTime;  // num variables
 
   detail::Factorization<JType> factor;
-  const auto & ldlt = detail::factor_normal_matrix(factor, J, d, lambda);
+  detail::NormalMatrix<JType> H;
+  detail::form_normal_matrix(H, J);
+  for (Eigen::Index i = 0; i < H.rows(); ++i) { H.coeffRef(i, i) += lambda * d(i) * d(i); }
+  const auto & ldlt = factor.compute(H);
   const Eigen::Vector<Scalar, N> x = ldlt.solve(-J.transpose() * r);
 
   if (dphi.has_value()) {
@@ -137,27 +164,6 @@ auto solve_linear_ldlt(
 
   return x;
 }
-
-namespace detail {
-
-template<class J>
-auto trust_region_step(Factorization<J> & factor, const J & jac, const auto & d, const auto & r, double delta)
-{
-  using Scalar = typename J::Scalar;
-  const double lambda = 1. / delta;
-  Eigen::Vector<Scalar, J::ColsAtCompileTime> dx;
-  if constexpr (J::ColsAtCompileTime == 1 && std::is_floating_point_v<Scalar>) {
-    // A single parameter needs no pivoting. Match Eigen LDLT's zero-pivot threshold.
-    const Scalar pivot = jac.squaredNorm() + lambda * d(0) * d(0);
-    dx(0) = pivot > std::numeric_limits<Scalar>::min() ? -jac.col(0).dot(r) / pivot : Scalar(0);
-  } else {
-    const auto & ldlt = factor_normal_matrix(factor, jac, d, lambda);
-    dx = ldlt.solve(-jac.transpose() * r);
-  }
-  return std::make_pair(std::move(dx), lambda);
-}
-
-}  // namespace detail
 
 /**
  * @brief Approximately solve trust-region step determination problem.
@@ -212,8 +218,15 @@ auto solve_trust_region(
   const auto & J, const Eigen::MatrixBase<D2> & d, const Eigen::MatrixBase<D3> & r, const double Delta) -> std::
   pair<Eigen::Vector<typename std::decay_t<decltype(J)>::Scalar, std::decay_t<decltype(J)>::ColsAtCompileTime>, double>
 {
-  detail::Factorization<std::decay_t<decltype(J)>> factor;
-  return detail::trust_region_step(factor, J, d, r, Delta);
+  using Jacobian = std::decay_t<decltype(J)>;
+  const double lambda = 1. / Delta;
+  if constexpr (Jacobian::ColsAtCompileTime == 1 && std::is_floating_point_v<typename Jacobian::Scalar>) {
+    detail::NormalEquations<Jacobian> equations;
+    equations.update(J, r);
+    return {equations.solve(d, lambda), lambda};
+  } else {
+    return {solve_linear_ldlt(J, d, r, lambda), lambda};
+  }
 }
 
 SMOOTH_END_NAMESPACE
