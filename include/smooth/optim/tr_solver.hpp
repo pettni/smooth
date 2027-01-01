@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <limits>
 #include <optional>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -22,6 +23,77 @@
 SMOOTH_BEGIN_NAMESPACE
 
 namespace detail {
+
+// For tall systems the lower triangle of J'J can be much smaller than J.
+// Accumulate row outer products in input order, keeping structural zeros so
+// numerical cancellation does not change the symbolic factorization.
+template<typename Scalar>
+class SparseGram
+{
+  Eigen::VectorXi offsets, columns;
+  Eigen::VectorX<Scalar> values;
+  Eigen::MatrixX<Scalar> sums;
+  Eigen::ArrayXX<bool> present;
+
+public:
+  void compute(Eigen::SparseMatrix<Scalar> & H, const Eigen::SparseMatrix<Scalar> & J)
+  {
+    const auto n   = J.cols();
+    const auto nnz = J.nonZeros();
+    // Bound the quadratic workspace and scan by the input's stored entries.
+    if (n == 0 || n > nnz / n) {
+      H = J.transpose() * J;
+      return;
+    }
+
+    // Gather rows in reusable buffers. Fill backwards so each row ends up
+    // sorted by column and the running end offsets become start offsets.
+    offsets.setZero(J.rows() + 1);
+    if (nnz > values.size()) {
+      // Small changes in sparsity should not reallocate both buffers every iteration.
+      const auto capacity = std::max(nnz, values.size() + values.size() / 4);
+      columns.resize(capacity);
+      values.resize(capacity);
+    }
+    using Entry = typename Eigen::SparseMatrix<Scalar>::InnerIterator;
+    for (Eigen::Index j = 0; j < n; ++j) {
+      for (Entry x(J, j); x; ++x) { ++offsets[x.row()]; }
+    }
+    for (Eigen::Index i = 1; i <= J.rows(); ++i) { offsets[i] += offsets[i - 1]; }
+    for (Eigen::Index j = n; j-- > 0;) {
+      for (Entry x(J, j); x; ++x) {
+        const int pos = --offsets[x.row()];
+        columns[pos]  = static_cast<int>(j);
+        values[pos]   = x.value();
+      }
+    }
+
+    sums.setZero(n, n);
+    present.setConstant(n, n, false);
+    for (Eigen::Index i = 0; i < J.rows(); ++i) {
+      const int end = offsets[i + 1];
+      for (int a = offsets[i]; a < end; ++a) {
+        auto col  = sums.col(columns[a]);
+        auto mask = present.col(columns[a]);
+        for (int b = a; b < end; ++b) {
+          col[columns[b]] += values[a] * values[b];
+          mask[columns[b]] = true;
+        }
+      }
+    }
+
+    H.resize(n, n);
+    H.reserve(n * (n + 1) / 2);
+    for (Eigen::Index j = 0; j < n; ++j) {
+      H.startVec(j);
+      H.insertBack(j, j) = sums(j, j);  // damping needs even empty diagonals
+      for (Eigen::Index i = j + 1; i < n; ++i) {
+        if (present(i, j)) { H.insertBack(i, j) = sums(i, j); }
+      }
+    }
+    H.finalize();
+  }
+};
 
 // Keep symbolic state local to a single minimization. Equal dimensions and
 // nonzero counts alone do not guarantee the same elimination pattern.
@@ -82,6 +154,11 @@ class NormalEquations
   using Scalar = typename J::Scalar;
   using Vector = Eigen::Vector<Scalar, J::ColsAtCompileTime>;
 
+  struct NoWorkspace
+  {};
+  static constexpr bool use_sparse_gram =
+    std::is_same_v<J, Eigen::SparseMatrix<Scalar>> && std::is_floating_point_v<Scalar>;
+  [[no_unique_address]] std::conditional_t<use_sparse_gram, SparseGram<Scalar>, NoWorkspace> gram;
   Factorization<J> factor;
   NormalMatrix<J> H;
   Vector diagonal, rhs;
@@ -89,8 +166,12 @@ class NormalEquations
 public:
   const Vector & update(const J & jac, const auto & r)
   {
-    form_normal_matrix(H, jac);
-    diagonal = std::as_const(H).diagonal();
+    if constexpr (use_sparse_gram) {
+      gram.compute(H, jac);
+    } else {
+      form_normal_matrix(H, jac);
+    }
+    diagonal      = std::as_const(H).diagonal();
     rhs.noalias() = -jac.transpose() * r;
     return diagonal;
   }

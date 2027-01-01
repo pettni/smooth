@@ -94,3 +94,46 @@ TEST(TrustRegion, RetryWithEmptySparseColumn)
     EXPECT_TRUE(equations.solve(d, lambda).isApprox(solve_linear_ldlt(J, d, r, lambda), 1e-12));
   }
 }
+
+TEST(TrustRegion, SparseGramPreservesStructure)
+{
+  Eigen::SparseMatrix<double> J(12, 4), H;
+  // The last column is empty. The first two columns cancel exactly,
+  // and the explicit zero in column 2 must still contribute to the pattern.
+  for (int i = 0; i < 8; ++i) {
+    J.insert(i, 0) = 1.;
+    J.insert(i, 1) = i % 2 == 0 ? 1. : -1.;
+  }
+  J.insert(0, 2) = 0.;
+  detail::SparseGram<double> gram;
+  gram.compute(H, J);
+  EXPECT_TRUE(H.isCompressed());
+  EXPECT_EQ(H.nonZeros(), 7);
+  EXPECT_EQ(H.coeff(1, 0), 0.);
+  EXPECT_EQ(H.coeff(3, 3), 0.);
+  EXPECT_TRUE(
+    Eigen::MatrixXd(H).isApprox(Eigen::MatrixXd(J.transpose() * J).triangularView<Eigen::Lower>().toDenseMatrix()));
+
+  J.makeCompressed();
+  J.coeffRef(0, 1) = 3.;
+  gram.compute(H, J);
+  EXPECT_EQ(H.coeff(1, 0), 2.);
+  EXPECT_EQ(H.nonZeros(), 7);
+}
+
+TEST(TrustRegion, SparseGramChangingShapeAndPattern)
+{
+  detail::NormalEquations<Eigen::SparseMatrix<double>> equations;
+  for (int rows : {30, 5, 21, 30}) {
+    Eigen::MatrixXd J = Eigen::MatrixXd::Random(rows, 6);
+    J.col(1).setZero();
+    J.topRows(rows / 2).col(3).setZero();
+    const Eigen::SparseMatrix<double> sparse = J.sparseView();
+    const Eigen::VectorXd r                  = Eigen::VectorXd::Random(rows);
+    const Eigen::VectorXd d                  = Eigen::VectorXd::Ones(J.cols());
+    EXPECT_TRUE(equations.update(sparse, r).isApprox(J.colwise().squaredNorm().transpose()));
+    for (double lambda : {0.1, 1e20, 1.}) {
+      EXPECT_TRUE(equations.solve(d, lambda).isApprox(solve_linear_ldlt(J, d, r, lambda), 1e-12));
+    }
+  }
+}
