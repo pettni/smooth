@@ -9,6 +9,8 @@ message(STATUS "BUILD_EXAMPLES set to: ${BUILD_EXAMPLES}")
 option(BUILD_TESTS "Build the tests." OFF)
 message(STATUS "BUILD_TESTS set to: ${BUILD_TESTS}")
 
+option(BUILD_BENCHMARKS "Build the performance benchmarks." OFF)
+
 # ---------------------------------------------------------------------------------------
 # INCLUDES
 # ---------------------------------------------------------------------------------------
@@ -105,4 +107,9 @@ endif()
 if(BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(BUILD_BENCHMARKS)
+  add_executable(smooth_benchmarks benchmarks/main.cpp benchmarks/optim.cpp)
+  target_link_libraries(smooth_benchmarks PRIVATE smooth::smooth)
 endif()
