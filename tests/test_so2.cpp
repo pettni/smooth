@@ -5,6 +5,26 @@
 #include "smooth/so2.hpp"
 #include "smooth/so3.hpp"
 
+// Inlining can hide the lost first coefficient in Eigen 3.4 with GCC 16.
+static EIGEN_DONT_INLINE Eigen::Matrix2f rotation_matrix(smooth::SO2Impl<float>::GRefIn g)
+{
+  Eigen::Matrix2f rotation;
+  smooth::SO2Impl<float>::matrix(g, rotation);
+  return rotation;
+}
+
+TEST(SO2, GroupInputStorage)
+{
+  using Impl = smooth::SO2Impl<float>;
+  const Eigen::Vector2f coeffs(1.f, 0.f);
+  Impl::GRefIn borrowed = coeffs;
+  EXPECT_EQ(borrowed.data(), coeffs.data());
+
+  const auto rotation = rotation_matrix(-coeffs);
+  EXPECT_EQ(rotation(1, 0), -1.f);
+  EXPECT_EQ(rotation(0, 1), 1.f);
+}
+
 TEST(SO2, Angle)
 {
   for (auto i = 0; i != 5; ++i) {
