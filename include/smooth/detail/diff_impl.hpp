@@ -149,6 +149,30 @@ auto dr_numerical(auto && f, auto && x)
   }
 }
 
+// Keep the function type dependent until the arguments are unpacked. Clang can
+// otherwise look up members of a captured functor even in discarded branches.
+template<std::size_t K, Type D, class F, class Wrt>
+auto dr_dispatch(F && f, Wrt && x, auto &... args)
+{
+  if constexpr (K == 1 && requires { f.value_and_jacobian(args...); }) {
+    return f.value_and_jacobian(args...);
+  } else if constexpr (K == 2 && requires { f.value_and_jacobian(args...); f.hessian(args...); }) {
+    return std::tuple_cat(f.value_and_jacobian(args...), std::make_tuple(f.hessian(args...)));
+  } else if constexpr (D == Type::Analytic) {
+    static_assert(
+      D != Type::Analytic, "Analytic derivatives require value_and_jacobian and, for order 2, hessian");
+  } else {
+#ifdef SMOOTH_DIFF_AUTODIFF
+    constexpr Type fallback = Type::Autodiff;
+#elif defined SMOOTH_DIFF_CERES
+    constexpr Type fallback = Type::Ceres;
+#else
+    constexpr Type fallback = Type::Numerical;
+#endif
+    return dr<K, fallback>(std::forward<F>(f), std::forward<Wrt>(x));
+  }
+}
+
 }  // namespace detail
 
 template<std::size_t K, Type D>
@@ -187,26 +211,9 @@ auto dr(auto && f, auto && x)
 #endif
 
   } else {
-    // Check the same arguments we invoke with, including overloaded and templated members.
     return std::apply(
       [&](auto &... args) {
-        if constexpr (K == 1 && requires { f.value_and_jacobian(args...); }) {
-          return f.value_and_jacobian(args...);
-        } else if constexpr (K == 2 && requires { f.value_and_jacobian(args...); f.hessian(args...); }) {
-          return std::tuple_cat(f.value_and_jacobian(args...), std::make_tuple(f.hessian(args...)));
-        } else if constexpr (D == Type::Analytic) {
-          static_assert(
-            D != Type::Analytic, "Analytic derivatives require value_and_jacobian and, for order 2, hessian");
-        } else {
-#ifdef SMOOTH_DIFF_AUTODIFF
-          constexpr Type fallback = Type::Autodiff;
-#elif defined SMOOTH_DIFF_CERES
-          constexpr Type fallback = Type::Ceres;
-#else
-          constexpr Type fallback = Type::Numerical;
-#endif
-          return dr<K, fallback>(std::forward<F>(f), std::forward<Wrt>(x));
-        }
+        return detail::dr_dispatch<K, D>(std::forward<F>(f), std::forward<Wrt>(x), args...);
       },
       x);
   }
