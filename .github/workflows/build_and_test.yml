@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr
+            cmake ninja-build clang libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr
 
       - name: Install downstream solver dependencies
         if: matrix.preset == 'smooth_feedback'
@@ -45,9 +45,7 @@ jobs:
 
       - name: Install autodiff
         run: |
-          git init deps/autodiff
-          git -C deps/autodiff fetch --depth 1 https://github.com/autodiff/autodiff.git "$(cat cmake/autodiff.sha)"
-          git -C deps/autodiff checkout --detach FETCH_HEAD
+          git clone --depth 1 https://github.com/autodiff/autodiff.git deps/autodiff
           cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
             -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
@@ -75,6 +73,16 @@ jobs:
           cmake --build feedback-build
           ctest --test-dir feedback-build --output-on-failure --no-tests=error
 
+      - name: Test installed package with Clang
+        if: matrix.preset == 'ci-release'
+        run: |
+          export PATH="/usr/bin:$PATH"
+          cmake --install build/ci --config Release --prefix "$RUNNER_TEMP/install"
+          CC=clang CXX=clang++ CXXFLAGS="--gcc-install-dir=$(dirname "$(gcc -print-libgcc-file-name)")" \
+            cmake -G Ninja -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install"
+          cmake --build build/consumer
+          build/consumer/consumer
+
       - name: Collect library coverage
         if: matrix.preset == 'ci-debug'
         run: |
@@ -95,9 +103,19 @@ jobs:
           path: coverage/
           if-no-files-found: error
 
+  success:
+    name: CI / success
+    if: always()
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all checks to pass
+        run: test "${{ needs.build.result }}" = success
+
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: build
+    needs: success
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
