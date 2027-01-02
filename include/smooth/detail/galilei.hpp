@@ -189,8 +189,7 @@ public:
     A_out.template block<3, 3>(7, 7) = A_out.template topLeftCorner<3, 3>();
   }
 
-  static Eigen::Matrix3<Scalar>
-  calculate_r(Eigen::Ref<const Eigen::Vector3<Scalar>> v, Eigen::Ref<const Eigen::Vector3<Scalar>> w)
+  static Eigen::Matrix3<Scalar> calculate_r(detail::VectorRef<Scalar, 3> v, detail::VectorRef<Scalar, 3> w)
   {
     using detail::sin_3, detail::cos_4, detail::sin_5, detail::cos_6;
 

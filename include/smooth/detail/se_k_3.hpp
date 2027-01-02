@@ -170,8 +170,7 @@ public:
     }
   }
 
-  static Eigen::Matrix<Scalar, 3, 3>
-  calculate_q(Eigen::Ref<const Eigen::Vector3<Scalar>> v, Eigen::Ref<const Eigen::Vector3<Scalar>> w)
+  static Eigen::Matrix<Scalar, 3, 3> calculate_q(detail::VectorRef<Scalar, 3> v, detail::VectorRef<Scalar, 3> w)
   {
     using detail::sin_3, detail::cos_4, detail::sin_5;
     const Scalar th2 = w.squaredNorm();
