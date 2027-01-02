@@ -11,6 +11,12 @@
 
 using namespace smooth;
 
+template<class T>
+concept HasAmbientJacobian = requires(const T & x) { x.dr_m(); };
+
+static_assert(HasAmbientJacobian<MaskedManifold<AnyManifold>>);
+static_assert(!HasAmbientJacobian<SubManifold<AnyManifold>>);
+
 TEST(SubManifold, SO3plus)
 {
   std::srand(42);
@@ -65,6 +71,9 @@ TEST(MaskedManifold, RepeatedFixedDimensions)
   const MaskedManifold<Eigen::Vector4d> point(x, Eigen::Vector3i(2, 0, 0));
   ASSERT_EQ(point.dof(), 2);
   EXPECT_EQ(point.fixed_dims(), Eigen::Vector2i(0, 2));
+  Eigen::Matrix<double, 4, 2> P;
+  P << 0., 0., 1., 0., 0., 0., 0., 1.;
+  EXPECT_EQ(point.dr_m(), P);
 
   const Eigen::Vector2d step(5., -1.);
   const auto moved = smooth::rplus(point, step);
@@ -76,6 +85,8 @@ TEST(MaskedManifold, RepeatedFixedDimensions)
   const Eigen::Vector<double, 0> empty;
   EXPECT_EQ(smooth::rplus(fixed, empty).m(), x);
   EXPECT_EQ(smooth::rminus(fixed, fixed).size(), 0);
+  EXPECT_EQ(fixed.dr_m().rows(), x.size());
+  EXPECT_EQ(fixed.dr_m().cols(), 0);
 }
 
 TEST(MaskedManifold, TypeErasedTrial)
@@ -87,6 +98,7 @@ TEST(MaskedManifold, TypeErasedTrial)
   EXPECT_TRUE(trial.m().get<SO3d>().isApprox(smooth::rplus(x, steps.tail(3))));
   EXPECT_TRUE(smooth::rminus(trial, point).isApprox(steps.tail(3)));
   EXPECT_TRUE(point.m().get<SO3d>().isApprox(x));
+  EXPECT_EQ(trial.dr_m(), Eigen::Matrix3d::Identity());
 }
 
 TEST(MaskedManifold, DefaultValue)
@@ -161,26 +173,41 @@ TEST(SubManifold, DynamicAndFullyFixed)
   EXPECT_EQ(Point{}.dof(), 0);
   const auto free = smooth::Default<Point>(3);
   EXPECT_EQ(free.m(), Eigen::Vector3d::Zero());
+  EXPECT_EQ(free.dr_m(), Eigen::Matrix3d::Identity());
 
   const Eigen::Vector3d value(1., 2., 3.);
   const Point fixed(value, Eigen::Vector4i(2, 1, 0, 1));
   ASSERT_EQ(fixed.dof(), 0);
   EXPECT_EQ(smooth::rplus(fixed, Eigen::VectorXd{}).m(), value);
   EXPECT_EQ(smooth::rminus(fixed, fixed).size(), 0);
+  EXPECT_EQ(fixed.dr_m().rows(), value.size());
+  EXPECT_EQ(fixed.dr_m().cols(), 0);
 }
 
 TEST(SubManifold, AmbientJacobianAtNonzeroCoordinates)
 {
   const SO3d origin = SO3d::exp(Eigen::Vector3d(.2, .1, -.3));
-  const Eigen::VectorXi fixed{{2}};
+  const Eigen::VectorXi fixed{{1}};
   const Eigen::Vector2d step(.4, .5);
   auto anchored = smooth::rplus(SubManifold<SO3d>(origin, fixed), step);
   auto masked   = smooth::rplus(MaskedManifold<SO3d>(origin, fixed), step);
   const auto ambient = [](const auto & point) { return point.m(); };
   const auto [a, Ja] = smooth::diff::dr<1, smooth::diff::Type::Numerical>(ambient, smooth::wrt(anchored));
   const auto [b, Jb] = smooth::diff::dr<1, smooth::diff::Type::Numerical>(ambient, smooth::wrt(masked));
-  const Eigen::Matrix3d J = SO3d::dr_exp(Eigen::Vector3d(.4, .5, 0.));
   EXPECT_TRUE(a.isApprox(b));
-  EXPECT_TRUE(Ja.isApprox(J.leftCols<2>(), 1e-6));
-  EXPECT_TRUE(Jb.isApprox(Eigen::Matrix3d::Identity().leftCols<2>(), 1e-6));
+  EXPECT_TRUE(Ja.isApprox(anchored.dr_m(), 1e-6));
+  EXPECT_TRUE(Jb.isApprox(masked.dr_m(), 1e-6));
+  EXPECT_FALSE(Ja.isApprox(Jb, 1e-6));
+}
+
+TEST(SubManifold, UnmaskedJacobianDependsOnCoordinates)
+{
+  const SubManifold<SO3d> start(SO3d::Identity());
+  const Eigen::Vector3d u(.1, -.3, .4);
+  EXPECT_TRUE(start.dr_m().isApprox(Eigen::Matrix3d::Identity()));
+  EXPECT_TRUE(smooth::rplus(start, u).dr_m().isApprox(SO3d::dr_exp(u)));
+
+  const SubManifold<SO3d> fixed(SO3d::Identity(), Eigen::Vector3i(0, 1, 2));
+  EXPECT_EQ(fixed.dr_m().rows(), 3);
+  EXPECT_EQ(fixed.dr_m().cols(), 0);
 }

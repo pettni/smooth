@@ -48,6 +48,15 @@ public:
   /// @brief Degrees of freedom
   Eigen::Index dof() const { return ::smooth::dof(m_m) - m_fixed_dims.size(); }
 
+  /// @brief Right Jacobian of m() with respect to a local step, i.e. the free columns of the identity.
+  Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> dr_m() const
+  {
+    Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> J(::smooth::dof(m_m), dof());
+    J.setZero();
+    for_each_free([&](Eigen::Index i, Eigen::Index j) { J(i, j) = Scalar<M>(1); });
+    return J;
+  }
+
   /// @brief Apply a reduced step and return the ambient value without copying the mask.
   template<typename Derived>
   M retract(const Eigen::MatrixBase<Derived> & a) const
@@ -59,9 +68,7 @@ public:
       if (m_fixed_dims.size() == 0) { return ::smooth::rplus(m_m, a); }
     }
 
-    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m));
-    for_each_free([&](Eigen::Index i, Eigen::Index j) { full(i) = a(j); });
-    return ::smooth::rplus(m_m, full);
+    return ::smooth::rplus(m_m, expand(a));
   }
 
   /// @brief Right-plus
@@ -88,6 +95,16 @@ public:
 private:
   M m_m{};
   Eigen::VectorXi m_fixed_dims{};
+
+  template<Manifold>
+  friend class SubManifold;
+
+  Tangent<M> expand(const auto & a) const
+  {
+    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m));
+    for_each_free([&](Eigen::Index i, Eigen::Index j) { full(i) = a(j); });
+    return full;
+  }
 
   // Map each free coordinate in the full tangent to its reduced index.
   void for_each_free(auto visit) const

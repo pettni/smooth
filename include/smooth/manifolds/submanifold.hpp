@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "masked.hpp"
+#include "smooth/concepts/lie_group.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
 
@@ -33,6 +34,20 @@ public:
 
   /// @brief Evaluate the current ambient value at the stored coordinates.
   M m() const { return m_origin.retract(m_u); }
+
+  /// @brief Right Jacobian of m() with respect to u, the free columns of dr_exp(Pu).
+  Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> dr_m() const
+    requires LieGroup<M>
+  {
+    if constexpr (IsCommutative<M>) { return m_origin.dr_m(); }
+    if (dof() == 0) { return m_origin.dr_m(); }
+    if (fixed_dims().size() == 0) { return ::smooth::dr_exp<M>(m_u); }
+
+    const auto full = ::smooth::dr_exp<M>(m_origin.expand(m_u));
+    Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> J(full.rows(), dof());
+    m_origin.for_each_free([&](Eigen::Index i, Eigen::Index j) { J.col(j) = full.col(i); });
+    return J;
+  }
 
   /// @brief Fixed origin of the parameterization.
   const M & m0() const { return m_origin.m(); }

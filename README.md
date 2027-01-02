@@ -177,8 +177,17 @@ auto b = smooth::rplus(smooth::rplus(local, x), y);
 // a.m().log().z() is zero. b.m().log().z() is about 0.1.
 ```
 
-`SubManifold` stores `m0()` and `coordinates()`. Its `m()` evaluates the
-ambient value by value. Subtraction compares coordinates in the same
+`point.dr_m()` maps a reduced step to the tangent at `point.m()`. Its rows
+correspond to ambient coordinates and its columns to free coordinates. Given
+a residual Jacobian `J` at the ambient value, use
+`(J * point.dr_m()).eval()` for the reduced Jacobian.
+
+`MaskedManifold` provides this map for any manifold. `SubManifold` provides it
+for Lie groups, where `dr_exp` differentiates the retraction away from the
+origin. For other manifolds, differentiate `m()` numerically with `diff::dr`.
+
+`SubManifold` stores `m0()` and `coordinates()`. Its `m()` computes and returns
+the ambient value. Subtraction compares coordinates in the same
 parameterization, even across a rotation wrap. To initialize nonzero
 coordinates, apply `rplus` to the origin.
 
