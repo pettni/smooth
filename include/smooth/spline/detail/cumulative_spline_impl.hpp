@@ -47,8 +47,9 @@ G cspline_eval_vs(
     if (da) { da->setZero(); }
   }
 
-  for (const auto & [j, vj] : utils::zip(std::views::iota(1), vs)) {
-    const auto offset   = (j - 1) * n;
+  for (const auto & [i, vj] : std::views::enumerate(vs)) {
+    const auto j        = i + 1;
+    const auto offset   = i * n;
     const Scalar<G> B   = U.col(0).dot(Bcum.col(j));
     const Scalar<G> dB  = need_vel ? U.col(1).dot(Bcum.col(j)) : Scalar<G>(0);
     const Scalar<G> ddB = need_acc ? U.col(2).dot(Bcum.col(j)) : Scalar<G>(0);

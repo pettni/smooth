@@ -70,36 +70,11 @@ protected:
 public:
   SMOOTH_INHERIT_TYPEDEFS;
 
-  /**
-   * @brief Access SO(2) part.
-   */
-  Map<SO2<Scalar>> so2()
-    requires is_mutable
-  {
-    return Map<SO2<Scalar>>(static_cast<_Derived &>(*this).data() + 2);
-  }
+  /// @brief Access the SO(2) part.
+  auto so2(this auto && self) { return detail::map_part<SO2<Scalar>>(self.LieGroupBase<_Derived>::data() + 2); }
 
-  /**
-   * @brief Const access SO(2) part.
-   */
-  Map<const SO2<Scalar>> so2() const { return Map<const SO2<Scalar>>(static_cast<const _Derived &>(*this).data() + 2); }
-
-  /**
-   * @brief Access R2 part.
-   */
-  Eigen::Map<Eigen::Vector2<Scalar>> r2()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Vector2<Scalar>>(static_cast<_Derived &>(*this).data());
-  }
-
-  /**
-   * @brief Const access R2 part.
-   */
-  Eigen::Map<const Eigen::Vector2<Scalar>> r2() const
-  {
-    return Eigen::Map<const Eigen::Vector2<Scalar>>(static_cast<const _Derived &>(*this).data());
-  }
+  /// @brief Access the R2 part.
+  auto r2(this auto && self) { return detail::map_part<Eigen::Vector2<Scalar>>(self.LieGroupBase<_Derived>::data()); }
 
   /**
    * @brief Return as 2D Eigen transform.
@@ -249,32 +224,3 @@ using SE2f = SE2<float>;   ///< SE2 with float
 using SE2d = SE2<double>;  ///< SE2 with double
 
 SMOOTH_END_NAMESPACE
-
-#if __has_include(<format>)
-#include <format>
-#include <string>
-
-template<class Scalar>
-struct std::formatter<smooth::SE2<Scalar>>
-{
-  std::string m_format;
-
-  constexpr auto parse(std::format_parse_context & ctx)
-  {
-    m_format = "{:";
-    for (auto it = ctx.begin(); it != ctx.end(); ++it) {
-      char c = *it;
-      m_format += c;
-      if (c == '}') return it;
-    }
-    return ctx.end();
-  }
-
-  auto format(const smooth::SE2<Scalar> & obj, std::format_context & ctx) const
-  {
-    const auto fmtSting = std::format("r2: [{0}, {0}], so2: {0}", m_format);
-    return std::vformat_to(ctx.out(), fmtSting, std::make_format_args(obj.r2().x(), obj.r2().y(), obj.so2().angle()));
-  }
-};
-
-#endif

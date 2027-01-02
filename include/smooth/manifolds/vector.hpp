@@ -7,12 +7,11 @@
  * @brief Trait specialization to make std::vector<Manifold> a Manifold.
  */
 
-#include <algorithm>
+#include <numeric>
 #include <ranges>
 #include <vector>
 
 #include "smooth/concepts/manifold.hpp"
-#include "smooth/detail/utils.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
 
@@ -55,8 +54,7 @@ struct man<std::vector<M>>
   {
     const auto transformer = [](const M & mi) ->
       typename traits::man<M>::template CastT<NewScalar> { return traits::man<M>::template cast<NewScalar>(mi); };
-    const auto casted_view = m | std::views::transform(transformer);
-    return std::vector(std::ranges::begin(casted_view), std::ranges::end(casted_view));
+    return m | std::views::transform(transformer) | std::ranges::to<std::vector>();
   }
 
   template<typename Derived>
@@ -83,7 +81,7 @@ struct man<std::vector<M>>
 
     Eigen::VectorX<Scalar> ret(dof_cnts);
 
-    for (Eigen::Index idx = 0; const auto & [m1i, m2i] : utils::zip(m1, m2)) {
+    for (Eigen::Index idx = 0; const auto & [m1i, m2i] : std::views::zip(m1, m2)) {
       const auto & size_i = ::smooth::dof<M>(m1i);
 
       ret.template segment<traits::man<M>::Dof>(idx, size_i) = traits::man<M>::rminus(m1i, m2i);

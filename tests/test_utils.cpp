@@ -109,10 +109,9 @@ TEST(Utils, RangePairwiseTransform)
 
   const auto diff_values = values | smooth::utils::views::pairwise_transform(fun);
 
-  using R  = decltype(values);
   using Rt = std::decay_t<decltype(diff_values)>;
 
-  static_assert(std::is_same_v<std::ranges::sentinel_t<R>, std::ranges::sentinel_t<Rt>>);
+  static_assert(std::ranges::random_access_range<Rt>);
   static_assert(std::ranges::forward_range<Rt>);
   static_assert(std::forward_iterator<std::ranges::iterator_t<Rt>>);
 

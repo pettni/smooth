@@ -15,6 +15,19 @@
                                           \
   static_assert(true, "")
 
+#define SMOOTH_STORAGE_API()                                       \
+  /*! @brief Access underlying coefficients. */                    \
+  Storage & coeffs() noexcept { return m_coeffs; }                 \
+  const Storage & coeffs() const noexcept { return m_coeffs; }     \
+  /*! @brief Access raw pointer. */                                \
+  Scalar * data() noexcept { return m_coeffs.data(); }             \
+  const Scalar * data() const noexcept { return m_coeffs.data(); } \
+                                                                   \
+private:                                                           \
+  Storage m_coeffs;                                                \
+                                                                   \
+  static_assert(true, "")
+
 #define SMOOTH_GROUP_API(X)                                               \
                                                                           \
 public:                                                                   \
@@ -39,19 +52,7 @@ public:                                                                   \
   }                                                                       \
   /*! @brief Underlying storage is an Eigen matrix */                     \
   using Storage = Eigen::Matrix<Scalar, RepSize, 1>;                      \
-  /*! @brief Access underlying Eigen::Matrix */                           \
-  inline Storage & coeffs() noexcept { return m_coeffs; }                 \
-  /*! @brief Const access underlying Eigen::Matrix */                     \
-  inline const Storage & coeffs() const noexcept { return m_coeffs; }     \
-  /*! @brief Access raw pointer */                                        \
-  inline Scalar * data() noexcept { return m_coeffs.data(); }             \
-  /*! @brief Const access raw pointer */                                  \
-  inline const Scalar * data() const noexcept { return m_coeffs.data(); } \
-                                                                          \
-private:                                                                  \
-  Storage m_coeffs;                                                       \
-                                                                          \
-  static_assert(true, "")
+  SMOOTH_STORAGE_API()
 
 #define SMOOTH_MAP_API()                                                  \
                                                                           \
@@ -71,19 +72,7 @@ public:                                                                   \
   ~Map() = default;                                                       \
   /*! @brief Underlying storage is Eigen map */                           \
   using Storage = Eigen::Map<Eigen::Matrix<Scalar, RepSize, 1>>;          \
-  /*! @brief Access underlying Eigen::Map */                              \
-  inline Storage & coeffs() noexcept { return m_coeffs; }                 \
-  /*! @brief Const access underlying Eigen::Map */                        \
-  inline const Storage & coeffs() const noexcept { return m_coeffs; }     \
-  /*! @brief Access raw pointer */                                        \
-  inline Scalar * data() noexcept { return m_coeffs.data(); }             \
-  /*! @brief Const access raw pointer */                                  \
-  inline const Scalar * data() const noexcept { return m_coeffs.data(); } \
-                                                                          \
-private:                                                                  \
-  Storage m_coeffs;                                                       \
-                                                                          \
-  static_assert(true, "")
+  SMOOTH_STORAGE_API()
 
 #define SMOOTH_CONST_MAP_API()                                         \
                                                                        \

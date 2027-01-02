@@ -13,8 +13,8 @@
 
 #ifdef ENABLE_PLOTTING
 #include <matplot/matplot.h>
-
-#include "plot_tools.hpp"
+#include <ranges>
+#include <vector>
 
 using matplot::plot;
 using std::views::transform;
@@ -59,14 +59,15 @@ int main(int, char const **)
     std::ref(stepper), ode, state2, 0., 10., 0.01, [&](const state_t & s, double) { v2.push_back(s.part<1>() - s.part<0>()); });
 
 #ifdef ENABLE_PLOTTING
+  constexpr auto to_vector = std::ranges::to<std::vector>();
   matplot::figure();
   matplot::hold(matplot::on);
-  plot(tvec, r2v(v1 | transform([](auto s) { return s(0); })), "r")->line_width(2);
-  plot(tvec, r2v(v2 | transform([](auto s) { return s(0); })), ":r")->line_width(2);
-  plot(tvec, r2v(v1 | transform([](auto s) { return s(1); })), "g")->line_width(2);
-  plot(tvec, r2v(v2 | transform([](auto s) { return s(1); })), ":g")->line_width(2);
-  plot(tvec, r2v(v1 | transform([](auto s) { return s(2); })), "b")->line_width(2);
-  plot(tvec, r2v(v2 | transform([](auto s) { return s(2); })), ":b")->line_width(2);
+  plot(tvec, v1 | transform([](const auto & s) { return s(0); }) | to_vector, "r")->line_width(2);
+  plot(tvec, v2 | transform([](const auto & s) { return s(0); }) | to_vector, ":r")->line_width(2);
+  plot(tvec, v1 | transform([](const auto & s) { return s(1); }) | to_vector, "g")->line_width(2);
+  plot(tvec, v2 | transform([](const auto & s) { return s(1); }) | to_vector, ":g")->line_width(2);
+  plot(tvec, v1 | transform([](const auto & s) { return s(2); }) | to_vector, "b")->line_width(2);
+  plot(tvec, v2 | transform([](const auto & s) { return s(2); }) | to_vector, ":b")->line_width(2);
   matplot::title("Difference");
 
   matplot::show();

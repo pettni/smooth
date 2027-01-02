@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <type_traits>
+
 #include <Eigen/Core>
 
 #include "smooth/version.hpp"
@@ -69,9 +71,7 @@ public:
   using PlainObject = CastT<Scalar>;
 
   /*! @brief Access underlying storages */
-  template<bool = true>
-    requires(is_mutable)
-  auto & coeffs() const
+  auto & coeffs() requires is_mutable
   {
     return derived().coeffs();
   }
@@ -79,9 +79,7 @@ public:
   const auto & coeffs() const { return cderived().coeffs(); }
 
   /*! @brief Access raw pointer */
-  template<bool = true>
-    requires(is_mutable)
-  auto * data() const
+  auto * data() requires is_mutable
   {
     return derived().data();
   }
@@ -494,8 +492,21 @@ class Map;
  */
 template<typename T>
 using MapDispatch = std::conditional_t<
-  std::is_base_of_v<Eigen::MatrixBase<std::remove_const_t<T>>, std::remove_const_t<T>>,
+  std::is_base_of_v<Eigen::MatrixBase<std::remove_const_t<T>>, std::remove_const_t<T>> ||
+    std::is_base_of_v<Eigen::QuaternionBase<std::remove_const_t<T>>, std::remove_const_t<T>>,
   ::Eigen::Map<T>,
   ::smooth::Map<T>>;
+
+namespace detail {
+
+// The pointer accounts for both const objects and maps over read-only storage.
+template<class Part, class Scalar>
+auto map_part(Scalar * data)
+{
+  using T = std::conditional_t<std::is_const_v<Scalar>, const Part, Part>;
+  return MapDispatch<T>(data);
+}
+
+}  // namespace detail
 
 SMOOTH_END_NAMESPACE

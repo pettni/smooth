@@ -70,70 +70,19 @@ protected:
 public:
   SMOOTH_INHERIT_TYPEDEFS;
 
-  /**
-   * @brief Access SO(3) part.
-   */
-  Map<SO3<Scalar>> so3()
-    requires is_mutable
-  {
-    return Map<SO3<Scalar>>(static_cast<_Derived &>(*this).data() + 7);
-  }
+  /// @brief Access the SO(3) part.
+  auto so3(this auto && self) { return detail::map_part<SO3<Scalar>>(self.LieGroupBase<_Derived>::data() + 7); }
 
-  /**
-   * @brief Const access SO(3) part.
-   */
-  Map<const SO3<Scalar>> so3() const { return Map<const SO3<Scalar>>(static_cast<const _Derived &>(*this).data() + 7); }
+  /// @brief Access the R3 velocity part.
+  auto r3_v(this auto && self) { return detail::map_part<Eigen::Vector3<Scalar>>(self.LieGroupBase<_Derived>::data()); }
 
-  /**
-   * @brief Access R3 velocity part.
-   */
-  Eigen::Map<Eigen::Vector3<Scalar>> r3_v()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Vector3<Scalar>>(static_cast<_Derived &>(*this).data() + 0);
-  }
+  /// @brief Access the R3 position part.
+  auto r3_p(this auto && self)
+  { return detail::map_part<Eigen::Vector3<Scalar>>(self.LieGroupBase<_Derived>::data() + 3); }
 
-  /**
-   * @brief Const access R3 velocity part.
-   */
-  Eigen::Map<const Eigen::Vector3<Scalar>> r3_v() const
-  {
-    return Eigen::Map<const Eigen::Vector3<Scalar>>(static_cast<const _Derived &>(*this).data() + 0);
-  }
-
-  /**
-   * @brief Access R3 position part.
-   */
-  Eigen::Map<Eigen::Vector3<Scalar>> r3_p()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Vector3<Scalar>>(static_cast<_Derived &>(*this).data() + 3);
-  }
-
-  /**
-   * @brief Const access R3 position part.
-   */
-  Eigen::Map<const Eigen::Vector3<Scalar>> r3_p() const
-  {
-    return Eigen::Map<const Eigen::Vector3<Scalar>>(static_cast<const _Derived &>(*this).data() + 3);
-  }
-
-  /**
-   * @brief Access R1 time part.
-   */
-  Eigen::Map<Eigen::Vector<Scalar, 1>> r1_t()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Vector<Scalar, 1>>(static_cast<_Derived &>(*this).data() + 6);
-  }
-
-  /**
-   * @brief Const access R1 time part.
-   */
-  Eigen::Map<const Eigen::Vector<Scalar, 1>> r1_t() const
-  {
-    return Eigen::Map<const Eigen::Vector<Scalar, 1>>(static_cast<const _Derived &>(*this).data() + 6);
-  }
+  /// @brief Access the R1 time part.
+  auto r1_t(this auto && self)
+  { return detail::map_part<Eigen::Vector<Scalar, 1>>(self.LieGroupBase<_Derived>::data() + 6); }
 
   /**
    * @brief Tranformation action on (x, y, z, t) space-time vector.

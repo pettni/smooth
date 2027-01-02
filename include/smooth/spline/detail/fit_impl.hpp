@@ -114,7 +114,7 @@ Eigen::Matrix<double, -1, Dim> fit_spline_coefficients(
   }
 
   // interval beg + end value constraint
-  for (const auto & [i, dx] : utils::zip(iota(0u, N), dx_r)) {
+  for (const auto & [i, dx] : zip(iota(0u, N), dx_r)) {
     for (auto j = 0u; j < K + 1; ++j) { A.insert(M, i * (K + 1) + j) = U0tB(0, j); }
     ++M;
     if (SS::InnCnt >= 0) {
@@ -124,7 +124,7 @@ Eigen::Matrix<double, -1, Dim> fit_spline_coefficients(
   }
 
   // inner derivative continuity constraint
-  for (const auto & [k, dt, dt_next] : utils::zip(iota(0u, N - 1), dt_r, dt_r | drop(1))) {
+  for (const auto & [k, dt, dt_next] : zip(iota(0u, N - 1), dt_r, dt_r | drop(1))) {
     for (int d = 1; d <= SS::InnCnt; ++d) {
       const double fac1 = 1. / std::pow(dt, d);
       const double fac2 = 1. / std::pow(dt_next, d);
@@ -186,7 +186,7 @@ Eigen::Matrix<double, -1, Dim> fit_spline_coefficients(
 
     H.reserve(H_pattern);
 
-    for (const auto & [i, dt] : utils::zip(iota(0u), dt_r | take(int64_t(N)))) {
+    for (const auto & [i, dt] : enumerate(dt_r | take(static_cast<std::ptrdiff_t>(N)))) {
       const double fac = std::pow(dt, 1 - 2 * SS::OptDeg);
       for (auto ki = 0u; ki != K + 1; ++ki) {
         for (auto kj = 0u; kj != K + 1; ++kj) {
@@ -239,8 +239,8 @@ auto fit_spline(
   static constexpr auto sub     = [](const auto & x1, const auto & x2) { return x2 - x1; };
   static constexpr auto sub_lie = [](const auto & x1, const auto & x2) { return rminus(x2, x1); };
 
-  auto dts = ts | utils::views::pairwise_transform(sub);
-  auto dgs = gs | utils::views::pairwise_transform(sub_lie);
+  auto dts = ts | pairwise_transform(sub);
+  auto dgs = gs | pairwise_transform(sub_lie);
 
   const auto coefficients = detail::fit_spline_coefficients<Dof<G>>(dts, dgs, ss);
   const auto V            = coefficients.transpose();
@@ -248,7 +248,7 @@ auto fit_spline(
   Spline<K, G> ret;
   ret.reserve(N);
 
-  for (const auto & [i, dt, g, g_next] : utils::zip(iota(0u), dts, gs, gs | drop(1))) {
+  for (const auto & [i, dt, g, g_next] : zip(iota(0u), dts, gs, gs | drop(1))) {
     // spline is in cumulative form, need to get cumulative coefficients
     Eigen::Matrix<double, Dof<G>, K> cum_coefs =
       V.template block<Dof<G>, K>(0, i * (K + 1) + 1) - V.template block<Dof<G>, K>(0, i * (K + 1));
@@ -321,12 +321,11 @@ struct fit_bspline_objective
 
     Eigen::VectorXd ret(Dof<G> * NumData);
 
-    for (const auto & [i, t, gi] : utils::zip(iota(0u), ts, gs)) {
+    for (const auto & [i, t, gi] : zip(iota(0u), ts, gs)) {
       const int64_t istar = static_cast<int64_t>((t - t0) / dt);
       const double u      = (t - t0 - static_cast<double>(istar) * dt) / dt;
 
-      // gcc 11.1 bug can't handle uint64_t
-      const auto g = cspline_eval_gs<K>(var | drop(istar) | take(int64_t(K + 1)), M, u);
+      const auto g = cspline_eval_gs<K>(var | drop(istar) | take(K + 1), M, u);
 
       ret.segment<Dof<G>>(i * Dof<G>) = rminus(g, gi);
     }
@@ -344,12 +343,11 @@ struct fit_bspline_objective
     Jac.resize(Dof<G> * NumData, Dof<G> * NumPts);
     Jac.reserve(Eigen::Matrix<int, -1, 1>::Constant(Dof<G> * NumData, Dof<G> * (K + 1)));
 
-    for (const auto & [i, t, gi] : utils::zip(iota(0u), ts, gs)) {
+    for (const auto & [i, t, gi] : zip(iota(0u), ts, gs)) {
       const int64_t istar = static_cast<int64_t>((t - t0) / dt);
       const double u      = (t - t0 - static_cast<double>(istar) * dt) / dt;
 
-      // gcc 11.1 bug can't handle uint64_t
-      const auto points = var | drop(istar) | take(int64_t(K + 1));
+      const auto points = var | drop(istar) | take(K + 1);
       SplineJacobian<G, K> dg_dgs;
       const auto g                         = cspline_eval_gs<K>(points, M, u, {.dg = dg_dgs});
       const Tangent<G> resi                = rminus(g, gi);

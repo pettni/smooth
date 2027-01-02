@@ -78,68 +78,22 @@ public:
    */
   static constexpr auto K = Impl::K;
 
-  /**
-   * @brief Access SO(3) part.
-   */
-  Map<SO3<Scalar>> so3()
-    requires is_mutable
-  {
-    return Map<SO3<Scalar>>(static_cast<_Derived &>(*this).data() + 3 * K);
-  }
+  /// @brief Access the SO(3) part.
+  auto so3(this auto && self) { return detail::map_part<SO3<Scalar>>(self.LieGroupBase<_Derived>::data() + 3 * K); }
 
-  /**
-   * @brief Const access SO(3) part.
-   */
-  Map<const SO3<Scalar>> so3() const
-  {
-    return Map<const SO3<Scalar>>(static_cast<const _Derived &>(*this).data() + 3 * K);
-  }
-
-  /**
-   * @brief Access R3 parts.
-   *
-   * @tparam Ksel select part
-   */
+  /// @brief Access translation Ksel.
   template<int Ksel>
-  Eigen::Map<Eigen::Vector3<Scalar>> r3()
-    requires(is_mutable && Ksel < K)
+    requires(0 <= Ksel && Ksel < K)
+  auto r3(this auto && self)
   {
-    return Eigen::Map<Eigen::Vector3<Scalar>>(static_cast<_Derived &>(*this).data() + 3 * Ksel);
+    return self.SE_K_3Base::r3(Ksel);
   }
 
-  /**
-   * @brief Access R3 parts.
-   *
-   * @param k select part
-   */
-  Eigen::Map<Eigen::Vector3<Scalar>> r3(int k)
-    requires is_mutable
+  /// @brief Access translation k.
+  auto r3(this auto && self, int k)
   {
-    assert(k < K);
-    return Eigen::Map<Eigen::Vector3<Scalar>>(static_cast<_Derived &>(*this).data() + 3 * k);
-  }
-
-  /**
-   * @brief Const access R3 parts.
-   *
-   * @tparam Ksel select part
-   */
-  template<int Ksel>
-  Eigen::Map<const Eigen::Vector3<Scalar>> r3() const
-    requires(Ksel < K)
-  {
-    return Eigen::Map<const Eigen::Vector3<Scalar>>(static_cast<const _Derived &>(*this).data() + 3 * Ksel);
-  }
-
-  /**
-   * @brief Const access R3 parts.
-   *
-   * @param k select part
-   */
-  Eigen::Map<const Eigen::Vector3<Scalar>> r3(int k) const
-  {
-    assert(k < K);
-    return Eigen::Map<const Eigen::Vector3<Scalar>>(static_cast<const _Derived &>(*this).data() + 3 * k);
+    assert(0 <= k && k < K);
+    return detail::map_part<Eigen::Vector3<Scalar>>(self.LieGroupBase<_Derived>::data() + 3 * k);
   }
 };
 

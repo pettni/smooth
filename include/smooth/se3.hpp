@@ -70,36 +70,11 @@ protected:
 public:
   SMOOTH_INHERIT_TYPEDEFS;
 
-  /**
-   * @brief Access SO(3) part.
-   */
-  Map<SO3<Scalar>> so3()
-    requires is_mutable
-  {
-    return Map<SO3<Scalar>>(static_cast<_Derived &>(*this).data() + 3);
-  }
+  /// @brief Access the SO(3) part.
+  auto so3(this auto && self) { return detail::map_part<SO3<Scalar>>(self.LieGroupBase<_Derived>::data() + 3); }
 
-  /**
-   * @brief Const access SO(3) part.
-   */
-  Map<const SO3<Scalar>> so3() const { return Map<const SO3<Scalar>>(static_cast<const _Derived &>(*this).data() + 3); }
-
-  /**
-   * @brief Access R3 part.
-   */
-  Eigen::Map<Eigen::Vector3<Scalar>> r3()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Vector3<Scalar>>(static_cast<_Derived &>(*this).data());
-  }
-
-  /**
-   * @brief Const access R3 part.
-   */
-  Eigen::Map<const Eigen::Vector3<Scalar>> r3() const
-  {
-    return Eigen::Map<const Eigen::Vector3<Scalar>>(static_cast<const _Derived &>(*this).data());
-  }
+  /// @brief Access the R3 part.
+  auto r3(this auto && self) { return detail::map_part<Eigen::Vector3<Scalar>>(self.LieGroupBase<_Derived>::data()); }
 
   /**
    * @brief Return as 3D Eigen transform.
@@ -241,43 +216,3 @@ using SE3f = SE3<float>;   ///< SE3 with float
 using SE3d = SE3<double>;  ///< SE3 with double
 
 SMOOTH_END_NAMESPACE
-
-// Std format
-#if __has_include(<format>)
-#include <format>
-#include <string>
-
-template<class Scalar>
-struct std::formatter<smooth::SE3<Scalar>>
-{
-  std::string m_format;
-
-  constexpr auto parse(std::format_parse_context & ctx)
-  {
-    m_format = "{:";
-    for (auto it = ctx.begin(); it != ctx.end(); ++it) {
-      char c = *it;
-      m_format += c;
-      if (c == '}') return it;
-    }
-    return ctx.end();
-  }
-
-  auto format(const smooth::SE3<Scalar> & obj, std::format_context & ctx) const
-  {
-    const auto fmtSting = std::format("r3: [{0}, {0}, {0}], so3: [{0}, {0}, {0}, {0}]", m_format);
-    return std::vformat_to(
-      ctx.out(),
-      fmtSting,
-      std::make_format_args(
-        obj.r3().x(),
-        obj.r3().y(),
-        obj.r3().z(),
-        obj.so3().quat().w(),
-        obj.so3().quat().x(),
-        obj.so3().quat().y(),
-        obj.so3().quat().z()));
-  }
-};
-
-#endif

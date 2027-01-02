@@ -24,6 +24,16 @@ TEST(SE3, Parts)
   smooth::Map<const smooth::SE3d> g_map(d.data());
   ASSERT_TRUE(g_map.so3().isApprox(so3));
   ASSERT_TRUE(g_map.r3().isApprox(tr));
+
+  static_assert(std::same_as<decltype(g.so3()), smooth::Map<smooth::SO3d>>);
+  static_assert(std::same_as<decltype(g_const.so3()), smooth::Map<const smooth::SO3d>>);
+  static_assert(std::same_as<decltype(g_map.so3().quat()), Eigen::Map<const Eigen::Quaterniond>>);
+  static_assert(std::same_as<decltype(g_map.r3()), Eigen::Map<const Eigen::Vector3d>>);
+
+  smooth::Map<smooth::SE3d> writable(d.data());
+  writable.r3().setZero();
+  writable.so3().quat().setIdentity();
+  EXPECT_TRUE(g_map.isApprox(smooth::SE3d::Identity()));
 }
 
 TEST(SE3, Action)

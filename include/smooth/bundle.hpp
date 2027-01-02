@@ -83,20 +83,9 @@ public:
    * @brief Access part no Idx of Bundle.
    */
   template<std::size_t Idx>
-  MapDispatch<PartType<Idx>> part()
-    requires is_mutable
+  auto part(this auto && self)
   {
-    return MapDispatch<PartType<Idx>>(static_cast<_Derived &>(*this).data() + std::get<Idx>(Impl::RepSizesPsum));
-  }
-
-  /**
-   * @brief Const access part no Idx of Bundle.
-   */
-  template<std::size_t Idx>
-  MapDispatch<const PartType<Idx>> part() const
-  {
-    return MapDispatch<const PartType<Idx>>(
-      static_cast<const _Derived &>(*this).data() + std::get<Idx>(Impl::RepSizesPsum));
+    return detail::map_part<PartType<Idx>>(self.LieGroupBase<_Derived>::data() + Impl::RepSizesPsum[Idx]);
   }
 };
 
