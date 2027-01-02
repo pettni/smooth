@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.15)
-project(smooth VERSION 1.1.0)
+cmake_minimum_required(VERSION 3.20)
+project(smooth VERSION 2.0.0)
 
 include(GNUInstallDirs)
 
@@ -34,7 +34,7 @@ configure_file(
 # ---------------------------------------------------------------------------------------
 add_library(smooth INTERFACE)
 add_library(smooth::smooth ALIAS smooth)
-target_compile_features(smooth INTERFACE cxx_std_20)
+target_compile_features(smooth INTERFACE cxx_std_23)
 target_include_directories(
   smooth
   INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

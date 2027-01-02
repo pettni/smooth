@@ -4,18 +4,11 @@
 
 #include <chrono>
 #include <optional>
+#include <print>
 #include <type_traits>
 #include <utility>
 
 #include <Eigen/Sparse>
-
-#ifdef SMOOTH_HAS_FMT
-#include <fmt/chrono.h>
-#include <fmt/color.h>
-#include <fmt/format.h>
-#else
-#include <iostream>
-#endif
 
 #include "detail/math.hpp"
 #include "diff.hpp"
@@ -70,35 +63,29 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptionsFo
   typename Model::Workspace workspace;
   std::optional<Model> model;
   Eigen::Vector<double, Model::Cols> d;
+  double current_norm = 0;
 
   std::apply(cb, x);
 
   for (; iter < opts.max_iter && !status.has_value(); ++iter) {
     // A rejected trial changes the trust region, but leaves the linearization point fixed.
-    const bool retry = model.has_value();
-    if (!retry) { model.emplace(workspace, f, x); }
-    const double r_n = model->norm;
+    if (!model) {
+      model.emplace(workspace, f, x);
+      current_norm = model->norm;
+      if (opts.verbose && iter == 0) {
+        std::println("Optimizing {} residuals in {} degrees of freedom", model->rows(), model->cols());
+      }
+      if (current_norm == 0) {
+        status = SolveResult::Status::Ftol;
+        break;
+      }
 
-    if (opts.verbose && iter == 0) {
-#ifdef SMOOTH_HAS_FMT
-      fmt::print("{0:x^69s}\n{1:x^69s}\n{0:x^69s}\n", "", "   NLS SOLVER   ");
-      fmt::print("Optimizing {} residuals in {} degrees of freedom\n", model->rows(), model->cols());
-#else
-      std::cout << "#define SMOOTH_HAS_FMT and link with fmt to see minimizer progress.\n";
-#endif
-    }
-
-    if (r_n == 0) {
-      status = SolveResult::Status::Ftol;
-      break;
-    }
-
-    // trust region step
-    if (!retry) {
       // The diagonal of J'J already contains the squared column norms.
       const auto & diagonal = model->diagonal();
       d                     = diagonal.cwiseSqrt().unaryExpr([](double el) { return std::clamp(el, 1e-6, 1e32); });
     }
+
+    // trust region step
     const double Delta = strat.get_delta();
     const auto dx      = model->solve(d, 1. / Delta);
 
@@ -114,43 +101,32 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptionsFo
       continue;
     }
 
-    const auto xp         = wrt_rplus(x, dx);
-    const double actu_red = 1. - fpow<2>(Model::trial_norm(f, xp) / r_n);
-    const double rho      = actu_red / pred_red;
-    const bool take_step  = strat.step_and_update(rho);
+    const auto xp           = wrt_rplus(x, dx);
+    const double trial_norm = Model::trial_norm(f, xp);
+    const double actu_red   = 1. - fpow<2>(trial_norm / current_norm);
+    const double rho        = actu_red / pred_red;
+    const bool take_step    = strat.step_and_update(rho);
 
     if (opts.verbose) {
-#ifdef SMOOTH_HAS_FMT
-      using namespace fmt;          // NOLINT
-      using namespace std::chrono;  // NOLINT
       if (iter % 25 == 0) {
-        print("{:<6s}", "ITER");
-        print("{:^10s}", "TIME");
-        print(emphasis::bold, "{:^12s}", "∥r∥");
-        print("{:^9s}", "Δ");
-        print("{:^9}", "ρ");
-        print("{:^9s}", "∥D dx∥");
-        print("{:^9s}", "∥D∥");
-        print("{:^6s}", "STEP");
-        print("\n");
+        std::println("  ITER   TIME(ms)       ||r||      DELTA        RHO    ||D dx||      ||D||  STEP");
       }
-      const auto step_col = take_step ? color::dark_green : color::dark_red;
-      const auto rho_col  = rho > 0 ? color::dark_green : color::dark_red;
-
-      print("{:<6}", iter);
-      print("{:>9} ", duration_cast<milliseconds>(high_resolution_clock::now() - t0));
-      print(emphasis::bold, "{:^12.4e}", r_n);
-      print("{:^9.1e}", Delta);
-      print(fg(rho_col), "{:^9.1e}", rho);
-      print("{:^9.1e}", step_norm);
-      print("{:^9.1e}", d.norm());
-      print(fg(step_col), "{:^5s}", take_step ? "  ✔️ " : " ❌ ");
-      print("\n");
-#endif
+      const auto elapsed = std::chrono::high_resolution_clock::now() - t0;
+      std::println(
+        "{:6} {:10} {:11.4e} {:10.2e} {:10.2e} {:11.3e} {:10.2e}  {}",
+        iter,
+        std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count(),
+        current_norm,
+        Delta,
+        rho,
+        step_norm,
+        d.norm(),
+        take_step ? "accept" : "reject");
     }
 
     // step
     if (take_step) {
+      current_norm = trial_norm;
       model.reset();
       x = xp;
 
@@ -166,24 +142,17 @@ SolveResult minimize_impl(auto & f, auto & x, auto & cb, const MinimizeOptionsFo
     }
   }
 
-  if (opts.verbose) {
-#ifdef SMOOTH_HAS_FMT
-    using namespace fmt;          // NOLINT
-    using namespace std::chrono;  // NOLINT
-
-    print("{0:x^69s}\n", "");
-    print("{:>10s}: {}\n", "Total time", duration_cast<milliseconds>(high_resolution_clock::now() - t0));
-    print("{:>10s}: {}\n", "Iterations", iter);
-    print("{:>10s}: {:.2f}\n", "Objective", std::apply(f, x).norm());
-    print("{0:x^69s}\n", "");
-#endif
+  const auto elapsed = std::chrono::high_resolution_clock::now() - t0;
+  if (opts.verbose && opts.max_iter > 0) {
+    std::println(
+      "Iterations: {}  Time: {} ms  {} ||r||: {:.4e}",
+      iter,
+      std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count(),
+      model ? "Model" : "Accepted trial",
+      current_norm);
   }
 
-  return {
-    .status = status.value_or(SolveResult::Status::MaxIters),
-    .iter   = iter,
-    .time   = std::chrono::high_resolution_clock::now() - t0,
-  };
+  return {.status = status.value_or(SolveResult::Status::MaxIters), .iter = iter, .time = elapsed};
 }
 
 }  // namespace detail

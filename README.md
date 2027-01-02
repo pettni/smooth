@@ -7,7 +7,7 @@
 
 <img src="media/ode.png" width="300">  <img src="media/bspline.png" width="300">
 
-* Requirements: C++20, Eigen 3.4
+* Requirements: C++23, Eigen 3.4, CMake 3.20+
 * [Documentation][doc-link]
 * Compatible with: autodiff, boost::numeric::odeint, Ceres, ROS
 * Written in an extensible functional programming style
@@ -15,7 +15,7 @@
 In robotics it is often convenient to work in non-Euclidean manifolds.
 [Lie groups](https://en.wikipedia.org/wiki/Lie_group) are a class of manifolds that are
 easy to work with due to their symmetries, and that are also good models for many robotic
-systems. This header-only C++20 library facilitates leveraging Lie theory in
+systems. This header-only C++23 library facilitates leveraging Lie theory in
 robotics software, by enabling:
 
  * Algebraic manipulation
@@ -47,7 +47,7 @@ git clone https://github.com/pettni/smooth.git
 cd smooth
 mkdir build && cd build
 
-# Specify a C++20-compatible compiler if your default does not support C++20.
+# Specify a C++23-compatible compiler if your default does not support C++23.
 # Build tests and/or examples as desired.
 cmake .. -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF
 make -j8
@@ -56,9 +56,9 @@ sudo make install
 
 Alternatively, if using ROS or ROS2 just clone `smooth` into a
 catkin/[colcon](https://colcon.readthedocs.io/en/released/) workspace source folder and build the
-workspace with a compiler that supports C++20. Example with colcon:
+workspace with a compiler that supports C++23. Example with colcon:
 ```bash
-colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-10
+colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-14
 ```
 
 To run the Debug and Release tests from the repository root, use
@@ -73,6 +73,18 @@ find_package(smooth)
 add_executable(my_executable main.cpp)
 target_link_libraries(my_executable smooth::smooth)
 ```
+
+## Upgrading to 2.0
+
+The `smooth::smooth` target now requests C++23. Use a compiler and standard library
+with explicit object parameters, `std::views::zip`, `std::ranges::to` and `std::print`
+(for example, GCC 14 with libstdc++ 14). Rebuild all consumers together because
+the inline namespace has changed to `v2_0`.
+
+Include `<smooth/format.hpp>` to format SO2, SO3, SE2 and SE3. The format
+specifier applies to each scalar, as in `std::format("{:.3f}", smooth::SE3d::Identity())`.
+Set `MinimizeOptions::verbose` to print solver progress. You can drop
+`SMOOTH_HAS_FMT` and the fmt dependency.
 
 ## Explore the API
 
@@ -126,7 +138,7 @@ Check out the [Documentation][doc-link] and the [`examples`](https://github.com/
 
 ## Concepts and Types
 
-These [C++20 concepts](https://en.cppreference.com/w/cpp/concepts) are implemented in `concepts.hpp`.
+These [concepts](https://en.cppreference.com/w/cpp/concepts) are implemented in `include/smooth/concepts/`.
 
 * `Manifold`: type for which `rplus` (geodesic addition) and `rminus` (geodesic subtraction) are defined. Examples:
   * All `LieGroup` types
@@ -256,7 +268,7 @@ Lie theory---and [`Sophus`][sophus-link]. Certain design decisions are different
 `smooth`: derivatives are with respect to tangent elements as in `manif`, but the tangent
 types are Eigen vectors like in `Sophus`. This library also includes the Bundle type which
 facilitates control and estimation tasks, as well as utilities such as differentiation,
-optimization, and splines. Finally `smooth` is written in C++20 and leverages modern
+optimization, and splines. Finally `smooth` is written in C++23 and leverages modern
 features such as [concepts](https://en.cppreference.com/w/cpp/language/constraints) and
 [ranges](https://en.cppreference.com/w/cpp/ranges).
 

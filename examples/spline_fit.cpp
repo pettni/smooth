@@ -10,8 +10,8 @@
 
 #ifdef ENABLE_PLOTTING
 #include <matplot/matplot.h>
-
-#include "plot_tools.hpp"
+#include <ranges>
+#include <vector>
 #endif
 
 int main(int, char const **)
@@ -37,20 +37,23 @@ int main(int, char const **)
   const auto b    = smooth::fit_bspline<5>(x, y, 0.5);
 
 #ifdef ENABLE_PLOTTING
+  constexpr auto to_vector = std::ranges::to<std::vector>();
   std::vector<double> tt = matplot::linspace(-1, 6, 500);
 
   matplot::figure();
   matplot::hold(matplot::on);
-  // clang-format off
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c0(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c1(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c3_f(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c3_n(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c5(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return c6(t).quat().w(); })))->line_width(2);
-  matplot::plot(tt, r2v(tt | std::views::transform([&](double t) { return b(t).quat().w(); })))->line_width(2);
-  matplot::plot(x, r2v(y | std::views::transform([&](auto g) { return g.quat().w(); })), "x")->marker_size(20);
-  // clang-format on
+  const auto plot_spline = [&](const auto & spline) {
+    auto values = tt | std::views::transform([&](double t) { return spline(t).quat().w(); });
+    matplot::plot(tt, values | to_vector)->line_width(2);
+  };
+  plot_spline(c0);
+  plot_spline(c1);
+  plot_spline(c3_f);
+  plot_spline(c3_n);
+  plot_spline(c5);
+  plot_spline(c6);
+  plot_spline(b);
+  matplot::plot(x, y | std::views::transform([](const auto & g) { return g.quat().w(); }) | to_vector, "x")->marker_size(20);
   matplot::title("Values");
   matplot::legend({"deg0", "deg1", "deg3_f", "deg3_n", "min_{jerk}", "min_{snap}", "bspline"});
 

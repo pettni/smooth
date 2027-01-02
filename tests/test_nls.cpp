@@ -260,7 +260,7 @@ TEST(NLS, RetryAtSamePoint)
   Eigen::Vector2d x = Eigen::Vector2d::Constant(0.01);
   unsigned callbacks = 0;
   const auto result = smooth::minimize<smooth::diff::Type::Analytic>(
-    f, smooth::wrt(x), [&](const auto &) { ++callbacks; }, smooth::MinimizeOptions{});
+    f, smooth::wrt(x), [&](const auto &) { ++callbacks; }, smooth::MinimizeOptions{.verbose = true});
 
   EXPECT_NE(result.status, smooth::SolveResult::Status::MaxIters);
   EXPECT_TRUE(x.isApprox(Eigen::Vector2d::Constant(std::sqrt(2.)), 1e-6));

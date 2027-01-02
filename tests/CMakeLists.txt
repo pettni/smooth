@@ -7,8 +7,6 @@ message(STATUS "ENABLE_TEST_COVERAGE set to: ${ENABLE_TEST_COVERAGE}")
 option(ENABLE_TEST_SANITIZERS "Enable sanitizers for debug build" OFF)
 message(STATUS "ENABLE_TEST_SANITIZERS set to: ${ENABLE_TEST_SANITIZERS}")
 
-find_package(fmt QUIET)
-
 configure_file(
   ${CMAKE_ROOT}/Modules/DartConfiguration.tcl.in ${PROJECT_BINARY_DIR}/DartConfiguration.tcl
 )
@@ -34,13 +32,6 @@ target_compile_options(
             -fdiagnostics-color=always
 )
 target_link_libraries(TestConfig INTERFACE smooth GTest::Main)
-if(fmt_FOUND)
-  message(STATUS "fmt found")
-  target_link_libraries(TestConfig INTERFACE fmt::fmt)
-  target_compile_definitions(TestConfig INTERFACE SMOOTH_HAS_FMT)
-else()
-  message(STATUS "fmt NOT found")
-endif()
 
 if(ENABLE_TEST_COVERAGE)
   target_compile_options(TestConfig INTERFACE $<$<CONFIG:Debug>:--coverage>)
@@ -64,6 +55,7 @@ endfunction()
 add_smooth_test(test_adapted)
 add_smooth_test(test_bundle)
 add_smooth_test(test_c1)
+add_smooth_test(test_format)
 add_smooth_test(test_galilei)
 add_smooth_test(test_lie_api)
 add_smooth_test(test_lie_dynamic)

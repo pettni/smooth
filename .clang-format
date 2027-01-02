@@ -1,5 +1,5 @@
 Language: Cpp
-Standard: c++20
+Standard: c++23
 UseTab: Never
 
 IndentWidth: 2

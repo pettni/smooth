@@ -14,8 +14,8 @@
 
 #ifdef ENABLE_PLOTTING
 #include <matplot/matplot.h>
-
-#include "plot_tools.hpp"
+#include <ranges>
+#include <vector>
 
 using matplot::plot;
 using std::views::transform;
@@ -65,33 +65,34 @@ int main(int, char const **)
     });
 
 #ifdef ENABLE_PLOTTING
+  constexpr auto to_vector = std::ranges::to<std::vector>();
   matplot::figure();
   matplot::hold(matplot::on);
   // plot a sphere
   auto phi = matplot::linspace(0, 2 * M_PI, 200);
   for (double h = -0.9; h < 0.95; h += 0.2) {
-    auto xsph = r2v(phi | transform([&](double p) { return std::sqrt(1. - h * h) * std::cos(p); }));
-    auto ysph = r2v(phi | transform([&](double p) { return std::sqrt(1. - h * h) * std::sin(p); }));
-    auto zsph = r2v(phi | transform([&](double) { return h; }));
+    auto xsph = phi | transform([&](double p) { return std::sqrt(1. - h * h) * std::cos(p); }) | to_vector;
+    auto ysph = phi | transform([&](double p) { return std::sqrt(1. - h * h) * std::sin(p); }) | to_vector;
+    auto zsph = phi | transform([&](double) { return h; }) | to_vector;
     matplot::plot3(xsph, ysph, zsph)->line_width(0.25).color("gray");
     matplot::plot3(ysph, zsph, xsph)->line_width(0.25).color("gray");
     matplot::plot3(zsph, xsph, ysph)->line_width(0.25).color("gray");
   }
   // plot the trajectory
-  auto xyz = gvec | transform([](auto s) { return s.template part<0>() * Eigen::Vector3d::UnitZ(); });
+  auto xyz = gvec | transform([](const auto & s) { return s.template part<0>() * Eigen::Vector3d::UnitZ(); });
   matplot::plot3(
-    r2v(xyz | transform([](auto s) { return s.x(); })),
-    r2v(xyz | transform([](auto s) { return s.y(); })),
-    r2v(xyz | transform([](auto s) { return s.z(); })))
+    xyz | transform([](const auto & s) { return s.x(); }) | to_vector,
+    xyz | transform([](const auto & s) { return s.y(); }) | to_vector,
+    xyz | transform([](const auto & s) { return s.z(); }) | to_vector)
     ->line_width(4)
     .color("blue");
   matplot::title("Attitude");
 
   matplot::figure();
   matplot::hold(matplot::on);
-  plot(tvec, r2v(gvec | transform([](auto s) { return s.template part<1>()[0]; })), "r")->line_width(2);
-  plot(tvec, r2v(gvec | transform([](auto s) { return s.template part<1>()[1]; })), "g")->line_width(2);
-  plot(tvec, r2v(gvec | transform([](auto s) { return s.template part<1>()[2]; })), "b")->line_width(2);
+  plot(tvec, gvec | transform([](const auto & s) { return s.template part<1>()[0]; }) | to_vector, "r")->line_width(2);
+  plot(tvec, gvec | transform([](const auto & s) { return s.template part<1>()[1]; }) | to_vector, "g")->line_width(2);
+  plot(tvec, gvec | transform([](const auto & s) { return s.template part<1>()[2]; }) | to_vector, "b")->line_width(2);
   matplot::title("Velocity");
 
   matplot::show();

@@ -61,22 +61,9 @@ protected:
 public:
   SMOOTH_INHERIT_TYPEDEFS;
 
-  /**
-   * @brief Access quaterion.
-   */
-  Eigen::Map<Eigen::Quaternion<Scalar>> quat()
-    requires is_mutable
-  {
-    return Eigen::Map<Eigen::Quaternion<Scalar>>(static_cast<_Derived &>(*this).data());
-  }
-
-  /**
-   * @brief Access const quaterion.
-   */
-  Eigen::Map<const Eigen::Quaternion<Scalar>> quat() const
-  {
-    return Eigen::Map<const Eigen::Quaternion<Scalar>>(static_cast<const _Derived &>(*this).data());
-  }
+  /// @brief Access the quaternion part.
+  auto quat(this auto && self)
+  { return detail::map_part<Eigen::Quaternion<Scalar>>(self.LieGroupBase<_Derived>::data()); }
 
   /**
    * @brief Return euler angles.
@@ -267,34 +254,3 @@ using SO3f = SO3<float>;   ///< SO3 with float scalar representation
 using SO3d = SO3<double>;  ///< SO3 with double scalar representation
 
 SMOOTH_END_NAMESPACE
-
-// Std format
-#if __has_include(<format>)
-#include <format>
-#include <string>
-
-template<class Scalar>
-struct std::formatter<smooth::SO3<Scalar>>
-{
-  std::string m_format;
-
-  constexpr auto parse(std::format_parse_context & ctx)
-  {
-    m_format = "{:";
-    for (auto it = ctx.begin(); it != ctx.end(); ++it) {
-      char c = *it;
-      m_format += c;
-      if (c == '}') return it;
-    }
-    return ctx.end();
-  }
-
-  auto format(const smooth::SO3<Scalar> & obj, std::format_context & ctx) const
-  {
-    const auto fmtSting = std::format("[{0}, {0}, {0}, {0}]", m_format);
-    return std::vformat_to(
-      ctx.out(), fmtSting, std::make_format_args(obj.quat().w(), obj.quat().x(), obj.quat().y(), obj.quat().z()));
-  }
-};
-
-#endif

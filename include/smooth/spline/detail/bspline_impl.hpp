@@ -77,7 +77,7 @@ CastT<S, G> BSpline<K, G>::operator()(const S & t, OptTangent<CastT<S, G>> vel, 
     // clang-format off
       m_ctrl_pts
         | std::views::drop(istar)
-        | std::views::take(int64_t(K + 1))  // gcc 11.1 bug can't handle uint64_t
+        | std::views::take(K + 1)
         | std::views::transform([](const auto & glocal) { return cast<S>(glocal); }),
     // clang-format on
     Bum.template cast<S>(),
