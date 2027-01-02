@@ -45,9 +45,7 @@ jobs:
 
       - name: Install autodiff
         run: |
-          git init deps/autodiff
-          git -C deps/autodiff fetch --depth 1 https://github.com/autodiff/autodiff.git "$(cat cmake/autodiff.sha)"
-          git -C deps/autodiff checkout --detach FETCH_HEAD
+          git clone --depth 1 https://github.com/autodiff/autodiff.git deps/autodiff
           cmake -S deps/autodiff -B deps/autodiff/build -G Ninja \
             -DAUTODIFF_BUILD_EXAMPLES=OFF -DAUTODIFF_BUILD_TESTS=OFF \
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
