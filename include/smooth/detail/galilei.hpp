@@ -189,7 +189,7 @@ public:
     A_out.template block<3, 3>(7, 7) = A_out.template topLeftCorner<3, 3>();
   }
 
-  static Eigen::Matrix3<Scalar> calculate_r(detail::TangentInput<Scalar, 3> v, detail::TangentInput<Scalar, 3> w)
+  static Eigen::Matrix3<Scalar> calculate_r(detail::TangentRef<Scalar, 3> v, detail::TangentRef<Scalar, 3> w)
   {
     using detail::sin_3, detail::cos_4, detail::sin_5, detail::cos_6;
 

@@ -2,8 +2,6 @@
 
 #pragma once
 
-#include <type_traits>
-
 #include <Eigen/Core>
 
 #include "smooth/version.hpp"
@@ -14,14 +12,38 @@ static constexpr double eps2 = 1e-8;
 
 namespace detail {
 
-// Eigen 3.4 can store the first float of an evaluated expression in the tail padding
-// of Ref's base. GCC 16 can discard that store when Ref reconstructs the base.
-// Bind float expressions to a concrete vector so its storage is independent of Ref.
+// Construct storage before the map that refers to it.
+template<class Vector>
+struct TangentStorage
+{
+  Vector buffer;
+};
+
+// Borrow contiguous vectors and evaluate other inputs once. Letting Eigen::Ref
+// own the expression can lose the first float coefficient with Eigen 3.4 and GCC 16.
+template<class Vector>
+class TangentInput : private TangentStorage<Vector>, public Eigen::Map<const Vector>
+{
+  using Map = Eigen::Map<const Vector>;
+
+public:
+  template<class Derived>
+    requires(
+      Derived::IsVectorAtCompileTime != 0 && (Derived::Flags & Eigen::DirectAccessBit) != 0
+      && Derived::InnerStrideAtCompileTime == 1)
+  TangentInput(const Eigen::MatrixBase<Derived> & a) : Map(a.derived().data(), a.size())
+  { EIGEN_STATIC_ASSERT_SAME_VECTOR_SIZE(Vector, Derived) }
+
+  template<class Derived>
+  TangentInput(const Eigen::MatrixBase<Derived> & a) : TangentStorage<Vector>{a}, Map(this->buffer.data(), a.size())
+  {}
+
+  // Copying the map would leave it pointing at the original buffer.
+  TangentInput(const TangentInput &) = delete;
+};
+
 template<typename Scalar, int N>
-using TangentInput = std::conditional_t<
-  std::is_same_v<Scalar, float>,
-  const Eigen::Vector<Scalar, N> &,
-  const Eigen::Ref<const Eigen::Vector<Scalar, N>> &>;
+using TangentRef = const TangentInput<Eigen::Vector<Scalar, N>> &;
 
 }  // namespace detail
 
@@ -29,7 +51,7 @@ using TangentInput = std::conditional_t<
   using GRefIn  = const Eigen::Ref<const Eigen::Matrix<Scalar, RepSize, 1>> &;  \
   using GRefOut = Eigen::Ref<Eigen::Matrix<Scalar, RepSize, 1>>;                \
                                                                                 \
-  using TRefIn  = detail::TangentInput<Scalar, Dof>;                            \
+  using TRefIn  = detail::TangentRef<Scalar, Dof>;                              \
   using TRefOut = Eigen::Ref<Eigen::Matrix<Scalar, Dof, 1>>;                    \
                                                                                 \
   using TMapRefIn  = const Eigen::Ref<const Eigen::Matrix<Scalar, Dof, Dof>> &; \

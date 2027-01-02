@@ -12,8 +12,24 @@ TEST(SO3, FloatTangentExpressions)
   const Eigen::Vector3d neg_w = -w.cast<double>();
 
   EXPECT_EQ(smooth::SO3f::ad(Eigen::Vector3f::Unit(0))(2, 1), 1.f);
+  EXPECT_EQ(smooth::SO3f::hat(w + w)(2, 1), 2.f);
   EXPECT_TRUE(smooth::SO3f::exp(-w).isApprox(smooth::SO3d::exp(neg_w).cast<float>()));
   EXPECT_TRUE(smooth::SO3f::dr_exp(-w).isApprox(smooth::SO3d::dr_exp(neg_w).cast<float>()));
+}
+
+TEST(SO3, TangentInputStorage)
+{
+  using Input = smooth::SO3Impl<float>::TRefIn;
+  Eigen::Vector<float, 6> v(1.f, 2.f, 3.f, 4.f, 5.f, 6.f);
+  Input segment = v.segment<3>(1);
+  EXPECT_EQ(segment.data(), v.data() + 1);
+
+  const Eigen::Map<const Eigen::Vector3f, 0, Eigen::InnerStride<2>> strided(v.data());
+  Input gathered   = strided;
+  Input expression = -v.head<3>();
+  v.setZero();
+  EXPECT_EQ(gathered, Eigen::Vector3f(1.f, 3.f, 5.f));
+  EXPECT_EQ(expression, Eigen::Vector3f(-1.f, -2.f, -3.f));
 }
 
 TEST(SO3, Quaternion)
