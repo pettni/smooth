@@ -154,46 +154,36 @@ Both `Manifold` and `LieGroup` are defined via external type traits (`traits::ma
 
 ### Restricting tangent coordinates
 
-Both wrappers take a value and the indices to hold fixed. Let $P$ insert zeros
-at those indices. Choose the wrapper according to where the constraint applies.
-
-| Type | Ambient value after two steps $a,b$ | Right Jacobian of the ambient value for Lie groups |
-| --- | --- | --- |
-| `SubManifold<M>` | $m_0 \oplus P(a+b)$ | $\mathrm{d}^r\exp_{Pu} P$ at reduced coordinates $u$ |
-| `MaskedManifold<M>` | $(m_0 \oplus Pa) \oplus Pb$ | $P$ at every step |
+Use `SubManifold<M>` to hold selected tangent coordinates at zero relative to
+a fixed origin $m_0$. It stores the free coordinates $u$ and evaluates
+$m(u) = m_0 \oplus Pu$, where $P$ inserts zeros at the fixed indices.
+Each step adds to $u$, so two steps give the same result in either order,
+even for rotations.
 
 ```cpp
-#include <smooth/manifolds/masked.hpp>
 #include <smooth/manifolds/submanifold.hpp>
 #include <smooth/so3.hpp>
 
 const auto origin = smooth::SO3d::Identity();
-const Eigen::VectorXi fixed{{2}};
-const smooth::SubManifold<smooth::SO3d> anchored(origin, fixed);
-const smooth::MaskedManifold<smooth::SO3d> local(origin, fixed);
+const smooth::SubManifold<smooth::SO3d> start(origin, Eigen::VectorXi{{2}});
 const Eigen::Vector2d x(.4, 0.), y(0., .5);
-auto a = smooth::rplus(smooth::rplus(anchored, x), y);
-auto b = smooth::rplus(smooth::rplus(local, x), y);
-// a.m().log().z() is zero. b.m().log().z() is about 0.1.
+const auto point = smooth::rplus(smooth::rplus(start, x), y);
+// point.coordinates() is (.4, .5). point.m() is Exp(.4, .5, 0).
 ```
 
-`point.dr_m()` maps a reduced step to the tangent at `point.m()`. Its rows
-correspond to ambient coordinates and its columns to free coordinates. Given
-a residual Jacobian `J` at the ambient value, use
-`(J * point.dr_m()).eval()` for the reduced Jacobian.
+The constructor starts at zero. Apply `rplus` to set nonzero coordinates.
+`m0()` returns the origin and `m()` returns the ambient value by value.
+`rminus` subtracts coordinates, even across a rotation wrap. Both points
+must have the same origin and fixed indices.
 
-`MaskedManifold` provides this map for any manifold. `SubManifold` provides it
-for Lie groups, where `dr_exp` differentiates the retraction away from the
-origin. For other manifolds, differentiate `m()` numerically with `diff::dr`.
+For Lie groups, `point.dr_m()` maps a reduced step to the tangent at
+`point.m()`. It selects the free columns of `dr_exp(Pu)`. Given a residual
+Jacobian `J` at the ambient value, use `(J * point.dr_m()).eval()` for the
+reduced Jacobian. For other manifolds, differentiate `m()` numerically
+with `diff::dr`.
 
-`SubManifold` stores `m0()` and `coordinates()`. Its `m()` computes and returns
-the ambient value. Subtraction compares coordinates in the same
-parameterization, even across a rotation wrap. To initialize nonzero
-coordinates, apply `rplus` to the origin.
-
-For the previous local update behavior, migrate to `MaskedManifold(value, fixed_dims)`.
-It stores the current value, exposes it by const reference through `m()`, and
-projects the ambient difference onto the free coordinates in `rminus`.
+Use `M` directly for ordinary unconstrained updates. Even with no fixed
+indices, `SubManifold<M>` accumulates steps at the original tangent space.
 
 ## Algorithms
 
