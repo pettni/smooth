@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['cmake_0',['Use with cmake',['../index.html#autotoc_md3',1,'']]],
-  ['compatibility_1',['Compatibility',['../index.html#autotoc_md13',1,'']]],
-  ['concepts_20and_20types_2',['Concepts and Types',['../index.html#autotoc_md7',1,'']]],
-  ['constraints_3',['Constraints',['../classC1Base.html#autotoc_md16',1,'Constraints'],['../classGalileiBase.html#autotoc_md20',1,'Constraints'],['../classSE2Base.html#autotoc_md25',1,'Constraints'],['../classSE3Base.html#autotoc_md29',1,'Constraints'],['../classSE__K__3Base.html#autotoc_md33',1,'Constraints'],['../classSO2Base.html#autotoc_md37',1,'Constraints'],['../classSO3Base.html#autotoc_md41',1,'Constraints']]],
-  ['curve_20evaluation_20and_20fitting_4',['Piecewise polynomial curve evaluation and fitting',['../index.html#autotoc_md11',1,'']]]
+  ['algebra_20matrix_20form_0',['algebra matrix form',['../classC1Base.html#autotoc_md19',1,'Lie algebra matrix form'],['../classGalileiBase.html#autotoc_md23',1,'Lie algebra matrix form'],['../classSE2Base.html#autotoc_md28',1,'Lie algebra matrix form'],['../classSE3Base.html#autotoc_md32',1,'Lie algebra matrix form'],['../classSE__K__3Base.html#autotoc_md36',1,'Lie algebra matrix form'],['../classSO2Base.html#autotoc_md40',1,'Lie algebra matrix form'],['../classSO3Base.html#autotoc_md44',1,'Lie algebra matrix form']]],
+  ['algebraic_20manipulations_1',['Algebraic Manipulations',['../index.html#autotoc_md7',1,'']]],
+  ['algorithms_2',['Algorithms',['../index.html#autotoc_md9',1,'']]],
+  ['and_20build_3',['Download and Build',['../index.html#autotoc_md2',1,'']]],
+  ['and_20fitting_4',['and fitting',['../index.html#autotoc_md13',1,'B-spline evaluation and fitting'],['../index.html#autotoc_md12',1,'Piecewise polynomial curve evaluation and fitting']]],
+  ['and_20types_5',['Concepts and Types',['../index.html#autotoc_md8',1,'']]],
+  ['api_6',['Explore the API',['../index.html#autotoc_md5',1,'']]]
 ];

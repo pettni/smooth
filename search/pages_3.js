@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['differentiation_0',['Tangent space differentiation',['../index.html#autotoc_md9',1,'']]],
-  ['download_20and_20build_1',['Download and Build',['../index.html#autotoc_md2',1,'']]]
+  ['b_20spline_20evaluation_20and_20fitting_0',['B-spline evaluation and fitting',['../index.html#autotoc_md13',1,'']]],
+  ['build_1',['Download and Build',['../index.html#autotoc_md2',1,'']]]
 ];

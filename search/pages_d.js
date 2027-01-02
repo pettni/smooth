@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['space_20differentiation_0',['Tangent space differentiation',['../index.html#autotoc_md9',1,'']]],
-  ['spline_20evaluation_20and_20fitting_1',['B-spline evaluation and fitting',['../index.html#autotoc_md12',1,'']]],
-  ['squares_20optimization_2',['Non-linear least squares optimization',['../index.html#autotoc_md10',1,'']]],
-  ['started_3',['Getting started',['../index.html#autotoc_md1',1,'']]]
+  ['piecewise_20polynomial_20curve_20evaluation_20and_20fitting_0',['Piecewise polynomial curve evaluation and fitting',['../index.html#autotoc_md12',1,'']]],
+  ['polynomial_20curve_20evaluation_20and_20fitting_1',['Piecewise polynomial curve evaluation and fitting',['../index.html#autotoc_md12',1,'']]],
+  ['projects_2',['Related Projects',['../index.html#autotoc_md15',1,'']]]
 ];

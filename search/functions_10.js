@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['r1_5ft_0',['r1_t',['../classGalileiBase.html#a0922020fa2fdcc09d3ec9452cf6b4d29',1,'GalileiBase::r1_t()'],['../classGalileiBase.html#a1a0e3e51e86de347212ad869e04f74b0',1,'GalileiBase::r1_t() const']]],
-  ['r2_1',['r2',['../classSE2Base.html#a95669f83f56fd273386d2b7aa383f83e',1,'SE2Base::r2()'],['../classSE2Base.html#a2cb6ca41994eacb86089f0fcf4e62b96',1,'SE2Base::r2() const']]],
-  ['r3_2',['r3',['../classSE3Base.html#a3cd7dc719d16ec05bf693f7046fb3008',1,'SE3Base::r3()'],['../classSE3Base.html#aadec2cd13e284f5a4802ae1ddb58bf81',1,'SE3Base::r3() const'],['../classSE__K__3Base.html#a83307ecc8d89990e87ab995571414e53',1,'SE_K_3Base::r3()'],['../classSE__K__3Base.html#a461fcbb51db47e2bf5f65ea262f8f106',1,'SE_K_3Base::r3(int k)'],['../classSE__K__3Base.html#a2acfb4ddccac3163cad2540cb327a604',1,'SE_K_3Base::r3() const'],['../classSE__K__3Base.html#abb0d441b7ff06999c77240b4e051281c',1,'SE_K_3Base::r3(int k) const']]],
-  ['r3_5fp_3',['r3_p',['../classGalileiBase.html#a3830836cdf0f3490e36fc1e89a3dcf6e',1,'GalileiBase::r3_p()'],['../classGalileiBase.html#a831a60669cde849e96299d91f7470889',1,'GalileiBase::r3_p() const']]],
-  ['r3_5fv_4',['r3_v',['../classGalileiBase.html#a0b3e7d96ecbf19de83b0b250ace06198',1,'GalileiBase::r3_v()'],['../classGalileiBase.html#a387a371eb7006a7614907e29720ec39a',1,'GalileiBase::r3_v() const']]],
+  ['r1_5ft_0',['r1_t',['../classGalileiBase.html#a906abb6dcf161273497eacadffbcf289',1,'GalileiBase']]],
+  ['r2_1',['r2',['../classSE2Base.html#ad6f5071152a543528a7930c14cf343fd',1,'SE2Base']]],
+  ['r3_2',['r3',['../classSE3Base.html#a0d910ebd449238f2a5adb42f85bda276',1,'SE3Base::r3()'],['../classSE__K__3Base.html#a0ce8596d9562e1cf14c256558fb30f33',1,'SE_K_3Base::r3(this auto &amp;&amp;self)'],['../classSE__K__3Base.html#a77f035666e222915e7027d24a4147353',1,'SE_K_3Base::r3(this auto &amp;&amp;self, int k)']]],
+  ['r3_5fp_3',['r3_p',['../classGalileiBase.html#a586d0c07f2f1002dc75fd105b23bad2b',1,'GalileiBase']]],
+  ['r3_5fv_4',['r3_v',['../classGalileiBase.html#ad4203bce5e5db9bfe873e5e0c14e2b20',1,'GalileiBase']]],
   ['random_5',['Random',['../classLieGroupBase.html#a580d2588366bf49517dd3da30fad34c0',1,'LieGroupBase::Random()'],['../lie__group_8hpp.html#a8e530984b5426809cb0981f64e7ed42c',1,'Random(Eigen::Index dof):&#160;lie_group.hpp'],['../lie__group_8hpp.html#a220fc16c8a9a2b3914dcf3d8140d960e',1,'Random():&#160;lie_group.hpp']]],
   ['reparameterize_5fspline_6',['reparameterize_spline',['../reparameterize_8hpp.html#a1bb1fa4423e168a51c3bd61b15ad4fb7',1,'reparameterize.hpp']]],
   ['reserve_7',['reserve',['../classSpline.html#a155ade8f44c48e599facb7d9b151b6bc',1,'Spline']]],

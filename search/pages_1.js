@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['b_20spline_20evaluation_20and_20fitting_0',['B-spline evaluation and fitting',['../index.html#autotoc_md12',1,'']]],
-  ['build_1',['Download and Build',['../index.html#autotoc_md2',1,'']]]
+  ['2_200_0',['Upgrading to 2.0',['../index.html#autotoc_md4',1,'']]]
 ];

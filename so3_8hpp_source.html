@@ -109,224 +109,181 @@ $(function() {
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  SMOOTH_INHERIT_TYPEDEFS;</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
-<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">   67</a></span>  Eigen::Map&lt;Eigen::Quaternion&lt;Scalar&gt;&gt; <a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>()</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">requires</span> <a class="code hl_variable" href="classLieGroupBase.html#a544a5a75839e3340230e9d7ef81b0ccb">is_mutable</a></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> Eigen::Map&lt;Eigen::Quaternion&lt;Scalar&gt;&gt;(<span class="keyword">static_cast&lt;</span>_Derived &amp;<span class="keyword">&gt;</span>(*this).data());</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  }</div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">   65</a></span>  <span class="keyword">auto</span> <a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>(<span class="keyword">this</span> <span class="keyword">auto</span> &amp;&amp; self)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  { <span class="keywordflow">return</span> detail::map_part&lt;Eigen::Quaternion&lt;Scalar&gt;&gt;(self.LieGroupBase&lt;_Derived&gt;::data()); }</div>
 </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classSO3Base.html#af8710a125c9852d1a268f33f06279893">   76</a></span>  Eigen::Map&lt;const Eigen::Quaternion&lt;Scalar&gt;&gt; <a class="code hl_function" href="classSO3Base.html#af8710a125c9852d1a268f33f06279893">quat</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">return</span> Eigen::Map&lt;const Eigen::Quaternion&lt;Scalar&gt;&gt;(<span class="keyword">static_cast&lt;</span><span class="keyword">const </span>_Derived &amp;<span class="keyword">&gt;</span>(*this).data());</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">   78</a></span>  Eigen::Vector3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">eulerAngles</a>(Eigen::Index i1 = 2, Eigen::Index i2 = 1, Eigen::Index i3 = 0)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">  </span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>().toRotationMatrix().eulerAngles(i1, i2, i3);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  }</div>
 </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
-<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">   91</a></span>  Eigen::Vector3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">eulerAngles</a>(Eigen::Index i1 = 2, Eigen::Index i2 = 1, Eigen::Index i3 = 0)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>().toRotationMatrix().eulerAngles(i1, i2, i3);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> EigenDerived&gt;</div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">   87</a></span>  Eigen::Vector3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">operator*</a>(<span class="keyword">const</span> Eigen::MatrixBase&lt;EigenDerived&gt; &amp; v)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">  </span>{</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>() * v;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
 </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> EigenDerived&gt;</div>
 <div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">  100</a></span>  Eigen::Vector3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">operator*</a>(<span class="keyword">const</span> Eigen::MatrixBase&lt;EigenDerived&gt; &amp; v)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">  100</a></span>  Eigen::Matrix3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">dr_action</a>(<span class="keyword">const</span> Eigen::MatrixBase&lt;EigenDerived&gt; &amp; v)<span class="keyword"> const</span></div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>() * v;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">return</span> -<a class="code hl_function" href="classLieGroupBase.html#add254fe8bf43614fdd1fdb3a8e2d09a8">Base::matrix</a>() * <a class="code hl_function" href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">Base::hat</a>(v);</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  }</div>
 </div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> EigenDerived&gt;</div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">  113</a></span>  Eigen::Matrix3&lt;Scalar&gt; <a class="code hl_function" href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">dr_action</a>(<span class="keyword">const</span> Eigen::MatrixBase&lt;EigenDerived&gt; &amp; v)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordflow">return</span> -<a class="code hl_function" href="classLieGroupBase.html#add254fe8bf43614fdd1fdb3a8e2d09a8">Base::matrix</a>() * <a class="code hl_function" href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">Base::hat</a>(v);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  }</div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">  112</a></span>  <a class="code hl_class" href="classSO2.html">SO2&lt;Scalar&gt;</a> <a class="code hl_function" href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">project_so2</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">  </span>{</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keyword">using </span>std::atan2;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">const</span> <span class="keyword">auto</span> q = <a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a> yaw =</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      atan2(<a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(2) * (q.w() * q.z() + q.x() * q.y()), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(1) - <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(2) * (q.y() * q.y() + q.z() * q.z()));</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classSO2.html">SO2&lt;Scalar&gt;</a>(yaw);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  }</div>
 </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
-<div class="foldopen" id="foldopen00125" data-start="{" data-end="}">
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">  125</a></span>  <a class="code hl_class" href="classSO2.html">SO2&lt;Scalar&gt;</a> <a class="code hl_function" href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">project_so2</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">using </span>std::atan2;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> <span class="keyword">auto</span> q = <a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>();</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a> yaw =</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      atan2(<a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(2) * (q.w() * q.z() + q.x() * q.y()), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(1) - <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(2) * (q.y() * q.y() + q.z() * q.z()));</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classSO2.html">SO2&lt;Scalar&gt;</a>(yaw);</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>};</div>
 </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>};</div>
-</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">// STORAGE TYPE TRAITS</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">// \cond</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">class </span><a class="code hl_class" href="classSO3.html">SO3</a>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment">// \endcond</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment">// \cond</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>{</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_mutable = <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment">// STORAGE TYPE TRAITS</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">// \cond</span></div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="keyword">class </span><a class="code hl_class" href="classSO3.html">SO3</a>;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment">// \endcond</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">// \cond</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>{</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_mutable = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  <span class="keyword">using </span>Impl   = SO3Impl&lt;_Scalar&gt;;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>  <span class="keyword">using </span><a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> = _Scalar;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> NewScalar&gt;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>  <span class="keyword">using </span><a class="code hl_typedef" href="manifold_8hpp.html#ac711eac24647c05986c5363e40ec6341">PlainObject</a> = SO3&lt;NewScalar&gt;;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>};</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">// \endcond</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="foldopen" id="foldopen00163" data-start="{" data-end="};">
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="classSO3.html">  163</a></span><span class="keyword">class </span><a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> : <span class="keyword">public</span> SO3Base&lt;SO3&lt;_Scalar&gt;&gt;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>{</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>  <span class="keyword">using </span>Base = SO3Base&lt;SO3&lt;_Scalar&gt;&gt;;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  SMOOTH_GROUP_API(<a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a>);</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Derived&gt;</div>
-<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">  178</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a>(<span class="keyword">const</span> Eigen::QuaternionBase&lt;Derived&gt; &amp; <a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>) : m_coeffs(<a class="code hl_function" href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">quat</a>.normalized().<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>())</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>  {</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">if</span> (m_coeffs(3) &lt; 0) { m_coeffs *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <span class="keyword">using </span>Impl   = SO3Impl&lt;_Scalar&gt;;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  <span class="keyword">using </span><a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> = _Scalar;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> NewScalar&gt;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>  <span class="keyword">using </span><a class="code hl_typedef" href="manifold_8hpp.html#ac711eac24647c05986c5363e40ec6341">PlainObject</a> = SO3&lt;NewScalar&gt;;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>};</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">// \endcond</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="foldopen" id="foldopen00150" data-start="{" data-end="};">
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classSO3.html">  150</a></span><span class="keyword">class </span><a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> : <span class="keyword">public</span> SO3Base&lt;SO3&lt;_Scalar&gt;&gt;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>{</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  <span class="keyword">using </span>Base = SO3Base&lt;SO3&lt;_Scalar&gt;&gt;;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  SMOOTH_GROUP_API(<a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a>);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Derived&gt;</div>
+<div class="foldopen" id="foldopen00165" data-start="{" data-end="}">
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">  165</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a>(<span class="keyword">const</span> Eigen::QuaternionBase&lt;Derived&gt; &amp; <a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>) : m_coeffs(<a class="code hl_function" href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">quat</a>.normalized().<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>())</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>  {</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (m_coeffs(3) &lt; 0) { m_coeffs *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  }</div>
 </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
-<div class="foldopen" id="foldopen00187" data-start="{" data-end="}">
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">  187</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">rot_x</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  {</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() &lt;&lt; sin(angle / 2), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), cos(angle / 2);</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  }</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="foldopen" id="foldopen00174" data-start="{" data-end="}">
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">  174</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">rot_x</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() &lt;&lt; sin(angle / 2), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), cos(angle / 2);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>  }</div>
 </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
-<div class="foldopen" id="foldopen00201" data-start="{" data-end="}">
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="classSO3.html#ac3880997b7a4964495b022c93fc75672">  201</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#ac3880997b7a4964495b022c93fc75672">rot_y</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  {</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() &lt;&lt; <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), sin(angle / 2), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), cos(angle / 2);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>  }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="foldopen" id="foldopen00188" data-start="{" data-end="}">
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classSO3.html#ac3880997b7a4964495b022c93fc75672">  188</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#ac3880997b7a4964495b022c93fc75672">rot_y</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() &lt;&lt; <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), sin(angle / 2), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), cos(angle / 2);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  }</div>
 </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span></div>
-<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">  215</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">rot_z</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>  {</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() &lt;&lt; <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), sin(angle / 2), cos(angle / 2);</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">  202</a></span>  <span class="keyword">static</span> <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> <a class="code hl_function" href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">rot_z</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a> &amp; angle)</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keyword">using </span>std::cos, std::sin;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <a class="code hl_function" href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3</a> ret;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() &lt;&lt; <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(0), sin(angle / 2), cos(angle / 2);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">if</span> (ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>()(3) &lt; 0) { ret.<a class="code hl_function" href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">coeffs</a>() *= <a class="code hl_typedef" href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">Scalar</a>(-1); }</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>  }</div>
 </div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>};</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>};</div>
 </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="comment">// \cond</span></div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classMap.html">Map</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;&gt; : <span class="keyword">public</span> <a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;SO3&lt;_Scalar&gt;&gt;</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>{};</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="comment">// \endcond</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="foldopen" id="foldopen00238" data-start="{" data-end="};">
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="classMap_3_01SO3_3_01__Scalar_01_4_01_4.html">  238</a></span><span class="keyword">class </span><a class="code hl_class" href="classMap.html">Map</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt; : <span class="keyword">public</span> SO3Base&lt;Map&lt;SO3&lt;_Scalar&gt;&gt;&gt;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>  <span class="keyword">using </span>Base = SO3Base&lt;Map&lt;SO3&lt;_Scalar&gt;&gt;&gt;;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>  SMOOTH_MAP_API();</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>};</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="comment">// \cond</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classMap.html">Map</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;&gt; : <span class="keyword">public</span> <a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;SO3&lt;_Scalar&gt;&gt;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>{};</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="comment">// \endcond</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="foldopen" id="foldopen00225" data-start="{" data-end="};">
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="classMap_3_01SO3_3_01__Scalar_01_4_01_4.html">  225</a></span><span class="keyword">class </span><a class="code hl_class" href="classMap.html">Map</a>&lt;<a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt; : <span class="keyword">public</span> SO3Base&lt;Map&lt;SO3&lt;_Scalar&gt;&gt;&gt;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>{</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>  <span class="keyword">using </span>Base = SO3Base&lt;Map&lt;SO3&lt;_Scalar&gt;&gt;&gt;;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  SMOOTH_MAP_API();</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>};</div>
 </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="comment">// \cond</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classMap.html">Map</a>&lt;const <a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;&gt; : <span class="keyword">public</span> <a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;SO3&lt;_Scalar&gt;&gt;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>{</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_mutable = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>};</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="comment">// \endcond</span></div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
-<div class="foldopen" id="foldopen00259" data-start="{" data-end="};">
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno"><a class="line" href="classMap_3_01const_01SO3_3_01__Scalar_01_4_01_4.html">  259</a></span><span class="keyword">class </span><a class="code hl_class" href="classMap.html">Map</a>&lt;const <a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt; : <span class="keyword">public</span> SO3Base&lt;Map&lt;const SO3&lt;_Scalar&gt;&gt;&gt;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>{</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>  <span class="keyword">using </span>Base = SO3Base&lt;Map&lt;const SO3&lt;_Scalar&gt;&gt;&gt;;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>  SMOOTH_CONST_MAP_API();</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>};</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="comment">// \cond</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="keyword">struct </span><a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;<a class="code hl_class" href="classMap.html">Map</a>&lt;const <a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt;&gt; : <span class="keyword">public</span> <a class="code hl_struct" href="structliebase__info.html">liebase_info</a>&lt;SO3&lt;_Scalar&gt;&gt;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>{</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_mutable = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>};</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="comment">// \endcond</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> _Scalar&gt;</div>
+<div class="foldopen" id="foldopen00246" data-start="{" data-end="};">
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno"><a class="line" href="classMap_3_01const_01SO3_3_01__Scalar_01_4_01_4.html">  246</a></span><span class="keyword">class </span><a class="code hl_class" href="classMap.html">Map</a>&lt;const <a class="code hl_class" href="classSO3.html">SO3</a>&lt;_Scalar&gt;&gt; : <span class="keyword">public</span> SO3Base&lt;Map&lt;const SO3&lt;_Scalar&gt;&gt;&gt;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>{</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>  <span class="keyword">using </span>Base = SO3Base&lt;Map&lt;const SO3&lt;_Scalar&gt;&gt;&gt;;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>  SMOOTH_CONST_MAP_API();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>};</div>
 </div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span><span class="keyword">using </span>SO3f = <a class="code hl_class" href="classSO3.html">SO3&lt;float&gt;</a>;   </div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span><span class="keyword">using </span>SO3d = <a class="code hl_class" href="classSO3.html">SO3&lt;double&gt;</a>;  </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>SMOOTH_END_NAMESPACE</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="comment">// Std format</span></div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="preprocessor">#if __has_include(&lt;format&gt;)</span></div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">#include &lt;format&gt;</span></div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> Scalar&gt;</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="keyword">struct </span>std::formatter&lt;smooth::<a class="code hl_class" href="classSO3.html">SO3</a>&lt;Scalar&gt;&gt;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>{</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  std::string m_format;</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> parse(std::format_parse_context &amp; ctx)</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  {</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    m_format = <span class="stringliteral">&quot;{:&quot;</span>;</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = ctx.begin(); it != ctx.end(); ++it) {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>      <span class="keywordtype">char</span> c = *it;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>      m_format += c;</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>      <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;}&#39;</span>) <span class="keywordflow">return</span> it;</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    }</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">return</span> ctx.end();</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>  }</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  <span class="keyword">auto</span> format(<span class="keyword">const</span> smooth::SO3&lt;Scalar&gt; &amp; obj, std::format_context &amp; ctx)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keyword">const</span> <span class="keyword">auto</span> fmtSting = std::format(<span class="stringliteral">&quot;[{0}, {0}, {0}, {0}]&quot;</span>, m_format);</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordflow">return</span> std::vformat_to(</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>      ctx.out(), fmtSting, std::make_format_args(obj.quat().w(), obj.quat().x(), obj.quat().y(), obj.quat().z()));</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>  }</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>};</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aclassLieGroupBase_html_a0e5b0f8abf5b0eb989adfab825cd89f9"><div class="ttname"><a href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">LieGroupBase::Scalar</a></div><div class="ttdeci">typename traits::Scalar Scalar</div><div class="ttdoc">Scalar type.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00056">lie_group_base.hpp:56</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a0f54f6d42b302f7afb1cb7fc2b3b6166"><div class="ttname"><a href="classLieGroupBase.html#a0f54f6d42b302f7afb1cb7fc2b3b6166">LieGroupBase&lt; _Derived &gt;::coeffs</a></div><div class="ttdeci">auto &amp; coeffs() const</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00074">lie_group_base.hpp:74</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a544a5a75839e3340230e9d7ef81b0ccb"><div class="ttname"><a href="classLieGroupBase.html#a544a5a75839e3340230e9d7ef81b0ccb">LieGroupBase::is_mutable</a></div><div class="ttdeci">static constexpr bool is_mutable</div><div class="ttdoc">True if underlying storage supports modification.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00043">lie_group_base.hpp:43</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_acafee37ed27933f2e04ca2c9f11fc608"><div class="ttname"><a href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">LieGroupBase&lt; _Derived &gt;::hat</a></div><div class="ttdeci">static Matrix hat(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00302">lie_group_base.hpp:302</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_add254fe8bf43614fdd1fdb3a8e2d09a8"><div class="ttname"><a href="classLieGroupBase.html#add254fe8bf43614fdd1fdb3a8e2d09a8">LieGroupBase&lt; _Derived &gt;::matrix</a></div><div class="ttdeci">Matrix matrix() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00147">lie_group_base.hpp:147</a></div></div>
-<div class="ttc" id="aclassMap_html"><div class="ttname"><a href="classMap.html">Map</a></div><div class="ttdoc">Memory mapping of internal Lie group types.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00490">lie_group_base.hpp:490</a></div></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="keyword">using </span>SO3f = <a class="code hl_class" href="classSO3.html">SO3&lt;float&gt;</a>;   </div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="keyword">using </span>SO3d = <a class="code hl_class" href="classSO3.html">SO3&lt;double&gt;</a>;  </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>SMOOTH_END_NAMESPACE</div>
+<div class="ttc" id="aclassLieGroupBase_html_a0e5b0f8abf5b0eb989adfab825cd89f9"><div class="ttname"><a href="classLieGroupBase.html#a0e5b0f8abf5b0eb989adfab825cd89f9">LieGroupBase::Scalar</a></div><div class="ttdeci">typename traits::Scalar Scalar</div><div class="ttdoc">Scalar type.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00058">lie_group_base.hpp:58</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a33d4c6013025c8ef3f272caab9e637ca"><div class="ttname"><a href="classLieGroupBase.html#a33d4c6013025c8ef3f272caab9e637ca">LieGroupBase&lt; _Derived &gt;::coeffs</a></div><div class="ttdeci">auto &amp; coeffs()</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00074">lie_group_base.hpp:74</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_acafee37ed27933f2e04ca2c9f11fc608"><div class="ttname"><a href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">LieGroupBase&lt; _Derived &gt;::hat</a></div><div class="ttdeci">static Matrix hat(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00300">lie_group_base.hpp:300</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_add254fe8bf43614fdd1fdb3a8e2d09a8"><div class="ttname"><a href="classLieGroupBase.html#add254fe8bf43614fdd1fdb3a8e2d09a8">LieGroupBase&lt; _Derived &gt;::matrix</a></div><div class="ttdeci">Matrix matrix() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00145">lie_group_base.hpp:145</a></div></div>
+<div class="ttc" id="aclassMap_html"><div class="ttname"><a href="classMap.html">Map</a></div><div class="ttdoc">Memory mapping of internal Lie group types.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00488">lie_group_base.hpp:488</a></div></div>
 <div class="ttc" id="aclassSO2_html"><div class="ttname"><a href="classSO2.html">SO2</a></div><div class="ttdoc">Storage implementation of SO2 Lie group.</div><div class="ttdef"><b>Definition</b> <a href="so2_8hpp_source.html#l00189">so2.hpp:190</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_a4218e667a3c723376a2c1b7032f27d60"><div class="ttname"><a href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">SO3Base::operator*</a></div><div class="ttdeci">Eigen::Vector3&lt; Scalar &gt; operator*(const Eigen::MatrixBase&lt; EigenDerived &gt; &amp;v) const</div><div class="ttdoc">Rotation action on 3D vector.</div><div class="ttdef"><b>Definition</b> <a href="#l00100">so3.hpp:100</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_a4cfda31f84239ae15457f1a937d4a7fe"><div class="ttname"><a href="classSO3Base.html#a4cfda31f84239ae15457f1a937d4a7fe">SO3Base::quat</a></div><div class="ttdeci">Eigen::Map&lt; Eigen::Quaternion&lt; Scalar &gt; &gt; quat()</div><div class="ttdoc">Access quaterion.</div><div class="ttdef"><b>Definition</b> <a href="#l00067">so3.hpp:67</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_a5f752acc3edac17c9fc0d7a940ea80bc"><div class="ttname"><a href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">SO3Base::project_so2</a></div><div class="ttdeci">SO2&lt; Scalar &gt; project_so2() const</div><div class="ttdoc">Project to SO2.</div><div class="ttdef"><b>Definition</b> <a href="#l00125">so3.hpp:125</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_a65b2a4910e32a2219a2b7d5f19712c81"><div class="ttname"><a href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">SO3Base::eulerAngles</a></div><div class="ttdeci">Eigen::Vector3&lt; Scalar &gt; eulerAngles(Eigen::Index i1=2, Eigen::Index i2=1, Eigen::Index i3=0) const</div><div class="ttdoc">Return euler angles.</div><div class="ttdef"><b>Definition</b> <a href="#l00091">so3.hpp:91</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_a8025f322c136b8e4c8b94b67b3fae591"><div class="ttname"><a href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">SO3Base::dr_action</a></div><div class="ttdeci">Eigen::Matrix3&lt; Scalar &gt; dr_action(const Eigen::MatrixBase&lt; EigenDerived &gt; &amp;v) const</div><div class="ttdoc">Jacobian of rotation action w.r.t. group.</div><div class="ttdef"><b>Definition</b> <a href="#l00113">so3.hpp:113</a></div></div>
-<div class="ttc" id="aclassSO3Base_html_af8710a125c9852d1a268f33f06279893"><div class="ttname"><a href="classSO3Base.html#af8710a125c9852d1a268f33f06279893">SO3Base::quat</a></div><div class="ttdeci">Eigen::Map&lt; const Eigen::Quaternion&lt; Scalar &gt; &gt; quat() const</div><div class="ttdoc">Access const quaterion.</div><div class="ttdef"><b>Definition</b> <a href="#l00076">so3.hpp:76</a></div></div>
-<div class="ttc" id="aclassSO3_html"><div class="ttname"><a href="classSO3.html">SO3</a></div><div class="ttdoc">Storage implementation of SO3 Lie group.</div><div class="ttdef"><b>Definition</b> <a href="#l00163">so3.hpp:164</a></div></div>
-<div class="ttc" id="aclassSO3_html_a012bfb59fd4da93b6c9553183c48ec72"><div class="ttname"><a href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">SO3::rot_z</a></div><div class="ttdeci">static SO3 rot_z(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the z axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00215">so3.hpp:215</a></div></div>
-<div class="ttc" id="aclassSO3_html_a3c4e426ea815799d39a86d8c3ba2d478"><div class="ttname"><a href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">SO3::rot_x</a></div><div class="ttdeci">static SO3 rot_x(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the x axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00187">so3.hpp:187</a></div></div>
-<div class="ttc" id="aclassSO3_html_ac3880997b7a4964495b022c93fc75672"><div class="ttname"><a href="classSO3.html#ac3880997b7a4964495b022c93fc75672">SO3::rot_y</a></div><div class="ttdeci">static SO3 rot_y(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the y axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00201">so3.hpp:201</a></div></div>
-<div class="ttc" id="aclassSO3_html_ac51a2689c53325f6ed813f1b3c088cb7"><div class="ttname"><a href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3::SO3</a></div><div class="ttdeci">SO3(const Eigen::QuaternionBase&lt; Derived &gt; &amp;quat)</div><div class="ttdoc">Construct from quaternion.</div><div class="ttdef"><b>Definition</b> <a href="#l00178">so3.hpp:178</a></div></div>
+<div class="ttc" id="aclassSO3Base_html_a41f68d5eb720cc2a2df577092af6c60c"><div class="ttname"><a href="classSO3Base.html#a41f68d5eb720cc2a2df577092af6c60c">SO3Base::quat</a></div><div class="ttdeci">auto quat(this auto &amp;&amp;self)</div><div class="ttdoc">Access the quaternion part.</div><div class="ttdef"><b>Definition</b> <a href="#l00065">so3.hpp:65</a></div></div>
+<div class="ttc" id="aclassSO3Base_html_a4218e667a3c723376a2c1b7032f27d60"><div class="ttname"><a href="classSO3Base.html#a4218e667a3c723376a2c1b7032f27d60">SO3Base::operator*</a></div><div class="ttdeci">Eigen::Vector3&lt; Scalar &gt; operator*(const Eigen::MatrixBase&lt; EigenDerived &gt; &amp;v) const</div><div class="ttdoc">Rotation action on 3D vector.</div><div class="ttdef"><b>Definition</b> <a href="#l00087">so3.hpp:87</a></div></div>
+<div class="ttc" id="aclassSO3Base_html_a5f752acc3edac17c9fc0d7a940ea80bc"><div class="ttname"><a href="classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc">SO3Base::project_so2</a></div><div class="ttdeci">SO2&lt; Scalar &gt; project_so2() const</div><div class="ttdoc">Project to SO2.</div><div class="ttdef"><b>Definition</b> <a href="#l00112">so3.hpp:112</a></div></div>
+<div class="ttc" id="aclassSO3Base_html_a65b2a4910e32a2219a2b7d5f19712c81"><div class="ttname"><a href="classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81">SO3Base::eulerAngles</a></div><div class="ttdeci">Eigen::Vector3&lt; Scalar &gt; eulerAngles(Eigen::Index i1=2, Eigen::Index i2=1, Eigen::Index i3=0) const</div><div class="ttdoc">Return euler angles.</div><div class="ttdef"><b>Definition</b> <a href="#l00078">so3.hpp:78</a></div></div>
+<div class="ttc" id="aclassSO3Base_html_a8025f322c136b8e4c8b94b67b3fae591"><div class="ttname"><a href="classSO3Base.html#a8025f322c136b8e4c8b94b67b3fae591">SO3Base::dr_action</a></div><div class="ttdeci">Eigen::Matrix3&lt; Scalar &gt; dr_action(const Eigen::MatrixBase&lt; EigenDerived &gt; &amp;v) const</div><div class="ttdoc">Jacobian of rotation action w.r.t. group.</div><div class="ttdef"><b>Definition</b> <a href="#l00100">so3.hpp:100</a></div></div>
+<div class="ttc" id="aclassSO3_html"><div class="ttname"><a href="classSO3.html">SO3</a></div><div class="ttdoc">Storage implementation of SO3 Lie group.</div><div class="ttdef"><b>Definition</b> <a href="#l00150">so3.hpp:151</a></div></div>
+<div class="ttc" id="aclassSO3_html_a012bfb59fd4da93b6c9553183c48ec72"><div class="ttname"><a href="classSO3.html#a012bfb59fd4da93b6c9553183c48ec72">SO3::rot_z</a></div><div class="ttdeci">static SO3 rot_z(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the z axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00202">so3.hpp:202</a></div></div>
+<div class="ttc" id="aclassSO3_html_a3c4e426ea815799d39a86d8c3ba2d478"><div class="ttname"><a href="classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478">SO3::rot_x</a></div><div class="ttdeci">static SO3 rot_x(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the x axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00174">so3.hpp:174</a></div></div>
+<div class="ttc" id="aclassSO3_html_ac3880997b7a4964495b022c93fc75672"><div class="ttname"><a href="classSO3.html#ac3880997b7a4964495b022c93fc75672">SO3::rot_y</a></div><div class="ttdeci">static SO3 rot_y(const Scalar &amp;angle)</div><div class="ttdoc">SO3 representing rotation around the y axis.</div><div class="ttdef"><b>Definition</b> <a href="#l00188">so3.hpp:188</a></div></div>
+<div class="ttc" id="aclassSO3_html_ac51a2689c53325f6ed813f1b3c088cb7"><div class="ttname"><a href="classSO3.html#ac51a2689c53325f6ed813f1b3c088cb7">SO3::SO3</a></div><div class="ttdeci">SO3(const Eigen::QuaternionBase&lt; Derived &gt; &amp;quat)</div><div class="ttdoc">Construct from quaternion.</div><div class="ttdef"><b>Definition</b> <a href="#l00165">so3.hpp:165</a></div></div>
 <div class="ttc" id="amanifold_8hpp_html_a2b36cb81d1a22497327a0f3864ca89d8"><div class="ttname"><a href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a></div><div class="ttdeci">typename traits::man&lt; M &gt;::Scalar Scalar</div><div class="ttdoc">Manifold scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00088">manifold.hpp:88</a></div></div>
 <div class="ttc" id="amanifold_8hpp_html_ac711eac24647c05986c5363e40ec6341"><div class="ttname"><a href="manifold_8hpp.html#ac711eac24647c05986c5363e40ec6341">PlainObject</a></div><div class="ttdeci">typename traits::man&lt; M &gt;::PlainObject PlainObject</div><div class="ttdoc">Manifold default type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00094">manifold.hpp:94</a></div></div>
-<div class="ttc" id="astructliebase__info_html"><div class="ttname"><a href="structliebase__info.html">liebase_info</a></div><div class="ttdoc">Type trait that maps a type to Lie group operations.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00020">lie_group_base.hpp:21</a></div></div>
+<div class="ttc" id="astructliebase__info_html"><div class="ttname"><a href="structliebase__info.html">liebase_info</a></div><div class="ttdoc">Type trait that maps a type to Lie group operations.</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00022">lie_group_base.hpp:23</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

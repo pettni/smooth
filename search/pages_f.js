@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['use_20with_20cmake_0',['Use with cmake',['../index.html#autotoc_md3',1,'']]],
-  ['using_20the_20library_1',['Using the library',['../index.html#autotoc_md5',1,'']]]
+  ['space_20differentiation_0',['Tangent space differentiation',['../index.html#autotoc_md10',1,'']]],
+  ['spline_20evaluation_20and_20fitting_1',['B-spline evaluation and fitting',['../index.html#autotoc_md13',1,'']]],
+  ['squares_20optimization_2',['Non-linear least squares optimization',['../index.html#autotoc_md11',1,'']]],
+  ['started_3',['Getting started',['../index.html#autotoc_md1',1,'']]]
 ];

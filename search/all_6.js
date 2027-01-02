@@ -1,14 +1,9 @@
 var searchData=
 [
-  ['galilei_0',['Galilei',['../classGalilei.html',1,'Galilei&lt; _Scalar &gt;'],['../classGalilei.html#a185c25166a0df82d86bffcd2014fa9ff',1,'Galilei::Galilei()']]],
-  ['galilei_3c_20double_20_3e_1',['Galilei&lt; double &gt;',['../classGalilei.html',1,'']]],
-  ['galilei_3c_20float_20_3e_2',['Galilei&lt; float &gt;',['../classGalilei.html',1,'']]],
-  ['galileibase_3',['GalileiBase',['../classGalileiBase.html',1,'']]],
-  ['galileibase_3c_20galilei_3c_20_5fscalar_20_3e_20_3e_4',['GalileiBase&lt; Galilei&lt; _Scalar &gt; &gt;',['../classGalileiBase.html',1,'']]],
-  ['galileibase_3c_20map_3c_20const_20galilei_3c_20_5fscalar_20_3e_20_3e_20_3e_5',['GalileiBase&lt; Map&lt; const Galilei&lt; _Scalar &gt; &gt; &gt;',['../classGalileiBase.html',1,'']]],
-  ['galileibase_3c_20map_3c_20galilei_3c_20_5fscalar_20_3e_20_3e_20_3e_6',['GalileiBase&lt; Map&lt; Galilei&lt; _Scalar &gt; &gt; &gt;',['../classGalileiBase.html',1,'']]],
-  ['generators_5fsparse_7',['generators_sparse',['../lie__sparse_8hpp.html#a683c846b6bfe9989108f80d4f83ee17d',1,'lie_sparse.hpp']]],
-  ['get_8',['get',['../classAnyManifold.html#ae8c38456bcfac353d1e070314fbfa111',1,'AnyManifold::get()'],['../classAnyManifold.html#a626e9a5d6a0c772123b7bb8687cd2532',1,'AnyManifold::get() const']]],
-  ['getting_20started_9',['Getting started',['../index.html#autotoc_md1',1,'']]],
-  ['group_20matrix_20form_10',['group matrix form',['../classC1Base.html#autotoc_md17',1,'Lie group matrix form'],['../classGalileiBase.html#autotoc_md21',1,'Lie group matrix form'],['../classSE2Base.html#autotoc_md26',1,'Lie group matrix form'],['../classSE3Base.html#autotoc_md30',1,'Lie group matrix form'],['../classSE__K__3Base.html#autotoc_md34',1,'Lie group matrix form'],['../classSO2Base.html#autotoc_md38',1,'Lie group matrix form'],['../classSO3Base.html#autotoc_md42',1,'Lie group matrix form']]]
+  ['empty_0',['empty',['../classSpline.html#a6d3574052538047a277b0d14b35c5c0a',1,'Spline']]],
+  ['end_1',['end',['../classSpline.html#af9933d3763a840ecf3d7bbe46eaab00a',1,'Spline']]],
+  ['eulerangles_2',['eulerAngles',['../classSO3Base.html#a65b2a4910e32a2219a2b7d5f19712c81',1,'SO3Base']]],
+  ['evaluation_20and_20fitting_3',['evaluation and fitting',['../index.html#autotoc_md13',1,'B-spline evaluation and fitting'],['../index.html#autotoc_md12',1,'Piecewise polynomial curve evaluation and fitting']]],
+  ['exp_4',['exp',['../classLieGroupBase.html#a8e7645ed0eacbf28cc0781b66b75ddb8',1,'LieGroupBase::exp()'],['../lie__group_8hpp.html#a8074e71d1f0db314d799d5dcc3718005',1,'exp():&#160;lie_group.hpp']]],
+  ['explore_20the_20api_5',['Explore the API',['../index.html#autotoc_md5',1,'']]]
 ];

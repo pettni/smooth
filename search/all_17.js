@@ -1,5 +1,8 @@
 var searchData=
 [
-  ['_7ebspline_0',['~BSpline',['../classBSpline.html#af7b1ce75d4ca0a47aaad775411d538be',1,'BSpline']]],
-  ['_7espline_1',['~Spline',['../classSpline.html#a41420be768c679ee0b1201083d93c24d',1,'Spline']]]
+  ['variant_2ehpp_0',['variant.hpp',['../variant_8hpp.html',1,'']]],
+  ['vector_2ehpp_1',['vector.hpp',['../vector_8hpp.html',1,'']]],
+  ['vee_2',['vee',['../classLieGroupBase.html#a1571792e8d1f2ee52318568fd247c406',1,'LieGroupBase']]],
+  ['vel_3',['vel',['../structCSplineOutputs.html#af200935c9637ad11bfd97dcb46d97b86',1,'CSplineOutputs']]],
+  ['verbose_4',['verbose',['../structMinimizeOptionsFor.html#aa97829866d417f9cc5668dce26c31eb6',1,'MinimizeOptionsFor']]]
 ];

@@ -86,12 +86,12 @@ $(function() {
 <p><a href="https://pettni.github.io/smooth/"><img src="https://img.shields.io/badge/docs-API-blue?style=flat-square" alt="Docs" class="inline"/></a> <a href="https://github.com/pettni/smooth/actions/workflows/build_and_test.yml"><img src="https://img.shields.io/github/actions/workflow/status/pettni/smooth/build_and_test.yml?branch=master&amp;label=CI&amp;style=flat-square" alt="CI" class="inline"/></a> <a href="https://pettni.github.io/smooth/coverage/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpettni.github.io%2Fsmooth%2Fcoverage%2Fbadge%2Fcoverage.json&amp;query=%24.line_percent&amp;suffix=%25&amp;label=coverage&amp;color=blue&amp;style=flat-square" alt="Coverage" class="inline"/></a> <a href="https://github.com/pettni/smooth/blob/master/LICENSE"><img src="https://img.shields.io/github/license/pettni/smooth?style=flat-square" alt="License" class="inline"/></a></p>
 <p><img src="media/ode.png" alt="" width="300" class="inline"/> <img src="media/bspline.png" alt="" width="300" class="inline"/></p>
 <ul>
-<li>Requirements: C++20, Eigen 3.4</li>
+<li>Requirements: C++23, Eigen 3.4, CMake 3.20+</li>
 <li><a href="https://pettni.github.io/smooth/">Documentation</a></li>
 <li>Compatible with: autodiff, boost::numeric::odeint, Ceres, ROS</li>
 <li>Written in an extensible functional programming style</li>
 </ul>
-<p>In robotics it is often convenient to work in non-Euclidean manifolds. <a href="https://en.wikipedia.org/wiki/Lie_group">Lie groups</a> are a class of manifolds that are easy to work with due to their symmetries, and that are also good models for many robotic systems. This header-only C++20 library facilitates leveraging Lie theory in robotics software, by enabling:</p>
+<p>In robotics it is often convenient to work in non-Euclidean manifolds. <a href="https://en.wikipedia.org/wiki/Lie_group">Lie groups</a> are a class of manifolds that are easy to work with due to their symmetries, and that are also good models for many robotic systems. This header-only C++23 library facilitates leveraging Lie theory in robotics software, by enabling:</p>
 <ul>
 <li>Algebraic manipulation</li>
 <li>Automatic differentiation</li>
@@ -118,12 +118,12 @@ Download and Build</h2>
 <div class="line">cd smooth</div>
 <div class="line">mkdir build &amp;&amp; cd build</div>
 <div class="line"> </div>
-<div class="line"># Specify a C++20-compatible compiler if your default does not support C++20.</div>
+<div class="line"># Specify a C++23-compatible compiler if your default does not support C++23.</div>
 <div class="line"># Build tests and/or examples as desired.</div>
 <div class="line">cmake .. -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF</div>
 <div class="line">make -j8</div>
 <div class="line">sudo make install</div>
-</div><!-- fragment --><p>Alternatively, if using ROS or ROS2 just clone <span class="tt">smooth</span> into a catkin/<a href="https://colcon.readthedocs.io/en/released/">colcon</a> workspace source folder and build the workspace with a compiler that supports C++20. Example with colcon: </p><div class="fragment"><div class="line">colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-10</div>
+</div><!-- fragment --><p>Alternatively, if using ROS or ROS2 just clone <span class="tt">smooth</span> into a catkin/<a href="https://colcon.readthedocs.io/en/released/">colcon</a> workspace source folder and build the workspace with a compiler that supports C++23. Example with colcon: </p><div class="fragment"><div class="line">colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-14</div>
 </div><!-- fragment --><p>To run the Debug and Release tests from the repository root, use <span class="tt">cmake --workflow --preset ci</span> with CMake 3.25+, Ninja and the test dependencies.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Use with cmake</h2>
@@ -132,11 +132,15 @@ Use with cmake</h2>
 <div class="line">add_executable(my_executable main.cpp)</div>
 <div class="line">target_link_libraries(my_executable smooth::smooth)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Upgrading to 2.0</h2>
+<p>The <span class="tt">smooth::smooth</span> target now requests C++23. Use a compiler and standard library with explicit object parameters, <span class="tt">std::views::zip</span>, <span class="tt">std::ranges::to</span> and <span class="tt">std::print</span> (for example, GCC 14 with libstdc++ 14). Rebuild all consumers together because the inline namespace has changed to <span class="tt">v2_0</span>.</p>
+<p>Include <span class="tt">&lt;<a class="el" href="format_8hpp_source.html">smooth/format.hpp</a>&gt;</span> to format <a class="el" href="classSO2.html" title="Storage implementation of SO2 Lie group.">SO2</a>, <a class="el" href="classSO3.html" title="Storage implementation of SO3 Lie group.">SO3</a>, <a class="el" href="classSE2.html" title="Storage implementation of SE2 Lie group.">SE2</a> and <a class="el" href="classSE3.html" title="Storage implementation of SE3 Lie group.">SE3</a>. The format specifier applies to each scalar, as in <span class="tt">std::format("{:.3f}", <a class="el" href="classLieGroupBase.html#a5b57074deaae1d90143d94bffff63aa6">smooth::SE3d::Identity()</a>)</span>. Set <span class="tt"><a class="el" href="structMinimizeOptionsFor.html#aa97829866d417f9cc5668dce26c31eb6">MinimizeOptions::verbose</a></span> to print solver progress. You can drop <span class="tt">SMOOTH_HAS_FMT</span> and the fmt dependency.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Explore the API</h2>
 <p>Check out the <a href="https://pettni.github.io/smooth/">Documentation</a> and the <a href="https://github.com/pettni/smooth/tree/master/examples"><span class="tt">examples</span></a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Using the library</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Algebraic Manipulations</h2>
 <div class="fragment"><div class="line"><span class="comment">// Also works with other types: SO2d, SE2d, SE3d, Bundle&lt;SO3d, T3d&gt; etc...</span></div>
 <div class="line"> </div>
@@ -175,20 +179,20 @@ Algebraic Manipulations</h2>
 <div class="line"><span class="comment">// memory mapping using Eigen::Map</span></div>
 <div class="line">std::array&lt;double, smooth::SO3d::RepSize&gt; mem;</div>
 <div class="line">Eigen::Map&lt;const smooth::SO3d&gt; m_g(mem.data());</div>
-<div class="ttc" id="aclassLieGroupBase_html_a1571792e8d1f2ee52318568fd247c406"><div class="ttname"><a href="classLieGroupBase.html#a1571792e8d1f2ee52318568fd247c406">LieGroupBase&lt; _Derived &gt;::vee</a></div><div class="ttdeci">static Tangent vee(const Eigen::MatrixBase&lt; MatrixDerived &gt; &amp;A) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00318">lie_group_base.hpp:318</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a2ac4ebb0ef9f6f0ff83beab14655c1f4"><div class="ttname"><a href="classLieGroupBase.html#a2ac4ebb0ef9f6f0ff83beab14655c1f4">LieGroupBase&lt; _Derived &gt;::dl_expinv</a></div><div class="ttdeci">static TangentMap dl_expinv(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00412">lie_group_base.hpp:412</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a580d2588366bf49517dd3da30fad34c0"><div class="ttname"><a href="classLieGroupBase.html#a580d2588366bf49517dd3da30fad34c0">LieGroupBase&lt; _Derived &gt;::Random</a></div><div class="ttdeci">static PlainObject Random() noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00136">lie_group_base.hpp:136</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a8e7645ed0eacbf28cc0781b66b75ddb8"><div class="ttname"><a href="classLieGroupBase.html#a8e7645ed0eacbf28cc0781b66b75ddb8">LieGroupBase&lt; _Derived &gt;::exp</a></div><div class="ttdeci">static PlainObject exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00285">lie_group_base.hpp:285</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_a96e4eed3c6fc5b6f42d89903baf97fa2"><div class="ttname"><a href="classLieGroupBase.html#a96e4eed3c6fc5b6f42d89903baf97fa2">LieGroupBase&lt; _Derived &gt;::Tangent</a></div><div class="ttdeci">Eigen::Matrix&lt; Scalar, Dof, 1 &gt; Tangent</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00060">lie_group_base.hpp:60</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_aa6d849fc1ace3e5086a4e067bd24b762"><div class="ttname"><a href="classLieGroupBase.html#aa6d849fc1ace3e5086a4e067bd24b762">LieGroupBase&lt; _Derived &gt;::ad</a></div><div class="ttdeci">static TangentMap ad(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00332">lie_group_base.hpp:332</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_aca6350372a3755d76a1bf719d56a2432"><div class="ttname"><a href="classLieGroupBase.html#aca6350372a3755d76a1bf719d56a2432">LieGroupBase&lt; _Derived &gt;::dr_exp</a></div><div class="ttdeci">static TangentMap dr_exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00367">lie_group_base.hpp:367</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_acafee37ed27933f2e04ca2c9f11fc608"><div class="ttname"><a href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">LieGroupBase&lt; _Derived &gt;::hat</a></div><div class="ttdeci">static Matrix hat(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00302">lie_group_base.hpp:302</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_adacfb37d54038f70b4bec76d7f1ff709"><div class="ttname"><a href="classLieGroupBase.html#adacfb37d54038f70b4bec76d7f1ff709">LieGroupBase&lt; _Derived &gt;::dl_exp</a></div><div class="ttdeci">static TangentMap dl_exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00401">lie_group_base.hpp:401</a></div></div>
-<div class="ttc" id="aclassLieGroupBase_html_af0ca48b99e7cd4e2492225936f2496de"><div class="ttname"><a href="classLieGroupBase.html#af0ca48b99e7cd4e2492225936f2496de">LieGroupBase&lt; _Derived &gt;::dr_expinv</a></div><div class="ttdeci">static TangentMap dr_expinv(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00384">lie_group_base.hpp:384</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a1571792e8d1f2ee52318568fd247c406"><div class="ttname"><a href="classLieGroupBase.html#a1571792e8d1f2ee52318568fd247c406">LieGroupBase&lt; _Derived &gt;::vee</a></div><div class="ttdeci">static Tangent vee(const Eigen::MatrixBase&lt; MatrixDerived &gt; &amp;A) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00316">lie_group_base.hpp:316</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a2ac4ebb0ef9f6f0ff83beab14655c1f4"><div class="ttname"><a href="classLieGroupBase.html#a2ac4ebb0ef9f6f0ff83beab14655c1f4">LieGroupBase&lt; _Derived &gt;::dl_expinv</a></div><div class="ttdeci">static TangentMap dl_expinv(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00410">lie_group_base.hpp:410</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a580d2588366bf49517dd3da30fad34c0"><div class="ttname"><a href="classLieGroupBase.html#a580d2588366bf49517dd3da30fad34c0">LieGroupBase&lt; _Derived &gt;::Random</a></div><div class="ttdeci">static PlainObject Random() noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00134">lie_group_base.hpp:134</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a8e7645ed0eacbf28cc0781b66b75ddb8"><div class="ttname"><a href="classLieGroupBase.html#a8e7645ed0eacbf28cc0781b66b75ddb8">LieGroupBase&lt; _Derived &gt;::exp</a></div><div class="ttdeci">static PlainObject exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00283">lie_group_base.hpp:283</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_a96e4eed3c6fc5b6f42d89903baf97fa2"><div class="ttname"><a href="classLieGroupBase.html#a96e4eed3c6fc5b6f42d89903baf97fa2">LieGroupBase&lt; _Derived &gt;::Tangent</a></div><div class="ttdeci">Eigen::Matrix&lt; Scalar, Dof, 1 &gt; Tangent</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00062">lie_group_base.hpp:62</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_aa6d849fc1ace3e5086a4e067bd24b762"><div class="ttname"><a href="classLieGroupBase.html#aa6d849fc1ace3e5086a4e067bd24b762">LieGroupBase&lt; _Derived &gt;::ad</a></div><div class="ttdeci">static TangentMap ad(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00330">lie_group_base.hpp:330</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_aca6350372a3755d76a1bf719d56a2432"><div class="ttname"><a href="classLieGroupBase.html#aca6350372a3755d76a1bf719d56a2432">LieGroupBase&lt; _Derived &gt;::dr_exp</a></div><div class="ttdeci">static TangentMap dr_exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00365">lie_group_base.hpp:365</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_acafee37ed27933f2e04ca2c9f11fc608"><div class="ttname"><a href="classLieGroupBase.html#acafee37ed27933f2e04ca2c9f11fc608">LieGroupBase&lt; _Derived &gt;::hat</a></div><div class="ttdeci">static Matrix hat(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00300">lie_group_base.hpp:300</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_adacfb37d54038f70b4bec76d7f1ff709"><div class="ttname"><a href="classLieGroupBase.html#adacfb37d54038f70b4bec76d7f1ff709">LieGroupBase&lt; _Derived &gt;::dl_exp</a></div><div class="ttdeci">static TangentMap dl_exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00399">lie_group_base.hpp:399</a></div></div>
+<div class="ttc" id="aclassLieGroupBase_html_af0ca48b99e7cd4e2492225936f2496de"><div class="ttname"><a href="classLieGroupBase.html#af0ca48b99e7cd4e2492225936f2496de">LieGroupBase&lt; _Derived &gt;::dr_expinv</a></div><div class="ttdeci">static TangentMap dr_expinv(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00382">lie_group_base.hpp:382</a></div></div>
 <div class="ttc" id="amanifold_8hpp_html_aeec0bbc7d659e1033f4e63803576a83e"><div class="ttname"><a href="manifold_8hpp.html#aeec0bbc7d659e1033f4e63803576a83e">Tangent</a></div><div class="ttdeci">Eigen::Vector&lt; Scalar&lt; M &gt;, Dof&lt; M &gt; &gt; Tangent</div><div class="ttdoc">Tangent as a Dof-length vector.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00106">manifold.hpp:106</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Concepts and Types</h2>
-<p>These <a href="https://en.cppreference.com/w/cpp/concepts">C++20 concepts</a> are implemented in <span class="tt">concepts.hpp</span>.</p>
+<p>These <a href="https://en.cppreference.com/w/cpp/concepts">concepts</a> are implemented in <span class="tt">include/smooth/concepts/</span>.</p>
 <ul>
 <li><span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span>: type for which <span class="tt"><a class="el" href="manifold_8hpp.html#a8c6fc45c9d1633a24b162c456f3a41ca" title="Manifold right-plus.">rplus</a></span> (geodesic addition) and <span class="tt"><a class="el" href="manifold_8hpp.html#a39df343dd5b6751d175c5f73a1e87ede" title="Manifold right-minus.">rminus</a></span> (geodesic subtraction) are defined. Examples:<ul>
 <li>All <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types</li>
@@ -211,9 +215,9 @@ Concepts and Types</h2>
 </li>
 </ul>
 <p>Both <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> and <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> are defined via external type traits (<span class="tt"><a class="el" href="structtraits_1_1man.html" title="Trait class for making a class a Manifold instance via specialization.">traits::man</a></span> and <span class="tt"><a class="el" href="structtraits_1_1lie.html" title="Trait class for making a class a LieGroup instance via specialization.">traits::lie</a></span>) that can be specialized in order to define <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> or <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> interfaces for third-party types.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Algorithms</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Tangent space differentiation</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> types, see <a class="el" href="diff_8hpp.html" title="Differentiation on Manifolds.">diff.hpp</a>.</p>
 <p>Supported techniques (see smooth::diff::Type):</p><ul>
@@ -244,7 +248,7 @@ Tangent space differentiation</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now J == [J1, J2]</span></div>
 <div class="ttc" id="adiff_8hpp_html"><div class="ttname"><a href="diff_8hpp.html">diff.hpp</a></div><div class="ttdoc">Differentiation on Manifolds.</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Non-linear least squares optimization</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> types, see <a class="el" href="optim_8hpp_source.html">optim.hpp</a>.</p>
 <p>The minimize() function implements a Levenberg-Marquardt trust-region procedure to find a local minimum. All derivatives and computations are done in the tangent space as opposed to e.g. Ceres which uses derivatives w.r.t. the parameterization.</p>
@@ -267,15 +271,15 @@ Non-linear least squares optimization</h3>
 <div class="line"><span class="comment">// Now g1 == g2.inverse()</span></div>
 <div class="ttc" id="amanifold_8hpp_html_aae2778b33d13e4a38977b17a19525726"><div class="ttname"><a href="manifold_8hpp.html#aae2778b33d13e4a38977b17a19525726">cast</a></div><div class="ttdeci">CastT&lt; NewScalar, M &gt; cast(const M &amp;m)</div><div class="ttdoc">Cast to different scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00154">manifold.hpp:154</a></div></div>
 </div><!-- fragment --><p>For problems with shared variables, see the examples of <a href="https://github.com/pettni/smooth/blob/master/tests/test_residual_blocks.cpp">residual blocks</a> and <a href="https://github.com/pettni/smooth/blob/master/tests/test_optim_block.cpp">local Jacobians</a>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Piecewise polynomial curve evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="spline_8hpp.html" title="Piecewise polynomial splines on lie groups.">spline/spline.hpp</a>.</p>
 <p>These splines are piecewise defined via <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial">Bernstein polynomials</a> and pass through the control points. See examples/spline_fit.cpp for usage.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 B-spline evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="bspline_8hpp.html" title="B-splines on Lie groups.">spline/bspline.hpp</a>.</p>
 <p>The B-spline basis functions have local support, A B-spline generally does not pass through its control points. See examples/spline_fit.cpp and examples/bspline.cpp for usage.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Compatibility</h1>
 <p>Utility headers for interfacing with adjacent software are included.</p>
 <ul>
@@ -284,12 +288,12 @@ Compatibility</h1>
 <li><a class="el" href="odeint_8hpp.html" title="boost::odeint compatability header.">compat/odeint.hpp</a>: Numerical integration using <a href="https://www.boost.org/doc/libs/1_76_0/libs/numeric/odeint/doc/html/index.html"><span class="tt">boost::odeint</span></a></li>
 <li><a class="el" href="ros_8hpp.html" title="ROS message compatablity header.">compat/ros.hpp</a>: Memory mapping of <a href="https://www.ros.org/">ROS/ROS2</a> message types</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Related Projects</h1>
 <ul>
 <li><a href="https://pettni.github.io/smooth_feedback">smooth_feedback</a> utilizes <span class="tt">smooth</span> for control and estimation on Lie groups.</li>
 </ul>
-<p>Two projects that have served as inspiration for <span class="tt">smooth</span> are <a href="https://github.com/artivis/manif/"><span class="tt">manif</span></a>&mdash;which also has an accompanying <a href="https://arxiv.org/abs/1812.01537">paper</a> that is a great practical introduction to Lie theory&mdash;and <a href="https://github.com/strasdat/Sophus/"><span class="tt">Sophus</span></a>. Certain design decisions are different in <span class="tt">smooth</span>: derivatives are with respect to tangent elements as in <span class="tt">manif</span>, but the tangent types are Eigen vectors like in <span class="tt">Sophus</span>. This library also includes the <a class="el" href="classBundle.html" title="Storage implementation of Bundle lie group.">Bundle</a> type which facilitates control and estimation tasks, as well as utilities such as differentiation, optimization, and splines. Finally <span class="tt">smooth</span> is written in C++20 and leverages modern features such as <a href="https://en.cppreference.com/w/cpp/language/constraints">concepts</a> and <a href="https://en.cppreference.com/w/cpp/ranges">ranges</a>. </p>
+<p>Two projects that have served as inspiration for <span class="tt">smooth</span> are <a href="https://github.com/artivis/manif/"><span class="tt">manif</span></a>&mdash;which also has an accompanying <a href="https://arxiv.org/abs/1812.01537">paper</a> that is a great practical introduction to Lie theory&mdash;and <a href="https://github.com/strasdat/Sophus/"><span class="tt">Sophus</span></a>. Certain design decisions are different in <span class="tt">smooth</span>: derivatives are with respect to tangent elements as in <span class="tt">manif</span>, but the tangent types are Eigen vectors like in <span class="tt">Sophus</span>. This library also includes the <a class="el" href="classBundle.html" title="Storage implementation of Bundle lie group.">Bundle</a> type which facilitates control and estimation tasks, as well as utilities such as differentiation, optimization, and splines. Finally <span class="tt">smooth</span> is written in C++23 and leverages modern features such as <a href="https://en.cppreference.com/w/cpp/language/constraints">concepts</a> and <a href="https://en.cppreference.com/w/cpp/ranges">ranges</a>. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
