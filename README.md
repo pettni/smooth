@@ -152,6 +152,40 @@ These [C++20 concepts](https://en.cppreference.com/w/cpp/concepts) are implement
 Both `Manifold` and `LieGroup` are defined via external type traits (`traits::man` and `traits::lie`) that can be specialized in order to define `Manifold` or `LieGroup` interfaces for third-party types.
 
 
+### Restricting tangent coordinates
+
+Both wrappers take a value and the indices to hold fixed. Let $P$ insert zeros
+at those indices. Choose the wrapper according to where the constraint applies.
+
+| Type | Ambient value after two steps $a,b$ | Right Jacobian of the ambient value for Lie groups |
+| --- | --- | --- |
+| `SubManifold<M>` | $m_0 \oplus P(a+b)$ | $\mathrm{d}^r\exp_{Pu} P$ at reduced coordinates $u$ |
+| `MaskedManifold<M>` | $(m_0 \oplus Pa) \oplus Pb$ | $P$ at every step |
+
+```cpp
+#include <smooth/manifolds/masked.hpp>
+#include <smooth/manifolds/submanifold.hpp>
+#include <smooth/so3.hpp>
+
+const auto origin = smooth::SO3d::Identity();
+const Eigen::VectorXi fixed{{2}};
+const smooth::SubManifold<smooth::SO3d> anchored(origin, fixed);
+const smooth::MaskedManifold<smooth::SO3d> local(origin, fixed);
+const Eigen::Vector2d x(.4, 0.), y(0., .5);
+auto a = smooth::rplus(smooth::rplus(anchored, x), y);
+auto b = smooth::rplus(smooth::rplus(local, x), y);
+// a.m().log().z() is zero. b.m().log().z() is about 0.1.
+```
+
+`SubManifold` stores `m0()` and `coordinates()`. Its `m()` evaluates the
+ambient value by value. Subtraction compares coordinates in the same
+parameterization, even across a rotation wrap. To initialize nonzero
+coordinates, apply `rplus` to the origin.
+
+For the previous local update behavior, migrate to `MaskedManifold(value, fixed_dims)`.
+It stores the current value, exposes it by const reference through `m()`, and
+projects the ambient difference onto the free coordinates in `rminus`.
+
 ## Algorithms
 
 ### Tangent space differentiation

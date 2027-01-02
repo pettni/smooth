@@ -2,107 +2,74 @@
 
 #pragma once
 
-#include <algorithm>
+#include <cassert>
 #include <utility>
 
-#include "smooth/concepts/manifold.hpp"
+#include "masked.hpp"
 
 SMOOTH_BEGIN_NAMESPACE
 
 /**
- * @brief Restrict updates of a manifold value to selected tangent coordinates.
+ * @brief A fixed parameterization \(m(u) = m_0 \oplus P u\) in the tangent at an origin.
  *
- * Right-plus inserts zeros at the fixed indices in the tangent at the current
- * value. Right-minus drops those indices from the ambient difference. On a Lie
- * group, composing allowed steps can produce a net displacement along a fixed
- * direction. The constraint applies to each step individually.
+ * P inserts zeros at the fixed indices. Right-plus and right-minus act on u
+ * directly, so step order does not change the represented set. For a periodic
+ * manifold, different coordinates can represent the same ambient value.
+ *
+ * Use MaskedManifold instead to restrict each step in the current tangent.
  */
 template<Manifold M>
 class SubManifold
 {
 public:
-  /// @brief Construct an unconstrained default value.
+  using Coordinates = Eigen::Vector<Scalar<M>, Eigen::Dynamic>;
+
   SubManifold() : SubManifold(::smooth::Default<M>(Dof<M> == Eigen::Dynamic ? 0 : Dof<M>)) {}
 
-  /// @param m Current value in the ambient manifold.
-  /// @param fixed_dims Tangent indices held fixed, in any order. Repeated indices count once.
-  explicit SubManifold(M m, Eigen::VectorXi fixed_dims = {}) : m_m(std::move(m)), m_fixed_dims(std::move(fixed_dims))
-  {
-    [[maybe_unused]] const auto in_range_pred = [&](auto x) { return x >= 0 && x < ::smooth::dof(m_m); };
-    assert(std::ranges::all_of(m_fixed_dims, in_range_pred));
-    if (m_fixed_dims.size() > 1) {
-      std::sort(m_fixed_dims.begin(), m_fixed_dims.end());
-      const auto end = std::unique(m_fixed_dims.begin(), m_fixed_dims.end());
-      if (end != m_fixed_dims.end()) { m_fixed_dims.conservativeResize(end - m_fixed_dims.begin()); }
-    }
-  }
+  /// @brief Start at the origin with zero reduced coordinates.
+  explicit SubManifold(M origin, Eigen::VectorXi fixed_dims = {})
+      : m_origin(std::move(origin), std::move(fixed_dims)), m_u(Coordinates::Zero(m_origin.dof()))
+  {}
 
-  /// @brief Current value in the ambient manifold.
-  const M & m() const { return m_m; }
+  /// @brief Evaluate the current ambient value at the stored coordinates.
+  M m() const { return m_origin.retract(m_u); }
 
-  /// @brief Access sorted, unique fixed dimensions
-  const Eigen::VectorXi & fixed_dims() const { return m_fixed_dims; }
+  /// @brief Fixed origin of the parameterization.
+  const M & m0() const { return m_origin.m(); }
 
-  /// @brief Degrees of freedom
-  Eigen::Index dof() const { return ::smooth::dof(m_m) - m_fixed_dims.size(); }
+  /// @brief Reduced coordinates in the tangent at the origin.
+  const Coordinates & coordinates() const { return m_u; }
 
-  /// @brief Right-plus
+  /// @brief Sorted, unique indices fixed at zero in the origin tangent.
+  const Eigen::VectorXi & fixed_dims() const { return m_origin.fixed_dims(); }
+
+  Eigen::Index dof() const { return m_u.size(); }
+
   template<typename Derived>
-  SubManifold<M> rplus(const Eigen::MatrixBase<Derived> & a) const
+  SubManifold rplus(const Eigen::MatrixBase<Derived> & a) const
   {
     assert(dof() == a.size());
-    // A statically smaller tangent always needs to be expanded.
-    if constexpr (Dof<M> == Eigen::Dynamic || Derived::SizeAtCompileTime == Eigen::Dynamic ||
-                  Derived::SizeAtCompileTime == Dof<M>) {
-      if (m_fixed_dims.size() == 0) { return SubManifold(*this, traits::man<M>::rplus(m_m, a)); }
-    }
-
-    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m));
-    for_each_free([&](Eigen::Index i, Eigen::Index j) { full(i) = a(j); });
-    return SubManifold(*this, traits::man<M>::rplus(m_m, full));
+    SubManifold result(*this);
+    result.m_u += a;
+    return result;
   }
 
-  /// @brief Right-minus
-  Eigen::Vector<typename traits::man<M>::Scalar, -1> rminus(const SubManifold<M> & other) const
+  /// @pre Both points have the same origin and fixed indices.
+  Coordinates rminus(const SubManifold & other) const
   {
     assert(dof() == other.dof());
-    assert(m_fixed_dims == other.fixed_dims());
-
-    if (m_fixed_dims.size() == 0) { return traits::man<M>::rminus(m_m, other.m()); }
-    const Tangent<M> full = traits::man<M>::rminus(m_m, other.m());
-
-    Eigen::Vector<typename traits::man<M>::Scalar, -1> ret(dof());
-    for_each_free([&](Eigen::Index i, Eigen::Index j) { ret(j) = full(i); });
-    return ret;
+    assert(fixed_dims() == other.fixed_dims());
+    assert(::smooth::rminus(m0(), other.m0()).isZero());
+    return m_u - other.m_u;
   }
 
 private:
-  M m_m{};
-  Eigen::VectorXi m_fixed_dims{};
-
-  // Map each free coordinate in the full tangent to its reduced index.
-  void for_each_free(auto visit) const
-  {
-    Eigen::Index fixed = 0;
-    const auto n       = ::smooth::dof(m_m);
-    for (Eigen::Index i = 0; i < n; ++i) {
-      if (fixed < m_fixed_dims.size() && m_fixed_dims(fixed) == i) {
-        ++fixed;
-      } else {
-        visit(i, i - fixed);
-      }
-    }
-  }
-
-  // An update keeps the already sorted constraints.
-  SubManifold(const SubManifold & from, M && value)
-      : m_m(std::move(value)), m_fixed_dims(from.m_fixed_dims)
-  {}
+  MaskedManifold<M> m_origin;
+  Coordinates m_u;
 };
 
 namespace traits {
 
-/// @brief Manifold specialization for SubManifold
 template<Manifold M>
 struct man<SubManifold<M>>
 {
@@ -111,7 +78,7 @@ struct man<SubManifold<M>>
   template<typename NewScalar>
   using CastT = SubManifold<typename man<M>::template CastT<NewScalar>>;
 
-  static constexpr int Dof = -1;
+  static constexpr int Dof = Eigen::Dynamic;
 
   static inline Eigen::Index dof(const PlainObject & m) { return m.dof(); }
 
@@ -120,7 +87,8 @@ struct man<SubManifold<M>>
   template<typename NewScalar>
   static inline CastT<NewScalar> cast(const PlainObject & m)
   {
-    return CastT<NewScalar>(man<M>::template cast<NewScalar>(m.m()), m.fixed_dims());
+    const CastT<NewScalar> origin(::smooth::cast<NewScalar>(m.m0()), m.fixed_dims());
+    return origin.rplus(m.coordinates().template cast<NewScalar>());
   }
 
   template<typename Derived>
