@@ -29,13 +29,14 @@ var searchData=
   ['constantvelocity_26',['ConstantVelocity',['../classSpline.html#a2e2f5eb1740224519dbda50d3b131b27',1,'Spline']]],
   ['constantvelocitygoal_27',['ConstantVelocityGoal',['../classSpline.html#ab45e5f24239f8f9bdd15e72b9584c8d1',1,'Spline']]],
   ['constraints_28',['Constraints',['../classC1Base.html#autotoc_md19',1,'Constraints'],['../classGalileiBase.html#autotoc_md23',1,'Constraints'],['../classSE2Base.html#autotoc_md28',1,'Constraints'],['../classSE3Base.html#autotoc_md32',1,'Constraints'],['../classSE__K__3Base.html#autotoc_md36',1,'Constraints'],['../classSO2Base.html#autotoc_md40',1,'Constraints'],['../classSO3Base.html#autotoc_md44',1,'Constraints']]],
-  ['create_5fmaps_29',['CREATE_MAPS',['../ros_8hpp.html#a97b106b852f66eb57d0a3fa1b7662063',1,'ros.hpp']]],
-  ['crop_30',['crop',['../classSpline.html#af76bfe22c14cd1179ccfd94ae493054a',1,'Spline']]],
-  ['cspline_5feval_5fgs_31',['cspline_eval_gs',['../cumulative__spline_8hpp.html#a8e5d01d40b95c680d804afe9cc275091',1,'cumulative_spline.hpp']]],
-  ['cspline_5feval_5fvs_32',['cspline_eval_vs',['../cumulative__spline_8hpp.html#a3b14f336261294c0ff0f7c3745113a80',1,'cumulative_spline.hpp']]],
-  ['csplineoutputs_33',['CSplineOutputs',['../structCSplineOutputs.html',1,'']]],
-  ['ctrl_5fpts_34',['ctrl_pts',['../classBSpline.html#a5f91c98dffd667ff68e63ce8b9aba2f5',1,'BSpline']]],
-  ['cubicspline_35',['CubicSpline',['../spline_8hpp.html#aa99d6f482040b7e4a3d1d28bdf350c24',1,'spline.hpp']]],
-  ['cumulative_5fspline_2ehpp_36',['cumulative_spline.hpp',['../cumulative__spline_8hpp.html',1,'']]],
-  ['curve_20evaluation_20and_20fitting_37',['Piecewise polynomial curve evaluation and fitting',['../index.html#autotoc_md14',1,'']]]
+  ['coordinates_29',['coordinates',['../classSubManifold.html#aa712d0b36e1f62fcb006632862c7e516',1,'SubManifold']]],
+  ['create_5fmaps_30',['CREATE_MAPS',['../ros_8hpp.html#a97b106b852f66eb57d0a3fa1b7662063',1,'ros.hpp']]],
+  ['crop_31',['crop',['../classSpline.html#af76bfe22c14cd1179ccfd94ae493054a',1,'Spline']]],
+  ['cspline_5feval_5fgs_32',['cspline_eval_gs',['../cumulative__spline_8hpp.html#a8e5d01d40b95c680d804afe9cc275091',1,'cumulative_spline.hpp']]],
+  ['cspline_5feval_5fvs_33',['cspline_eval_vs',['../cumulative__spline_8hpp.html#a3b14f336261294c0ff0f7c3745113a80',1,'cumulative_spline.hpp']]],
+  ['csplineoutputs_34',['CSplineOutputs',['../structCSplineOutputs.html',1,'']]],
+  ['ctrl_5fpts_35',['ctrl_pts',['../classBSpline.html#a5f91c98dffd667ff68e63ce8b9aba2f5',1,'BSpline']]],
+  ['cubicspline_36',['CubicSpline',['../spline_8hpp.html#aa99d6f482040b7e4a3d1d28bdf350c24',1,'spline.hpp']]],
+  ['cumulative_5fspline_2ehpp_37',['cumulative_spline.hpp',['../cumulative__spline_8hpp.html',1,'']]],
+  ['curve_20evaluation_20and_20fitting_38',['Piecewise polynomial curve evaluation and fitting',['../index.html#autotoc_md14',1,'']]]
 ];

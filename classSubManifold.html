@@ -80,6 +80,7 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classSubManifold-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">SubManifold&lt; M &gt; Class Template Reference</div></div>
@@ -91,18 +92,24 @@ $(function() {
 
 <p><code>#include &lt;<a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a9d74c39c7fd40381b99794e098a8cdd5" id="r_a9d74c39c7fd40381b99794e098a8cdd5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d74c39c7fd40381b99794e098a8cdd5">Coordinates</a> = Eigen::Vector&lt;<a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt;M&gt;, Eigen::Dynamic&gt;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a448fbb812d1c807a3503698461add1ff" id="r_a448fbb812d1c807a3503698461add1ff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a448fbb812d1c807a3503698461add1ff">SubManifold</a> ()</td></tr>
 <tr class="memdesc:a448fbb812d1c807a3503698461add1ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct with full tangent space.  <br /></td></tr>
-<tr class="memitem:acd9e0b7e3a6ab7325eb94e8bdfa79834" id="r_acd9e0b7e3a6ab7325eb94e8bdfa79834"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd9e0b7e3a6ab7325eb94e8bdfa79834">SubManifold</a> (const M &amp;<a class="el" href="#a81898852bf125a3a9fe70f39183501f4">m0</a>, const M &amp;<a class="el" href="#a0f838eb5d3242869a7236108514f4129">m</a>, Eigen::Ref&lt; const Eigen::VectorXi &gt; <a class="el" href="#a9178c488e50715dc621834d60209d3ca">fixed_dims</a>=Eigen::VectorXi::Zero(0))</td></tr>
-<tr class="memdesc:acd9e0b7e3a6ab7325eb94e8bdfa79834"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a sub-manifold of M defined as [ x \in M : x = x0 \oplus \sum_k \alpha_k e_{i_k}, \alpha_k \in R ] where the indices i_k run over the free tangent dimensions.  <br /></td></tr>
-<tr class="memitem:a7c194e6ad0b8ff3e84e403be7414610d" id="r_a7c194e6ad0b8ff3e84e403be7414610d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c194e6ad0b8ff3e84e403be7414610d">SubManifold</a> (const M &amp;<a class="el" href="#a81898852bf125a3a9fe70f39183501f4">m0</a>, Eigen::Ref&lt; const Eigen::VectorXi &gt; <a class="el" href="#a9178c488e50715dc621834d60209d3ca">fixed_dims</a>)</td></tr>
-<tr class="memdesc:a7c194e6ad0b8ff3e84e403be7414610d"><td class="mdescLeft">&#160;</td><td class="mdescRight">As above, but with m = m0.  <br /></td></tr>
-<tr class="memitem:a0f838eb5d3242869a7236108514f4129" id="r_a0f838eb5d3242869a7236108514f4129"><td class="memItemLeft" align="right" valign="top">const M &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f838eb5d3242869a7236108514f4129">m</a> () const</td></tr>
-<tr class="memdesc:a0f838eb5d3242869a7236108514f4129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access value in embedded space.  <br /></td></tr>
+<tr class="memitem:a945412e53abb001f5f1410b0f1ac97b5" id="r_a945412e53abb001f5f1410b0f1ac97b5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a945412e53abb001f5f1410b0f1ac97b5">SubManifold</a> (M <a class="el" href="#a81898852bf125a3a9fe70f39183501f4">m0</a>, Eigen::VectorXi <a class="el" href="#a9178c488e50715dc621834d60209d3ca">fixed_dims</a>={})</td></tr>
+<tr class="memdesc:a945412e53abb001f5f1410b0f1ac97b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a sub-manifold of M defined as [ x \in M : x = x0 \oplus \sum_k \alpha_k e_{i_k}, \alpha_k \in R ] where the indices i_k run over the free tangent dimensions.  <br /></td></tr>
+<tr class="memitem:a4fcd1539835da7115aa33e29a0c592ef" id="r_a4fcd1539835da7115aa33e29a0c592ef"><td class="memItemLeft" align="right" valign="top">M&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fcd1539835da7115aa33e29a0c592ef">m</a> () const</td></tr>
+<tr class="memdesc:a4fcd1539835da7115aa33e29a0c592ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access value in embedded space.  <br /></td></tr>
+<tr class="memitem:a629db5169cc6c076a5b98a90874f0261" id="r_a629db5169cc6c076a5b98a90874f0261"><td class="memItemLeft" align="right" valign="top">Eigen::Matrix&lt; <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; M &gt;, Dof&lt; M &gt;, Eigen::Dynamic &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a629db5169cc6c076a5b98a90874f0261">dr_m</a> () const</td></tr>
+<tr class="memdesc:a629db5169cc6c076a5b98a90874f0261"><td class="mdescLeft">&#160;</td><td class="mdescRight">Right Jacobian of <a class="el" href="#a4fcd1539835da7115aa33e29a0c592ef" title="Access value in embedded space.">m()</a> with respect to u, the free columns of dr_exp(Pu).  <br /></td></tr>
 <tr class="memitem:a81898852bf125a3a9fe70f39183501f4" id="r_a81898852bf125a3a9fe70f39183501f4"><td class="memItemLeft" align="right" valign="top">const M &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81898852bf125a3a9fe70f39183501f4">m0</a> () const</td></tr>
 <tr class="memdesc:a81898852bf125a3a9fe70f39183501f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access origin in embedded space.  <br /></td></tr>
+<tr class="memitem:aa712d0b36e1f62fcb006632862c7e516" id="r_aa712d0b36e1f62fcb006632862c7e516"><td class="memItemLeft" align="right" valign="top">const Coordinates &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa712d0b36e1f62fcb006632862c7e516">coordinates</a> () const</td></tr>
+<tr class="memdesc:aa712d0b36e1f62fcb006632862c7e516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access free coordinates in the tangent space at m0.  <br /></td></tr>
 <tr class="memitem:a9178c488e50715dc621834d60209d3ca" id="r_a9178c488e50715dc621834d60209d3ca"><td class="memItemLeft" align="right" valign="top">const Eigen::VectorXi &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9178c488e50715dc621834d60209d3ca">fixed_dims</a> () const</td></tr>
 <tr class="memdesc:a9178c488e50715dc621834d60209d3ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access sorted, unique fixed dimensions.  <br /></td></tr>
 <tr class="memitem:a552f416d5da88e1a4340db7305a86c30" id="r_a552f416d5da88e1a4340db7305a86c30"><td class="memItemLeft" align="right" valign="top">Eigen::Index&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a552f416d5da88e1a4340db7305a86c30">dof</a> () const</td></tr>
@@ -110,17 +117,36 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1b6549b0e523c89560e0344ab3619291" id="r_a1b6549b0e523c89560e0344ab3619291"><td class="memTemplParams" colspan="2">template&lt;typename Derived&gt; </td></tr>
 <tr class="memitem:a1b6549b0e523c89560e0344ab3619291 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b6549b0e523c89560e0344ab3619291">rplus</a> (const Eigen::MatrixBase&lt; Derived &gt; &amp;a) const</td></tr>
 <tr class="memdesc:a1b6549b0e523c89560e0344ab3619291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Right-plus.  <br /></td></tr>
-<tr class="memitem:a9a4ecfe54c3241f144bad426a56f868d" id="r_a9a4ecfe54c3241f144bad426a56f868d"><td class="memItemLeft" align="right" valign="top">Eigen::Vector&lt; typename <a class="el" href="structtraits_1_1man.html">traits::man</a>&lt; M &gt;<a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">::Scalar</a>, -1 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a4ecfe54c3241f144bad426a56f868d">rminus</a> (const <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt; &amp;other) const</td></tr>
-<tr class="memdesc:a9a4ecfe54c3241f144bad426a56f868d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Right-minus.  <br /></td></tr>
+<tr class="memitem:acbceb78de65cddf0297be92de1a13983" id="r_acbceb78de65cddf0297be92de1a13983"><td class="memItemLeft" align="right" valign="top">Coordinates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbceb78de65cddf0297be92de1a13983">rminus</a> (const <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt; &amp;other) const</td></tr>
+<tr class="memdesc:acbceb78de65cddf0297be92de1a13983"><td class="mdescLeft">&#160;</td><td class="mdescRight">Right-minus.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt;<br />
 class SubManifold&lt; M &gt;</div><p>A Submanifold is a subspace of a manifold defined by an origin m0 and a tangent subspace. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00016">16</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00017">17</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a9d74c39c7fd40381b99794e098a8cdd5" name="a9d74c39c7fd40381b99794e098a8cdd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d74c39c7fd40381b99794e098a8cdd5">&#9670;&#160;</a></span>Coordinates</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::Coordinates = Eigen::Vector&lt;<a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt;M&gt;, Eigen::Dynamic&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00020">20</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a448fbb812d1c807a3503698461add1ff" name="a448fbb812d1c807a3503698461add1ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a448fbb812d1c807a3503698461add1ff">&#9670;&#160;</a></span>SubManifold() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a448fbb812d1c807a3503698461add1ff">&#9670;&#160;</a></span>SubManifold() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -146,12 +172,12 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 
 <p>Construct with full tangent space. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00022">22</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00025">25</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
-<a id="acd9e0b7e3a6ab7325eb94e8bdfa79834" name="acd9e0b7e3a6ab7325eb94e8bdfa79834"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd9e0b7e3a6ab7325eb94e8bdfa79834">&#9670;&#160;</a></span>SubManifold() <span class="overload">[2/3]</span></h2>
+<a id="a945412e53abb001f5f1410b0f1ac97b5" name="a945412e53abb001f5f1410b0f1ac97b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a945412e53abb001f5f1410b0f1ac97b5">&#9670;&#160;</a></span>SubManifold() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -164,22 +190,17 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::SubManifold </td>
           <td>(</td>
-          <td class="paramtype">const M &amp;</td>          <td class="paramname"><span class="paramname"><em>m0</em></span>, </td>
+          <td class="paramtype">M</td>          <td class="paramname"><span class="paramname"><em>m0</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const M &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Eigen::Ref&lt; const Eigen::VectorXi &gt;</td>          <td class="paramname"><span class="paramname"><em>fixed_dims</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Eigen::VectorXi::Zero(0)</span>&#160;)</td>
+          <td class="paramtype">Eigen::VectorXi</td>          <td class="paramname"><span class="paramname"><em>fixed_dims</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -188,19 +209,20 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">m0</td><td>reference point </td></tr>
-    <tr><td class="paramname">m</td><td>current value </td></tr>
     <tr><td class="paramname">fixed_dims</td><td>tangent indices held fixed, in any order. Repeated indices count once.</td></tr>
   </table>
   </dd>
 </dl>
+<p>Coordinates start at zero. Right-plus and right-minus act on the free coordinates at m0. Use M directly for ordinary unconstrained updates.</p>
 <dl class="section note"><dt>Note</dt><dd>Binary operations require that both instances have identical reference points and fixed dimensions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00038">38</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00043">43</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a7c194e6ad0b8ff3e84e403be7414610d" name="a7c194e6ad0b8ff3e84e403be7414610d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c194e6ad0b8ff3e84e403be7414610d">&#9670;&#160;</a></span>SubManifold() <span class="overload">[3/3]</span></h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aa712d0b36e1f62fcb006632862c7e516" name="aa712d0b36e1f62fcb006632862c7e516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa712d0b36e1f62fcb006632862c7e516">&#9670;&#160;</a></span>coordinates()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -211,14 +233,10 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::SubManifold </td>
+          <td class="memname">const Coordinates &amp; <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::coordinates </td>
           <td>(</td>
-          <td class="paramtype">const M &amp;</td>          <td class="paramname"><span class="paramname"><em>m0</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Eigen::Ref&lt; const Eigen::VectorXi &gt;</td>          <td class="paramname"><span class="paramname"><em>fixed_dims</em></span>&#160;)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -228,13 +246,12 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>As above, but with m = m0. </p>
+<p>Access free coordinates in the tangent space at m0. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00053">53</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00085">85</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a552f416d5da88e1a4340db7305a86c30" name="a552f416d5da88e1a4340db7305a86c30"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a552f416d5da88e1a4340db7305a86c30">&#9670;&#160;</a></span>dof()</h2>
 
@@ -262,7 +279,38 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 
 <p>Degrees of freedom. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00065">65</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00091">91</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a629db5169cc6c076a5b98a90874f0261" name="a629db5169cc6c076a5b98a90874f0261"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a629db5169cc6c076a5b98a90874f0261">&#9670;&#160;</a></span>dr_m()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Matrix&lt; <a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">Scalar</a>&lt; M &gt;, Dof&lt; M &gt;, Eigen::Dynamic &gt; <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::dr_m </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Right Jacobian of <a class="el" href="#a4fcd1539835da7115aa33e29a0c592ef" title="Access value in embedded space.">m()</a> with respect to u, the free columns of dr_exp(Pu). </p>
+
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00064">64</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
@@ -293,12 +341,12 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 
 <p>Access sorted, unique fixed dimensions. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00062">62</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00088">88</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a0f838eb5d3242869a7236108514f4129" name="a0f838eb5d3242869a7236108514f4129"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f838eb5d3242869a7236108514f4129">&#9670;&#160;</a></span>m()</h2>
+<a id="a4fcd1539835da7115aa33e29a0c592ef" name="a4fcd1539835da7115aa33e29a0c592ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fcd1539835da7115aa33e29a0c592ef">&#9670;&#160;</a></span>m()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -309,7 +357,7 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const M &amp; <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::m </td>
+          <td class="memname">M <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::m </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -355,12 +403,12 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 
 <p>Access origin in embedded space. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00059">59</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00082">82</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a9a4ecfe54c3241f144bad426a56f868d" name="a9a4ecfe54c3241f144bad426a56f868d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a4ecfe54c3241f144bad426a56f868d">&#9670;&#160;</a></span>rminus()</h2>
+<a id="acbceb78de65cddf0297be92de1a13983" name="acbceb78de65cddf0297be92de1a13983"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbceb78de65cddf0297be92de1a13983">&#9670;&#160;</a></span>rminus()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -371,7 +419,7 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Eigen::Vector&lt; typename <a class="el" href="structtraits_1_1man.html">traits::man</a>&lt; M &gt;<a class="el" href="manifold_8hpp.html#a2b36cb81d1a22497327a0f3864ca89d8">::Scalar</a>, -1 &gt; <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::rminus </td>
+          <td class="memname">Coordinates <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt;::rminus </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classSubManifold.html">SubManifold</a>&lt; M &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td> const</td>
@@ -386,7 +434,7 @@ template&lt;<a class="el" href="conceptManifold.html">Manifold</a> M&gt; </div>
 
 <p>Right-minus. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00084">84</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00105">105</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>
@@ -419,7 +467,7 @@ template&lt;typename Derived&gt; </div>
 
 <p>Right-plus. </p>
 
-<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00069">69</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="submanifold_8hpp_source.html#l00095">95</a> of file <a class="el" href="submanifold_8hpp_source.html">submanifold.hpp</a>.</p>
 
 </div>
 </div>

@@ -10,8 +10,9 @@ var searchData=
   ['concat_5flocal_7',['concat_local',['../classSpline.html#a0d723da006e1dea1bb722a2b07bc1daf',1,'Spline']]],
   ['constantvelocity_8',['ConstantVelocity',['../classSpline.html#a2e2f5eb1740224519dbda50d3b131b27',1,'Spline']]],
   ['constantvelocitygoal_9',['ConstantVelocityGoal',['../classSpline.html#ab45e5f24239f8f9bdd15e72b9584c8d1',1,'Spline']]],
-  ['crop_10',['crop',['../classSpline.html#af76bfe22c14cd1179ccfd94ae493054a',1,'Spline']]],
-  ['cspline_5feval_5fgs_11',['cspline_eval_gs',['../cumulative__spline_8hpp.html#a8e5d01d40b95c680d804afe9cc275091',1,'cumulative_spline.hpp']]],
-  ['cspline_5feval_5fvs_12',['cspline_eval_vs',['../cumulative__spline_8hpp.html#a3b14f336261294c0ff0f7c3745113a80',1,'cumulative_spline.hpp']]],
-  ['ctrl_5fpts_13',['ctrl_pts',['../classBSpline.html#a5f91c98dffd667ff68e63ce8b9aba2f5',1,'BSpline']]]
+  ['coordinates_10',['coordinates',['../classSubManifold.html#aa712d0b36e1f62fcb006632862c7e516',1,'SubManifold']]],
+  ['crop_11',['crop',['../classSpline.html#af76bfe22c14cd1179ccfd94ae493054a',1,'Spline']]],
+  ['cspline_5feval_5fgs_12',['cspline_eval_gs',['../cumulative__spline_8hpp.html#a8e5d01d40b95c680d804afe9cc275091',1,'cumulative_spline.hpp']]],
+  ['cspline_5feval_5fvs_13',['cspline_eval_vs',['../cumulative__spline_8hpp.html#a3b14f336261294c0ff0f7c3745113a80',1,'cumulative_spline.hpp']]],
+  ['ctrl_5fpts_14',['ctrl_pts',['../classBSpline.html#a5f91c98dffd667ff68e63ce8b9aba2f5',1,'BSpline']]]
 ];

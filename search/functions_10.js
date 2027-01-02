@@ -8,7 +8,7 @@ var searchData=
   ['random_5',['Random',['../classLieGroupBase.html#a580d2588366bf49517dd3da30fad34c0',1,'LieGroupBase::Random()'],['../lie__group_8hpp.html#a8e530984b5426809cb0981f64e7ed42c',1,'Random(Eigen::Index dof):&#160;lie_group.hpp'],['../lie__group_8hpp.html#a220fc16c8a9a2b3914dcf3d8140d960e',1,'Random():&#160;lie_group.hpp']]],
   ['reparameterize_5fspline_6',['reparameterize_spline',['../reparameterize_8hpp.html#a1bb1fa4423e168a51c3bd61b15ad4fb7',1,'reparameterize.hpp']]],
   ['reserve_7',['reserve',['../classSpline.html#a155ade8f44c48e599facb7d9b151b6bc',1,'Spline']]],
-  ['rminus_8',['rminus',['../classAnyManifold.html#a1374988efe5b77c9848df974825e5b79',1,'AnyManifold::rminus()'],['../classSubManifold.html#a9a4ecfe54c3241f144bad426a56f868d',1,'SubManifold::rminus()'],['../manifold_8hpp.html#a39df343dd5b6751d175c5f73a1e87ede',1,'rminus():&#160;manifold.hpp']]],
+  ['rminus_8',['rminus',['../classAnyManifold.html#a1374988efe5b77c9848df974825e5b79',1,'AnyManifold::rminus()'],['../classSubManifold.html#acbceb78de65cddf0297be92de1a13983',1,'SubManifold::rminus()'],['../manifold_8hpp.html#a39df343dd5b6751d175c5f73a1e87ede',1,'rminus():&#160;manifold.hpp']]],
   ['rot_5fx_9',['rot_x',['../classSO3.html#a3c4e426ea815799d39a86d8c3ba2d478',1,'SO3']]],
   ['rot_5fy_10',['rot_y',['../classSO3.html#ac3880997b7a4964495b022c93fc75672',1,'SO3']]],
   ['rot_5fz_11',['rot_z',['../classSO3.html#a012bfb59fd4da93b6c9553183c48ec72',1,'SO3']]],

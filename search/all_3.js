@@ -36,10 +36,11 @@ var searchData=
   ['dr_5fexp_5fsparse_33',['dr_exp_sparse',['../lie__sparse_8hpp.html#a0cb8ba347a26614cd2e79fd25a643158',1,'lie_sparse.hpp']]],
   ['dr_5fexpinv_34',['dr_expinv',['../classLieGroupBase.html#af0ca48b99e7cd4e2492225936f2496de',1,'LieGroupBase::dr_expinv()'],['../lie__group_8hpp.html#aff2ad8a33fdfa9cdb6e1215d5a8cc9e5',1,'dr_expinv(Arg &amp;&amp;a):&#160;lie_group.hpp']]],
   ['dr_5fexpinv_5fsparse_35',['dr_expinv_sparse',['../lie__sparse_8hpp.html#a634708a848dfbe770a5639e2bc47520f',1,'lie_sparse.hpp']]],
-  ['dr_5frminus_36',['dr_rminus',['../derivatives_8hpp.html#a6e1d85c25be82aa2bba6b4274e0e777d',1,'derivatives.hpp']]],
-  ['dr_5frminus_5fsquarednorm_37',['dr_rminus_squarednorm',['../derivatives_8hpp.html#ace83fea30e14046b0e65068e99bc26b4',1,'derivatives.hpp']]],
-  ['dt_38',['dt',['../classBSpline.html#aee10387255e53ef6d53642514d160ae9',1,'BSpline']]],
-  ['dubins_2ehpp_39',['dubins.hpp',['../dubins_8hpp.html',1,'']]],
-  ['dubins_5fcurve_40',['dubins_curve',['../dubins_8hpp.html#ad8a5f9620ba7713eeab305102b91fdba',1,'dubins.hpp']]],
-  ['dvel_41',['dvel',['../structCSplineOutputs.html#a7f053d0925044f47234127b71119ff8e',1,'CSplineOutputs']]]
+  ['dr_5fm_36',['dr_m',['../classSubManifold.html#a629db5169cc6c076a5b98a90874f0261',1,'SubManifold']]],
+  ['dr_5frminus_37',['dr_rminus',['../derivatives_8hpp.html#a6e1d85c25be82aa2bba6b4274e0e777d',1,'derivatives.hpp']]],
+  ['dr_5frminus_5fsquarednorm_38',['dr_rminus_squarednorm',['../derivatives_8hpp.html#ace83fea30e14046b0e65068e99bc26b4',1,'derivatives.hpp']]],
+  ['dt_39',['dt',['../classBSpline.html#aee10387255e53ef6d53642514d160ae9',1,'BSpline']]],
+  ['dubins_2ehpp_40',['dubins.hpp',['../dubins_8hpp.html',1,'']]],
+  ['dubins_5fcurve_41',['dubins_curve',['../dubins_8hpp.html#ad8a5f9620ba7713eeab305102b91fdba',1,'dubins.hpp']]],
+  ['dvel_42',['dvel',['../structCSplineOutputs.html#a7f053d0925044f47234127b71119ff8e',1,'CSplineOutputs']]]
 ];
