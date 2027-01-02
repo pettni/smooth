@@ -39,14 +39,6 @@ The following common Lie groups are implemented:
 
 # Getting started
 
-## CMake presets
-
-With CMake 3.25 or newer, Ninja and the test dependencies installed, run
-`cmake --preset default`, then `cmake --build --preset debug` and
-`ctest --preset debug`. Use `release` for an optimized build.
-`cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
-coverage and sanitizers in Debug.
-
 ## Download and Build
 
 Clone the repository and install it
@@ -68,6 +60,9 @@ workspace with a compiler that supports C++20. Example with colcon:
 ```bash
 colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-10
 ```
+
+To run the Debug and Release tests from the repository root, use
+`cmake --workflow --preset ci` with CMake 3.25+, Ninja and the test dependencies.
 
 ## Use with cmake
 
@@ -159,10 +154,10 @@ Both `Manifold` and `LieGroup` are defined via external type traits (`traits::ma
 Available for `Manifold` types, see diff.hpp.
 
 Supported techniques (see smooth::diff::Type):
-* Analytic derivatives via `value_and_jacobian`
+* Analytic derivatives via [`value_and_jacobian`](https://github.com/pettni/smooth/blob/master/tests/test_diff_analytic.cpp), which returns the value and right Jacobian together
 * Numerical derivatives
-* Automatic differentiation using [`autodiff`](https://autodiff.github.io) (must #include <smooth/compat/autodiff.hpp>)
-* Automatic differentiation using [Ceres 2.x](http://ceres-solver.org/) (must #include <smooth/compat/ceres.hpp>)
+* Automatic differentiation using [`autodiff`](https://autodiff.github.io) with `#include <smooth/compat/autodiff.hpp>`
+* Automatic differentiation using [Ceres 2.x](http://ceres-solver.org/) with `#include <smooth/compat/ceres.hpp>`
 
 Compute the right derivatives of $\log(g_1 \circ g_2)$ with respect to $g_1$ and $g_2$.
 
@@ -189,30 +184,6 @@ auto [fval, J] = smooth::diff::dr<1>(f, smooth::wrt(g1, g2));
 // Now J == [J1, J2]
 ```
 
-#### Analytic derivatives
-
-Implement `value_and_jacobian` with the same arguments as `operator()`.
-Return the value and its right Jacobian together so both can share intermediate results.
-For second derivatives, also provide `hessian`. The optimizer uses `operator()` alone for trial steps.
-
-```cpp
-struct Square
-{
-  double operator()(double x) const { return x * x; }
-
-  auto value_and_jacobian(double x) const
-  {
-    return std::make_tuple(x * x, Eigen::Matrix<double, 1, 1>(2 * x));
-  }
-};
-```
-
-To migrate an existing `jacobian` method, rename it to `value_and_jacobian` and
-return `std::make_tuple((*this)(x), J)` or compute both results in one pass.
-An objective with only the old method fails to compile with `Type::Analytic`.
-`Type::Default` falls back to the configured automatic differentiation backend
-or to numerical derivatives.
-
 ### Non-linear least squares optimization
 
 Available for `Manifold` types, see optim.hpp.
@@ -224,11 +195,7 @@ to e.g. Ceres which uses derivatives w.r.t. the parameterization.
 A sparse solver is implemented, but it is currently only available when analytical
 derivatives are provided.
 
-With $g_2$ fixed, solve
-
-$$
-\underset{g_1}{\operatorname{argmin}} \lVert \log(g_1 \circ g_2) \rVert^2.
-$$
+With $g_2$ fixed, minimize $\lVert \log(g_1 \circ g_2) \rVert^2$ over $g_1$.
 
 ```cpp
 #include <smooth/optim.hpp>
@@ -248,85 +215,9 @@ smooth::minimize(f, smooth::wrt(g1));
 // Now g1 == g2.inverse()
 ```
 
-The default `smooth::MinimizeOptions` uses `CeresStrategy`. To choose another
-trust-region strategy, pass it by value in the options.
-
-```cpp
-const smooth::MinimizeOptionsFor<smooth::DisneyStrategy> opts{.max_iter = 50};
-smooth::minimize(f, smooth::wrt(g1), opts);
-```
-
-Each solve copies `opts.strat` once and updates that copy across trials.
-A custom strategy owns its state and provides `double get_delta() const` and
-`bool step_and_update(double rho)`. The latter updates the radius and returns
-whether to accept the step. Configure its initial state with
-`smooth::MinimizeOptionsFor<MyStrategy> opts{.strat = initial_strategy}`.
-
-#### Block-structured least squares
-
-Use `on` to select arguments by zero-based position in `wrt`. Each block
-receives its arguments in the listed order and can share variables with
-other blocks.
-
-```cpp
-#include <smooth/optim.hpp>
-
-auto prior = [](double a) { return a - 1.; };
-auto relative = [](double a, double b) { return b - a - 2.; };
-auto problem = smooth::residual_blocks(smooth::on<0>(prior), smooth::on<0, 1>(relative));
-
-double a = 0., b = 0.;
-smooth::minimize(problem, smooth::wrt(a, b));
-// a = 1, b = 3
-```
-
-`residual_blocks` stores the functors by value. Return a scalar or an Eigen
-column vector. Use the supplied arguments for the variables being optimized
-so trial evaluations use the candidate state. Each block selects its own
-default differentiation method. To use forward differences for every block,
-call `smooth::minimize<smooth::diff::Type::Numerical>(problem, smooth::wrt(a, b))`.
-
-To supply local Jacobians directly, keep `operator()` for trial evaluations
-and implement `linearize` for the accepted state.
-
-```cpp
-#include <array>
-#include <smooth/optim.hpp>
-
-struct Problem
-{
-  Eigen::Vector2d operator()(double a, double b) const
-  {
-    return {a - 1., b - a - 2.};
-  }
-
-  void linearize(smooth::BlockAccumulator & out, double a, double b) const
-  {
-    const auto r = (*this)(a, b);
-    out.add_row(r[0], std::array{1.}, std::array<Eigen::Index, 1>{0});
-    out.add_row(r[1], std::array{-1., 1.}, std::array<Eigen::Index, 2>{0, 1});
-  }
-};
-
-Problem problem;
-double a = 0., b = 0.;
-smooth::minimize(smooth::block_objective(problem), smooth::wrt(a, b));
-// a = 1, b = 3
-```
-
-Columns index the concatenated **tangent** coordinates in `wrt` order.
-Emit complete rows in the same order and with the same weighting as
-`operator()`. Splitting a row across calls would lose cross terms.
-For a group of rows, use `out.add(r, J, columns)` with a double-precision
-residual column and its local right Jacobian. You can obtain both from
-`smooth::diff::dr<1>` on the relevant arguments. Omit `columns` when
-`J` already spans the full tangent in order. The accumulator consumes
-the inputs immediately, so local buffers can be reused.
-
-This opt-in path stores the residuals and a dense normal matrix. It is
-intended for many measurements and a modest number of active coordinates.
-Keep the regular sparse Jacobian path for large sparse systems. The
-`block_objective` adapter borrows the objective for the duration of the solve.
+For problems with shared variables, see the examples of
+[residual blocks](https://github.com/pettni/smooth/blob/master/tests/test_residual_blocks.cpp)
+and [local Jacobians](https://github.com/pettni/smooth/blob/master/tests/test_optim_block.cpp).
 
 ### Piecewise polynomial curve evaluation and fitting
 
