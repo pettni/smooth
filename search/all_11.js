@@ -6,7 +6,7 @@ var searchData=
   ['r3_5fp_3',['r3_p',['../classGalileiBase.html#a3830836cdf0f3490e36fc1e89a3dcf6e',1,'GalileiBase::r3_p()'],['../classGalileiBase.html#a831a60669cde849e96299d91f7470889',1,'GalileiBase::r3_p() const']]],
   ['r3_5fv_4',['r3_v',['../classGalileiBase.html#a0b3e7d96ecbf19de83b0b250ace06198',1,'GalileiBase::r3_v()'],['../classGalileiBase.html#a387a371eb7006a7614907e29720ec39a',1,'GalileiBase::r3_v() const']]],
   ['random_5',['Random',['../classLieGroupBase.html#a580d2588366bf49517dd3da30fad34c0',1,'LieGroupBase::Random()'],['../lie__group_8hpp.html#a8e530984b5426809cb0981f64e7ed42c',1,'Random(Eigen::Index dof):&#160;lie_group.hpp'],['../lie__group_8hpp.html#a220fc16c8a9a2b3914dcf3d8140d960e',1,'Random():&#160;lie_group.hpp']]],
-  ['related_20projects_6',['Related Projects',['../index.html#autotoc_md17',1,'']]],
+  ['related_20projects_6',['Related Projects',['../index.html#autotoc_md14',1,'']]],
   ['reparameterize_2ehpp_7',['reparameterize.hpp',['../reparameterize_8hpp.html',1,'']]],
   ['reparameterize_5fspline_8',['reparameterize_spline',['../reparameterize_8hpp.html#a1bb1fa4423e168a51c3bd61b15ad4fb7',1,'reparameterize.hpp']]],
   ['repsize_9',['RepSize',['../classLieGroupBase.html#ac4440551e574d0b039179baf4fd14b60',1,'LieGroupBase']]],

@@ -113,9 +113,6 @@ $(function() {
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Getting started</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-CMake presets</h2>
-<p>With CMake 3.25 or newer, Ninja and the test dependencies installed, run <span class="tt">cmake --preset default</span>, then <span class="tt">cmake --build --preset debug</span> and <span class="tt">ctest --preset debug</span>. Use <span class="tt">release</span> for an optimized build. <span class="tt">cmake --workflow --preset ci</span> runs both configurations. CI requires autodiff 1.x and enables coverage and sanitizers in Debug.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Download and Build</h2>
 <p>Clone the repository and install it </p><div class="fragment"><div class="line">git clone https://github.com/pettni/smooth.git</div>
 <div class="line">cd smooth</div>
@@ -127,18 +124,19 @@ Download and Build</h2>
 <div class="line">make -j8</div>
 <div class="line">sudo make install</div>
 </div><!-- fragment --><p>Alternatively, if using ROS or ROS2 just clone <span class="tt">smooth</span> into a catkin/<a href="https://colcon.readthedocs.io/en/released/">colcon</a> workspace source folder and build the workspace with a compiler that supports C++20. Example with colcon: </p><div class="fragment"><div class="line">colcon build --cmake-args -DCMAKE_CXX_COMPILER=/usr/bin/g++-10</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><p>To run the Debug and Release tests from the repository root, use <span class="tt">cmake --workflow --preset ci</span> with CMake 3.25+, Ninja and the test dependencies.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Use with cmake</h2>
 <p>To utilize <span class="tt">smooth</span> in your own project, include something along these lines in your <span class="tt">CMakeLists.txt</span> </p><div class="fragment"><div class="line">find_package(smooth)</div>
 <div class="line"> </div>
 <div class="line">add_executable(my_executable main.cpp)</div>
 <div class="line">target_link_libraries(my_executable smooth::smooth)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Explore the API</h2>
 <p>Check out the <a href="https://pettni.github.io/smooth/">Documentation</a> and the <a href="https://github.com/pettni/smooth/tree/master/examples"><span class="tt">examples</span></a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Using the library</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Algebraic Manipulations</h2>
 <div class="fragment"><div class="line"><span class="comment">// Also works with other types: SO2d, SE2d, SE3d, Bundle&lt;SO3d, T3d&gt; etc...</span></div>
 <div class="line"> </div>
@@ -188,7 +186,7 @@ Algebraic Manipulations</h2>
 <div class="ttc" id="aclassLieGroupBase_html_adacfb37d54038f70b4bec76d7f1ff709"><div class="ttname"><a href="classLieGroupBase.html#adacfb37d54038f70b4bec76d7f1ff709">LieGroupBase&lt; _Derived &gt;::dl_exp</a></div><div class="ttdeci">static TangentMap dl_exp(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00401">lie_group_base.hpp:401</a></div></div>
 <div class="ttc" id="aclassLieGroupBase_html_af0ca48b99e7cd4e2492225936f2496de"><div class="ttname"><a href="classLieGroupBase.html#af0ca48b99e7cd4e2492225936f2496de">LieGroupBase&lt; _Derived &gt;::dr_expinv</a></div><div class="ttdeci">static TangentMap dr_expinv(const Eigen::MatrixBase&lt; TangentDerived &gt; &amp;a) noexcept</div><div class="ttdef"><b>Definition</b> <a href="lie__group__base_8hpp_source.html#l00384">lie_group_base.hpp:384</a></div></div>
 <div class="ttc" id="amanifold_8hpp_html_aeec0bbc7d659e1033f4e63803576a83e"><div class="ttname"><a href="manifold_8hpp.html#aeec0bbc7d659e1033f4e63803576a83e">Tangent</a></div><div class="ttdeci">Eigen::Vector&lt; Scalar&lt; M &gt;, Dof&lt; M &gt; &gt; Tangent</div><div class="ttdoc">Tangent as a Dof-length vector.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00106">manifold.hpp:106</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Concepts and Types</h2>
 <p>These <a href="https://en.cppreference.com/w/cpp/concepts">C++20 concepts</a> are implemented in <span class="tt">concepts.hpp</span>.</p>
 <ul>
@@ -213,16 +211,16 @@ Concepts and Types</h2>
 </li>
 </ul>
 <p>Both <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> and <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> are defined via external type traits (<span class="tt"><a class="el" href="structtraits_1_1man.html" title="Trait class for making a class a Manifold instance via specialization.">traits::man</a></span> and <span class="tt"><a class="el" href="structtraits_1_1lie.html" title="Trait class for making a class a LieGroup instance via specialization.">traits::lie</a></span>) that can be specialized in order to define <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> or <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> interfaces for third-party types.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Algorithms</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Tangent space differentiation</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> types, see <a class="el" href="diff_8hpp.html" title="Differentiation on Manifolds.">diff.hpp</a>.</p>
 <p>Supported techniques (see smooth::diff::Type):</p><ul>
-<li>Analytic derivatives via <span class="tt">value_and_jacobian</span></li>
+<li>Analytic derivatives via <a href="https://github.com/pettni/smooth/blob/master/tests/test_diff_analytic.cpp"><span class="tt">value_and_jacobian</span></a>, which returns the value and right Jacobian together</li>
 <li>Numerical derivatives</li>
-<li>Automatic differentiation using <a href="https://autodiff.github.io"><span class="tt">autodiff</span></a> (must #include &lt;<a class="el" href="autodiff_8hpp.html" title="autodiff compatability header.">smooth/compat/autodiff.hpp</a>&gt;)</li>
-<li>Automatic differentiation using <a href="http://ceres-solver.org/">Ceres 2.x</a> (must #include &lt;<a class="el" href="ceres_8hpp.html" title="ceres compatability header.">smooth/compat/ceres.hpp</a>&gt;)</li>
+<li>Automatic differentiation using <a href="https://autodiff.github.io"><span class="tt">autodiff</span></a> with <span class="tt">#include &lt;<a class="el" href="autodiff_8hpp.html" title="autodiff compatability header.">smooth/compat/autodiff.hpp</a>&gt;</span></li>
+<li>Automatic differentiation using <a href="http://ceres-solver.org/">Ceres 2.x</a> with <span class="tt">#include &lt;<a class="el" href="ceres_8hpp.html" title="ceres compatability header.">smooth/compat/ceres.hpp</a>&gt;</span></li>
 </ul>
 <p>Compute the right derivatives of \(\log(g_1 \circ g_2)\) with respect to \(g_1\) and \(g_2\).</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="diff_8hpp.html">smooth/diff.hpp</a>&gt;</span></div>
@@ -246,29 +244,12 @@ Tangent space differentiation</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now J == [J1, J2]</span></div>
 <div class="ttc" id="adiff_8hpp_html"><div class="ttname"><a href="diff_8hpp.html">diff.hpp</a></div><div class="ttdoc">Differentiation on Manifolds.</div></div>
-</div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
-Analytic derivatives</h4>
-<p>Implement <span class="tt">value_and_jacobian</span> with the same arguments as <span class="tt">operator()</span>. Return the value and its right Jacobian together so both can share intermediate results. For second derivatives, also provide <span class="tt">hessian</span>. The optimizer uses <span class="tt">operator()</span> alone for trial steps.</p>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>Square</div>
-<div class="line">{</div>
-<div class="line">  <span class="keywordtype">double</span> operator()(<span class="keywordtype">double</span> x)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> x * x; }</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> value_and_jacobian(<span class="keywordtype">double</span> x)<span class="keyword"> const</span></div>
-<div class="line"><span class="keyword">  </span>{</div>
-<div class="line">    <span class="keywordflow">return</span> std::make_tuple(x * x, Eigen::Matrix&lt;double, 1, 1&gt;(2 * x));</div>
-<div class="line">  }</div>
-<div class="line">};</div>
-</div><!-- fragment --><p>To migrate an existing <span class="tt">jacobian</span> method, rename it to <span class="tt">value_and_jacobian</span> and return <span class="tt">std::make_tuple((*this)(x), J)</span> or compute both results in one pass. An objective with only the old method fails to compile with <span class="tt">Type::Analytic</span>. <span class="tt">Type::Default</span> falls back to the configured automatic differentiation backend or to numerical derivatives.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Non-linear least squares optimization</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptManifold.html" title="Class-external Manifold interface defined through the traits::man trait class.">Manifold</a></span> types, see <a class="el" href="optim_8hpp_source.html">optim.hpp</a>.</p>
 <p>The minimize() function implements a Levenberg-Marquardt trust-region procedure to find a local minimum. All derivatives and computations are done in the tangent space as opposed to e.g. Ceres which uses derivatives w.r.t. the parameterization.</p>
 <p>A sparse solver is implemented, but it is currently only available when analytical derivatives are provided.</p>
-<p>With \(g_2\) fixed, solve</p>
-<p class="formulaDsp">
-\[\underset{g_1}{\operatorname{argmin}} \lVert \log(g_1 \circ g_2) \rVert^2.
-\]
-</p>
+<p>With \(g_2\) fixed, minimize \(\lVert \log(g_1 \circ g_2) \rVert^2\) over \(g_1\).</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;smooth/so3.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -285,57 +266,16 @@ Non-linear least squares optimization</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now g1 == g2.inverse()</span></div>
 <div class="ttc" id="amanifold_8hpp_html_aae2778b33d13e4a38977b17a19525726"><div class="ttname"><a href="manifold_8hpp.html#aae2778b33d13e4a38977b17a19525726">cast</a></div><div class="ttdeci">CastT&lt; NewScalar, M &gt; cast(const M &amp;m)</div><div class="ttdoc">Cast to different scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00154">manifold.hpp:154</a></div></div>
-</div><!-- fragment --><p>The default <span class="tt">smooth::MinimizeOptions</span> uses <span class="tt"><a class="el" href="classCeresStrategy.html" title="Trust region strategy used in the Ceres solver.">CeresStrategy</a></span>. To choose another trust-region strategy, pass it by value in the options.</p>
-<div class="fragment"><div class="line"><span class="keyword">const</span> smooth::MinimizeOptionsFor&lt;smooth::DisneyStrategy&gt; opts{.max_iter = 50};</div>
-<div class="line">smooth::minimize(f, smooth::wrt(g1), opts);</div>
-</div><!-- fragment --><p>Each solve copies <span class="tt">opts.strat</span> once and updates that copy across trials. A custom strategy owns its state and provides <span class="tt">double get_delta() const</span> and <span class="tt">bool step_and_update(double rho)</span>. The latter updates the radius and returns whether to accept the step. Configure its initial state with <span class="tt">smooth::MinimizeOptionsFor&lt;MyStrategy&gt; opts{.strat = initial_strategy}</span>.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
-Block-structured least squares</h4>
-<p>Use <span class="tt">on</span> to select arguments by zero-based position in <span class="tt">wrt</span>. Each block receives its arguments in the listed order and can share variables with other blocks.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">auto</span> prior = [](<span class="keywordtype">double</span> a) { <span class="keywordflow">return</span> a - 1.; };</div>
-<div class="line"><span class="keyword">auto</span> relative = [](<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b) { <span class="keywordflow">return</span> b - a - 2.; };</div>
-<div class="line"><span class="keyword">auto</span> problem = smooth::residual_blocks(smooth::on&lt;0&gt;(prior), smooth::on&lt;0, 1&gt;(relative));</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">double</span> a = 0., b = 0.;</div>
-<div class="line">smooth::minimize(problem, smooth::wrt(a, b));</div>
-<div class="line"><span class="comment">// a = 1, b = 3</span></div>
-</div><!-- fragment --><p><span class="tt">residual_blocks</span> stores the functors by value. Return a scalar or an Eigen column vector. Use the supplied arguments for the variables being optimized so trial evaluations use the candidate state. Each block selects its own default differentiation method. To use forward differences for every block, call <span class="tt">smooth::minimize&lt;smooth::diff::Type::Numerical&gt;(problem, smooth::wrt(a, b))</span>.</p>
-<p>To supply local Jacobians directly, keep <span class="tt">operator()</span> for trial evaluations and implement <span class="tt">linearize</span> for the accepted state.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">struct </span>Problem</div>
-<div class="line">{</div>
-<div class="line">  Eigen::Vector2d operator()(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b)<span class="keyword"> const</span></div>
-<div class="line"><span class="keyword">  </span>{</div>
-<div class="line">    <span class="keywordflow">return</span> {a - 1., b - a - 2.};</div>
-<div class="line">  }</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> linearize(smooth::BlockAccumulator &amp; out, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b)<span class="keyword"> const</span></div>
-<div class="line"><span class="keyword">  </span>{</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> r = (*this)(a, b);</div>
-<div class="line">    out.add_row(r[0], std::array{1.}, std::array&lt;Eigen::Index, 1&gt;{0});</div>
-<div class="line">    out.add_row(r[1], std::array{-1., 1.}, std::array&lt;Eigen::Index, 2&gt;{0, 1});</div>
-<div class="line">  }</div>
-<div class="line">};</div>
-<div class="line"> </div>
-<div class="line">Problem problem;</div>
-<div class="line"><span class="keywordtype">double</span> a = 0., b = 0.;</div>
-<div class="line">smooth::minimize(smooth::block_objective(problem), smooth::wrt(a, b));</div>
-<div class="line"><span class="comment">// a = 1, b = 3</span></div>
-</div><!-- fragment --><p>Columns index the concatenated <b>tangent</b> coordinates in <span class="tt">wrt</span> order. Emit complete rows in the same order and with the same weighting as <span class="tt">operator()</span>. Splitting a row across calls would lose cross terms. For a group of rows, use <span class="tt">out.add(r, J, columns)</span> with a double-precision residual column and its local right Jacobian. You can obtain both from <span class="tt">smooth::diff::dr&lt;1&gt;</span> on the relevant arguments. Omit <span class="tt">columns</span> when <span class="tt">J</span> already spans the full tangent in order. The accumulator consumes the inputs immediately, so local buffers can be reused.</p>
-<p>This opt-in path stores the residuals and a dense normal matrix. It is intended for many measurements and a modest number of active coordinates. Keep the regular sparse Jacobian path for large sparse systems. The <span class="tt">block_objective</span> adapter borrows the objective for the duration of the solve.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+</div><!-- fragment --><p>For problems with shared variables, see the examples of <a href="https://github.com/pettni/smooth/blob/master/tests/test_residual_blocks.cpp">residual blocks</a> and <a href="https://github.com/pettni/smooth/blob/master/tests/test_optim_block.cpp">local Jacobians</a>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Piecewise polynomial curve evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="spline_8hpp.html" title="Piecewise polynomial splines on lie groups.">spline/spline.hpp</a>.</p>
 <p>These splines are piecewise defined via <a href="https://en.wikipedia.org/wiki/Bernstein_polynomial">Bernstein polynomials</a> and pass through the control points. See examples/spline_fit.cpp for usage.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 B-spline evaluation and fitting</h3>
 <p>Available for <span class="tt"><a class="el" href="conceptLieGroup.html" title="Class-external Lie group interface defined through the traits::lie trait class.">LieGroup</a></span> types, see <a class="el" href="bspline_8hpp.html" title="B-splines on Lie groups.">spline/bspline.hpp</a>.</p>
 <p>The B-spline basis functions have local support, A B-spline generally does not pass through its control points. See examples/spline_fit.cpp and examples/bspline.cpp for usage.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Compatibility</h1>
 <p>Utility headers for interfacing with adjacent software are included.</p>
 <ul>
@@ -344,7 +284,7 @@ Compatibility</h1>
 <li><a class="el" href="odeint_8hpp.html" title="boost::odeint compatability header.">compat/odeint.hpp</a>: Numerical integration using <a href="https://www.boost.org/doc/libs/1_76_0/libs/numeric/odeint/doc/html/index.html"><span class="tt">boost::odeint</span></a></li>
 <li><a class="el" href="ros_8hpp.html" title="ROS message compatablity header.">compat/ros.hpp</a>: Memory mapping of <a href="https://www.ros.org/">ROS/ROS2</a> message types</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Related Projects</h1>
 <ul>
 <li><a href="https://pettni.github.io/smooth_feedback">smooth_feedback</a> utilizes <span class="tt">smooth</span> for control and estimation on Lie groups.</li>
