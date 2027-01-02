@@ -47,9 +47,6 @@ With CMake 3.25 or newer, Ninja and the test dependencies installed, run
 `cmake --workflow --preset ci` runs both configurations. CI requires autodiff 1.x and enables
 coverage and sanitizers in Debug.
 
-CI builds in `build/ci`. For standalone CMake builds, use `-DSMOOTH_BUILD_TESTS=ON`
-and optionally `-DSMOOTH_ENABLE_SANITIZERS=ON` or `-DSMOOTH_ENABLE_COVERAGE=ON`.
-
 ## Download and Build
 
 Clone the repository and install it
@@ -60,7 +57,7 @@ mkdir build && cd build
 
 # Specify a C++20-compatible compiler if your default does not support C++20.
 # Build tests and/or examples as desired.
-cmake .. -DSMOOTH_BUILD_EXAMPLES=OFF -DSMOOTH_BUILD_TESTS=OFF
+cmake .. -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF
 make -j8
 sudo make install
 ```

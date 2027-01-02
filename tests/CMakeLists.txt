@@ -1,17 +1,11 @@
 include(GoogleTest)
 find_package(GTest REQUIRED)
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED ENABLE_TEST_COVERAGE AND NOT DEFINED SMOOTH_ENABLE_COVERAGE)
-  set(SMOOTH_ENABLE_COVERAGE "${ENABLE_TEST_COVERAGE}")
-endif()
-option(SMOOTH_ENABLE_COVERAGE "Enable code coverage for debug build" OFF)
-message(STATUS "SMOOTH_ENABLE_COVERAGE set to: ${SMOOTH_ENABLE_COVERAGE}")
+option(ENABLE_TEST_COVERAGE "Enable code coverage for debug build" OFF)
+message(STATUS "ENABLE_TEST_COVERAGE set to: ${ENABLE_TEST_COVERAGE}")
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED ENABLE_TEST_SANITIZERS AND NOT DEFINED SMOOTH_ENABLE_SANITIZERS)
-  set(SMOOTH_ENABLE_SANITIZERS "${ENABLE_TEST_SANITIZERS}")
-endif()
-option(SMOOTH_ENABLE_SANITIZERS "Enable sanitizers for debug build" OFF)
-message(STATUS "SMOOTH_ENABLE_SANITIZERS set to: ${SMOOTH_ENABLE_SANITIZERS}")
+option(ENABLE_TEST_SANITIZERS "Enable sanitizers for debug build" OFF)
+message(STATUS "ENABLE_TEST_SANITIZERS set to: ${ENABLE_TEST_SANITIZERS}")
 
 find_package(fmt QUIET)
 
@@ -48,12 +42,12 @@ else()
   message(STATUS "fmt NOT found")
 endif()
 
-if(SMOOTH_ENABLE_COVERAGE)
+if(ENABLE_TEST_COVERAGE)
   target_compile_options(TestConfig INTERFACE $<$<CONFIG:Debug>:--coverage>)
   target_link_options(TestConfig INTERFACE $<$<CONFIG:Debug>:--coverage>)
 endif()
 
-if(SMOOTH_ENABLE_SANITIZERS)
+if(ENABLE_TEST_SANITIZERS)
   set(SANITIZERS "address,leak,undefined")
   target_compile_options(TestConfig INTERFACE $<$<CONFIG:Debug>:-fsanitize=${SANITIZERS}>)
   target_link_options(TestConfig INTERFACE $<$<CONFIG:Debug>:-fsanitize=${SANITIZERS}>)

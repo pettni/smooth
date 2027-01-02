@@ -3,7 +3,7 @@
 From the repository root, use a separate Release build with Eigen 3.4 available to CMake.
 
 ```sh
-cmake -S . -B build/bench -DCMAKE_BUILD_TYPE=Release -DSMOOTH_BUILD_BENCHMARKS=ON
+cmake -S . -B build/bench -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKS=ON
 cmake --build build/bench --target smooth_benchmarks -j1
 exe=build/bench/smooth_benchmarks
 "$exe" --list

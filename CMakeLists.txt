@@ -3,22 +3,13 @@ project(smooth VERSION 1.1.0)
 
 include(GNUInstallDirs)
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_EXAMPLES AND NOT DEFINED SMOOTH_BUILD_EXAMPLES)
-  set(SMOOTH_BUILD_EXAMPLES "${BUILD_EXAMPLES}")
-endif()
-option(SMOOTH_BUILD_EXAMPLES "Build the examples." OFF)
-message(STATUS "SMOOTH_BUILD_EXAMPLES set to: ${SMOOTH_BUILD_EXAMPLES}")
+option(BUILD_EXAMPLES "Build the examples." OFF)
+message(STATUS "BUILD_EXAMPLES set to: ${BUILD_EXAMPLES}")
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_TESTS AND NOT DEFINED SMOOTH_BUILD_TESTS)
-  set(SMOOTH_BUILD_TESTS "${BUILD_TESTS}")
-endif()
-option(SMOOTH_BUILD_TESTS "Build the tests." OFF)
-message(STATUS "SMOOTH_BUILD_TESTS set to: ${SMOOTH_BUILD_TESTS}")
+option(BUILD_TESTS "Build the tests." OFF)
+message(STATUS "BUILD_TESTS set to: ${BUILD_TESTS}")
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_BENCHMARKS AND NOT DEFINED SMOOTH_BUILD_BENCHMARKS)
-  set(SMOOTH_BUILD_BENCHMARKS "${BUILD_BENCHMARKS}")
-endif()
-option(SMOOTH_BUILD_BENCHMARKS "Build the performance benchmarks." OFF)
+option(BUILD_BENCHMARKS "Build the performance benchmarks." OFF)
 
 # ---------------------------------------------------------------------------------------
 # INCLUDES
@@ -109,16 +100,16 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 # ---------------------------------------------------------------------------------------
 # EXECUTABLES
 # ---------------------------------------------------------------------------------------
-if(SMOOTH_BUILD_EXAMPLES)
+if(BUILD_EXAMPLES)
   add_subdirectory(examples)
 endif()
 
-if(SMOOTH_BUILD_TESTS)
+if(BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()
 
-if(SMOOTH_BUILD_BENCHMARKS)
+if(BUILD_BENCHMARKS)
   add_executable(smooth_benchmarks benchmarks/main.cpp benchmarks/optim.cpp)
   target_link_libraries(smooth_benchmarks PRIVATE smooth::smooth)
 endif()
