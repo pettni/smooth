@@ -30,5 +30,6 @@ var searchData=
   ['map_3c_20so2_3c_20_5fscalar_20_3e_20_3e_27',['Map&lt; SO2&lt; _Scalar &gt; &gt;',['../classMap_3_01SO2_3_01__Scalar_01_4_01_4.html',1,'']]],
   ['map_3c_20so3_3c_20_5fscalar_20_3e_20_3e_28',['Map&lt; SO3&lt; _Scalar &gt; &gt;',['../classMap_3_01SO3_3_01__Scalar_01_4_01_4.html',1,'']]],
   ['minderivative_29',['MinDerivative',['../structspline__specs_1_1MinDerivative.html',1,'spline_specs']]],
-  ['minimizeoptions_30',['MinimizeOptions',['../structMinimizeOptions.html',1,'']]]
+  ['minimizeoptionsfor_30',['MinimizeOptionsFor',['../structMinimizeOptionsFor.html',1,'']]],
+  ['minimizeoptionsfor_3c_20ceresstrategy_20_3e_31',['MinimizeOptionsFor&lt; CeresStrategy &gt;',['../structMinimizeOptionsFor.html',1,'']]]
 ];

@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structtraits_1_1man_3_01AnyManifold_01_4.html" title=" " alt="" coords="5,5,210,33"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,89,42"/>
+<area shape="rect" id="Node000001" href="$structStaticMatrix.html" title="Elementary structure for compile&#45;time matrix algebra." alt="" coords="137,5,303,50"/>
+<area shape="poly" id="edge81_Node000000_Node000001" title=" " alt="" coords="104,25,139,27,134,28,104,30"/>
 </map>

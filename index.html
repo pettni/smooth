@@ -285,9 +285,24 @@ Non-linear least squares optimization</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Now g1 == g2.inverse()</span></div>
 <div class="ttc" id="amanifold_8hpp_html_aae2778b33d13e4a38977b17a19525726"><div class="ttname"><a href="manifold_8hpp.html#aae2778b33d13e4a38977b17a19525726">cast</a></div><div class="ttdeci">CastT&lt; NewScalar, M &gt; cast(const M &amp;m)</div><div class="ttdoc">Cast to different scalar type.</div><div class="ttdef"><b>Definition</b> <a href="manifold_8hpp_source.html#l00154">manifold.hpp:154</a></div></div>
-</div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+</div><!-- fragment --><p>The default <span class="tt">smooth::MinimizeOptions</span> uses <span class="tt"><a class="el" href="classCeresStrategy.html" title="Trust region strategy used in the Ceres solver.">CeresStrategy</a></span>. To choose another trust-region strategy, pass it by value in the options.</p>
+<div class="fragment"><div class="line"><span class="keyword">const</span> smooth::MinimizeOptionsFor&lt;smooth::DisneyStrategy&gt; opts{.max_iter = 50};</div>
+<div class="line">smooth::minimize(f, smooth::wrt(g1), opts);</div>
+</div><!-- fragment --><p>Each solve copies <span class="tt">opts.strat</span> once and updates that copy across trials. A custom strategy owns its state and provides <span class="tt">double get_delta() const</span> and <span class="tt">bool step_and_update(double rho)</span>. The latter updates the radius and returns whether to accept the step. Configure its initial state with <span class="tt">smooth::MinimizeOptionsFor&lt;MyStrategy&gt; opts{.strat = initial_strategy}</span>.</p>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Block-structured least squares</h4>
-<p>If each residual depends on only a few variables, you can supply local Jacobians without building a global one. Keep <span class="tt">operator()</span> for trial evaluations and implement <span class="tt">linearize</span> for the accepted state.</p>
+<p>Use <span class="tt">on</span> to select arguments by zero-based position in <span class="tt">wrt</span>. Each block receives its arguments in the listed order and can share variables with other blocks.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span> prior = [](<span class="keywordtype">double</span> a) { <span class="keywordflow">return</span> a - 1.; };</div>
+<div class="line"><span class="keyword">auto</span> relative = [](<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b) { <span class="keywordflow">return</span> b - a - 2.; };</div>
+<div class="line"><span class="keyword">auto</span> problem = smooth::residual_blocks(smooth::on&lt;0&gt;(prior), smooth::on&lt;0, 1&gt;(relative));</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">double</span> a = 0., b = 0.;</div>
+<div class="line">smooth::minimize(problem, smooth::wrt(a, b));</div>
+<div class="line"><span class="comment">// a = 1, b = 3</span></div>
+</div><!-- fragment --><p><span class="tt">residual_blocks</span> stores the functors by value. Return a scalar or an Eigen column vector. Use the supplied arguments for the variables being optimized so trial evaluations use the candidate state. Each block selects its own default differentiation method. To use forward differences for every block, call <span class="tt">smooth::minimize&lt;smooth::diff::Type::Numerical&gt;(problem, smooth::wrt(a, b))</span>.</p>
+<p>To supply local Jacobians directly, keep <span class="tt">operator()</span> for trial evaluations and implement <span class="tt">linearize</span> for the accepted state.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;smooth/optim.hpp&gt;</span></div>
 <div class="line"> </div>

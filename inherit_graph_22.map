@@ -1,3 +1,43 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structMinimizeOptions.html" title=" " alt="" coords="5,5,137,33"/>
+<area shape="rect" id="Node000000" href="$classLieGroupBase.html" title=" " alt="" coords="5,292,205,320"/>
+<area shape="rect" id="Node000001" href="$classBundleBase.html" title="Base class for Bundle lie groups." alt="" coords="254,32,440,60"/>
+<area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="114,277,133,232,162,176,201,119,225,93,251,70,276,58,273,62,254,75,229,97,206,122,167,179,138,234,119,279"/>
+<area shape="rect" id="Node000002" href="$classC1Base.html" title="Base class for C1 Lie group types." alt="" coords="268,84,426,112"/>
+<area shape="poly" id="edge8_Node000000_Node000002" title=" " alt="" coords="124,278,179,215,214,180,251,148,282,127,316,110,312,114,285,131,254,152,217,184,183,219,129,281"/>
+<area shape="rect" id="Node000005" href="$classGalileiBase.html" title="Base class for Galielei Lie group types." alt="" coords="255,161,438,189"/>
+<area shape="poly" id="edge11_Node000000_Node000005" title=" " alt="" coords="144,282,320,187,318,192,147,286"/>
+<area shape="rect" id="Node000008" href="$classSE2Base.html" title="Base class for SE2 Lie group types." alt="" coords="264,265,430,293"/>
+<area shape="poly" id="edge14_Node000000_Node000008" title=" " alt="" coords="219,291,266,287,262,290,221,296"/>
+<area shape="rect" id="Node000011" href="$classSE3Base.html" title="Base class for SE3 Lie group types." alt="" coords="264,317,430,345"/>
+<area shape="poly" id="edge17_Node000000_Node000011" title=" " alt="" coords="219,315,266,321,261,324,221,320"/>
+<area shape="rect" id="Node000014" href="$classSE__K__3Base.html" title="Base class for SE_k(3) Lie group types." alt="" coords="253,369,441,397"/>
+<area shape="poly" id="edge20_Node000000_Node000014" title=" " alt="" coords="160,323,253,354,296,368,291,370,252,359,160,328"/>
+<area shape="rect" id="Node000015" href="$classSO2Base.html" title="Base class for SO2 Lie group types." alt="" coords="263,421,430,449"/>
+<area shape="poly" id="edge21_Node000000_Node000015" title=" " alt="" coords="134,327,189,368,254,406,287,420,282,421,252,411,186,372,134,333"/>
+<area shape="rect" id="Node000018" href="$classSO3Base.html" title="Base class for SO3 Lie group types." alt="" coords="263,525,430,553"/>
+<area shape="poly" id="edge24_Node000000_Node000018" title=" " alt="" coords="129,328,186,389,254,459,330,525,325,525,251,462,182,393,128,334"/>
+<area shape="rect" id="Node000003" href="$classC1.html" title=" " alt="" coords="509,5,606,33"/>
+<area shape="poly" id="edge9_Node000002_Node000003" title=" " alt="" coords="418,77,440,69,488,43,520,32,516,35,490,48,442,74,421,81"/>
+<area shape="rect" id="Node000004" href="$classC1.html" title=" " alt="" coords="502,57,614,85"/>
+<area shape="poly" id="edge10_Node000002_Node000004" title=" " alt="" coords="440,84,503,77,499,80,442,88"/>
+<area shape="rect" id="Node000006" href="$classGalilei.html" title=" " alt="" coords="496,109,619,137"/>
+<area shape="poly" id="edge12_Node000005_Node000006" title=" " alt="" coords="420,155,501,136,496,139,422,159"/>
+<area shape="rect" id="Node000007" href="$classGalilei.html" title=" " alt="" coords="489,161,626,189"/>
+<area shape="poly" id="edge13_Node000005_Node000007" title=" " alt="" coords="453,173,491,174,486,176,455,178"/>
+<area shape="rect" id="Node000009" href="$classSE2.html" title=" " alt="" coords="506,213,610,241"/>
+<area shape="poly" id="edge15_Node000008_Node000009" title=" " alt="" coords="420,259,507,239,503,241,422,263"/>
+<area shape="rect" id="Node000010" href="$classSE2.html" title=" " alt="" coords="498,265,617,293"/>
+<area shape="poly" id="edge16_Node000008_Node000010" title=" " alt="" coords="444,277,500,278,495,280,446,282"/>
+<area shape="rect" id="Node000012" href="$classSE3.html" title=" " alt="" coords="506,317,610,345"/>
+<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="444,329,507,330,502,332,445,334"/>
+<area shape="rect" id="Node000013" href="$classSE3.html" title=" " alt="" coords="498,369,617,397"/>
+<area shape="poly" id="edge19_Node000011_Node000013" title=" " alt="" coords="421,347,501,368,496,369,421,352"/>
+<area shape="rect" id="Node000016" href="$classSO2.html" title=" " alt="" coords="504,421,611,449"/>
+<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="446,433,507,435,502,436,447,438"/>
+<area shape="rect" id="Node000017" href="$classSO2.html" title=" " alt="" coords="497,473,618,501"/>
+<area shape="poly" id="edge23_Node000015_Node000017" title=" " alt="" coords="421,451,501,472,496,473,421,456"/>
+<area shape="rect" id="Node000019" href="$classSO3.html" title=" " alt="" coords="504,525,611,553"/>
+<area shape="poly" id="edge25_Node000018_Node000019" title=" " alt="" coords="446,537,507,539,502,539,446,542"/>
+<area shape="rect" id="Node000020" href="$classSO3.html" title=" " alt="" coords="497,577,618,605"/>
+<area shape="poly" id="edge26_Node000018_Node000020" title=" " alt="" coords="421,555,501,577,496,577,420,560"/>
 </map>

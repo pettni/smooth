@@ -17,5 +17,5 @@ var searchData=
   ['project_5fse2_14',['project_se2',['../classSE3Base.html#ad9c771ce5997ca9737f0bc6c4ff76346',1,'SE3Base']]],
   ['project_5fso2_15',['project_so2',['../classSO3Base.html#a5f752acc3edac17c9fc0d7a940ea80bc',1,'SO3Base']]],
   ['projects_16',['Related Projects',['../index.html#autotoc_md17',1,'']]],
-  ['ptol_17',['ptol',['../structMinimizeOptions.html#a4de1d325e7d0436ae3d23375e1873459',1,'MinimizeOptions']]]
+  ['ptol_17',['ptol',['../structMinimizeOptionsFor.html#a9c547b12e41efa5b4c0d2887bfbd31b5',1,'MinimizeOptionsFor']]]
 ];

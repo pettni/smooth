@@ -3,36 +3,36 @@
 <area shape="rect" id="Node000002" href="$lie__group_8hpp.html" title=" " alt="" coords="368,98,551,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="939,47,553,107,551,102,943,44"/>
 <area shape="rect" id="Node000006" href="$manifolds_8hpp.html" title="Meta header to include all Manifold concept model specifications." alt="" coords="1000,384,1218,412"/>
-<area shape="poly" id="edge30_Node000001_Node000006" title=" " alt="" coords="937,30,854,39,812,47,775,58,746,72,727,90,720,113,729,142,761,190,800,232,846,270,894,302,990,351,1069,384,1064,384,987,356,891,306,843,274,797,236,756,193,724,144,715,113,722,88,743,68,773,53,811,42,853,34,942,28"/>
-<area shape="rect" id="Node000023" href="$any_8hpp_source.html" title=" " alt="" coords="738,98,928,143"/>
-<area shape="poly" id="edge31_Node000001_Node000023" title=" " alt="" coords="980,58,885,100,883,95,984,55"/>
-<area shape="rect" id="Node000024" href="$submanifold_8hpp_source.html" title=" " alt="" coords="952,98,1143,143"/>
-<area shape="poly" id="edge32_Node000001_Node000024" title=" " alt="" coords="1049,63,1050,99,1045,97,1046,68"/>
-<area shape="rect" id="Node000025" href="$variant_8hpp.html" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="1030,283,1220,328"/>
-<area shape="poly" id="edge33_Node000001_Node000025" title=" " alt="" coords="1115,55,1139,74,1156,97,1166,121,1171,147,1167,199,1154,247,1138,285,1134,281,1149,245,1162,198,1165,147,1161,122,1152,99,1135,78,1114,61"/>
-<area shape="rect" id="Node000026" href="$vector_8hpp.html" title="Trait specialization to make std::vector&lt;Manifold&gt; a Manifold." alt="" coords="1195,191,1385,235"/>
-<area shape="poly" id="edge35_Node000001_Node000026" title=" " alt="" coords="1125,54,1164,73,1200,96,1224,118,1247,143,1280,191,1275,190,1242,146,1221,122,1197,100,1161,77,1125,59"/>
-<area shape="rect" id="Node000027" href="$wrt_8hpp_source.html" title=" " alt="" coords="1335,384,1509,412"/>
-<area shape="poly" id="edge37_Node000001_Node000027" title=" " alt="" coords="1154,45,1220,64,1287,93,1319,112,1349,134,1376,160,1399,189,1412,214,1422,242,1430,298,1430,348,1426,386,1422,382,1425,348,1425,298,1417,243,1408,217,1395,192,1372,164,1346,139,1316,117,1285,98,1218,69,1155,50"/>
+<area shape="poly" id="edge32_Node000001_Node000006" title=" " alt="" coords="937,30,854,39,812,47,775,58,746,72,727,90,720,113,729,142,761,190,800,232,846,270,894,302,990,351,1069,384,1064,384,987,356,891,306,843,274,797,236,756,193,724,144,715,113,722,88,743,68,773,53,811,42,853,34,942,28"/>
+<area shape="rect" id="Node000024" href="$any_8hpp_source.html" title=" " alt="" coords="738,98,928,143"/>
+<area shape="poly" id="edge33_Node000001_Node000024" title=" " alt="" coords="980,58,885,100,883,95,984,55"/>
+<area shape="rect" id="Node000025" href="$submanifold_8hpp_source.html" title=" " alt="" coords="952,98,1143,143"/>
+<area shape="poly" id="edge34_Node000001_Node000025" title=" " alt="" coords="1049,63,1050,99,1045,97,1046,68"/>
+<area shape="rect" id="Node000026" href="$variant_8hpp.html" title="Trait specialization to make std::variant&lt;Manifold...&gt; a Manifold." alt="" coords="1030,283,1220,328"/>
+<area shape="poly" id="edge35_Node000001_Node000026" title=" " alt="" coords="1115,55,1139,74,1156,97,1166,121,1171,147,1167,199,1154,247,1138,285,1134,281,1149,245,1162,198,1165,147,1161,122,1152,99,1135,78,1114,61"/>
+<area shape="rect" id="Node000027" href="$vector_8hpp.html" title="Trait specialization to make std::vector&lt;Manifold&gt; a Manifold." alt="" coords="1195,191,1385,235"/>
+<area shape="poly" id="edge37_Node000001_Node000027" title=" " alt="" coords="1125,54,1164,73,1200,96,1224,118,1247,143,1280,191,1275,190,1242,146,1221,122,1197,100,1161,77,1125,59"/>
+<area shape="rect" id="Node000028" href="$wrt_8hpp_source.html" title=" " alt="" coords="1335,384,1509,412"/>
+<area shape="poly" id="edge39_Node000001_Node000028" title=" " alt="" coords="1154,45,1220,64,1287,93,1319,112,1349,134,1376,160,1399,189,1412,214,1422,242,1430,298,1430,348,1426,386,1422,382,1425,348,1425,298,1417,243,1408,217,1395,192,1372,164,1346,139,1316,117,1285,98,1218,69,1155,50"/>
 <area shape="rect" id="Node000003" href="$lie__groups_8hpp.html" title="Meta header to include all LieGroup concept model specifications." alt="" coords="434,283,576,328"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="565,142,600,162,627,189,635,213,627,237,602,265,570,285,567,281,599,261,623,234,630,213,623,192,597,166,566,147"/>
-<area shape="rect" id="Node000019" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="136,191,282,235"/>
-<area shape="poly" id="edge20_Node000002_Node000019" title=" " alt="" coords="383,150,270,192,267,188,387,146"/>
-<area shape="rect" id="Node000020" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="306,191,448,235"/>
-<area shape="poly" id="edge22_Node000002_Node000020" title=" " alt="" coords="428,156,398,192,394,189,431,152"/>
-<area shape="rect" id="Node000021" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="471,191,613,235"/>
-<area shape="poly" id="edge24_Node000002_Node000021" title=" " alt="" coords="489,151,525,190,520,191,489,157"/>
-<area shape="rect" id="Node000022" href="$common_8hpp_source.html" title=" " alt="" coords="35,283,199,328"/>
-<area shape="poly" id="edge26_Node000002_Node000022" title=" " alt="" coords="351,131,285,141,217,153,161,170,140,181,126,192,114,213,110,237,114,283,108,283,104,237,109,211,121,189,137,176,159,165,216,148,284,135,355,128"/>
+<area shape="rect" id="Node000020" href="$native_8hpp.html" title="Trait specialization to make native Lie groups LieGroups." alt="" coords="136,191,282,235"/>
+<area shape="poly" id="edge22_Node000002_Node000020" title=" " alt="" coords="383,150,270,192,267,188,387,146"/>
+<area shape="rect" id="Node000021" href="$rn_8hpp.html" title="Trait specialization to make Eigen vectors LieGroups." alt="" coords="306,191,448,235"/>
+<area shape="poly" id="edge24_Node000002_Node000021" title=" " alt="" coords="428,156,398,192,394,189,431,152"/>
+<area shape="rect" id="Node000022" href="$scalar_8hpp.html" title="Trait specialization to make scalars LieGroups." alt="" coords="471,191,613,235"/>
+<area shape="poly" id="edge26_Node000002_Node000022" title=" " alt="" coords="489,151,525,190,520,191,489,157"/>
+<area shape="rect" id="Node000023" href="$common_8hpp_source.html" title=" " alt="" coords="35,283,199,328"/>
+<area shape="poly" id="edge28_Node000002_Node000023" title=" " alt="" coords="351,131,285,141,217,153,161,170,140,181,126,192,114,213,110,237,114,283,108,283,104,237,109,211,121,189,137,176,159,165,216,148,284,135,355,128"/>
 <area shape="rect" id="Node000004" href="$derivatives_8hpp.html" title="Various useful derivatives." alt="" coords="600,384,826,412"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="569,332,685,384,680,384,569,337"/>
 <area shape="rect" id="Node000005" href="$lie__sparse_8hpp.html" title="Sparse versions of certain Lie group methods." alt="" coords="434,376,576,421"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="506,341,507,377,502,375,503,346"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="591,317,1023,383,1019,385,591,322"/>
-<area shape="rect" id="Node000013" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="49,376,222,421"/>
-<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="417,330,223,378,221,373,421,326"/>
-<area shape="rect" id="Node000016" href="$spline_8hpp.html" title="Piecewise polynomial splines on lie groups." alt="" coords="245,376,410,421"/>
-<area shape="poly" id="edge16_Node000003_Node000016" title=" " alt="" coords="447,337,371,378,368,373,451,334"/>
+<area shape="rect" id="Node000014" href="$cumulative__spline_8hpp.html" title="Evaluation of cumulative Lie group splines." alt="" coords="49,376,222,421"/>
+<area shape="poly" id="edge15_Node000003_Node000014" title=" " alt="" coords="417,330,223,378,221,373,421,326"/>
+<area shape="rect" id="Node000017" href="$spline_8hpp.html" title="Piecewise polynomial splines on lie groups." alt="" coords="245,376,410,421"/>
+<area shape="poly" id="edge18_Node000003_Node000017" title=" " alt="" coords="447,337,371,378,368,373,451,334"/>
 <area shape="rect" id="Node000007" href="$autodiff_8hpp.html" title="autodiff compatability header." alt="" coords="806,469,980,513"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1066,418,946,471,944,466,1061,419"/>
 <area shape="rect" id="Node000008" href="$ceres_8hpp.html" title="ceres compatability header." alt="" coords="1203,469,1377,513"/>
@@ -41,28 +41,31 @@
 <area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="1105,426,1098,470,1094,466,1102,429"/>
 <area shape="rect" id="Node000010" href="$diff_8hpp.html" title="Differentiation on Manifolds." alt="" coords="1402,477,1576,505"/>
 <area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="1179,414,1436,476,1431,477,1178,419"/>
-<area shape="rect" id="Node000011" href="$optim_8hpp_source.html" title=" " alt="" coords="1392,654,1583,682"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1474,517,1457,562,1453,584,1457,605,1467,631,1480,655,1475,652,1462,633,1452,607,1448,584,1452,561,1470,520"/>
-<area shape="rect" id="Node000012" href="$linearization_8hpp_source.html" title=" " alt="" coords="1466,561,1629,606"/>
-<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1507,516,1536,562,1531,560,1504,520"/>
-<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="1525,617,1498,656,1496,651,1520,620"/>
-<area shape="rect" id="Node000014" href="$bspline_8hpp.html" title="B&#45;splines on Lie groups." alt="" coords="5,469,170,513"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="116,437,101,470,96,467,118,432"/>
-<area shape="rect" id="Node000015" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="65,561,230,606"/>
-<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="111,524,136,561,131,561,109,529"/>
-<area shape="poly" id="edge18_Node000016_Node000015" title=" " alt="" coords="279,431,235,471,194,518,163,562,159,559,190,515,231,467,283,428"/>
-<area shape="rect" id="Node000017" href="$dubins_8hpp.html" title="Generate Dubins curves as Spline." alt="" coords="245,469,410,513"/>
-<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="329,434,330,470,325,467,326,439"/>
-<area shape="rect" id="Node000018" href="$reparameterize_8hpp.html" title="Reparamterize a Spline to satisfy derivative constraints." alt="" coords="433,469,598,513"/>
-<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="387,425,473,468,468,469,386,430"/>
-<area shape="poly" id="edge21_Node000019_Node000003" title=" " alt="" coords="294,238,436,282,432,284,295,243"/>
-<area shape="poly" id="edge23_Node000020_Node000003" title=" " alt="" coords="420,242,477,282,472,283,420,247"/>
-<area shape="poly" id="edge25_Node000021_Node000003" title=" " alt="" coords="529,248,516,285,511,282,526,252"/>
-<area shape="poly" id="edge28_Node000022_Node000013" title=" " alt="" coords="125,341,134,376,128,376,124,346"/>
-<area shape="poly" id="edge27_Node000022_Node000014" title=" " alt="" coords="67,340,52,357,39,377,34,398,39,420,52,445,69,467,64,469,47,448,34,422,29,398,34,375,48,354,69,335"/>
-<area shape="poly" id="edge29_Node000022_Node000016" title=" " alt="" coords="181,332,279,374,275,377,181,337"/>
-<area shape="poly" id="edge34_Node000025_Node000006" title=" " alt="" coords="1120,341,1113,386,1109,382,1117,345"/>
-<area shape="poly" id="edge36_Node000026_Node000006" title=" " alt="" coords="1280,248,1261,291,1233,330,1190,364,1145,386,1143,381,1187,359,1230,326,1257,289,1276,252"/>
-<area shape="poly" id="edge38_Node000027_Node000008" title=" " alt="" coords="1393,420,1323,471,1321,466,1388,422"/>
-<area shape="poly" id="edge39_Node000027_Node000010" title=" " alt="" coords="1442,422,1482,478,1477,476,1440,427"/>
+<area shape="rect" id="Node000011" href="$optim_8hpp_source.html" title=" " alt="" coords="1393,654,1584,682"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1448,511,1419,535,1398,563,1391,584,1398,605,1409,620,1423,632,1456,654,1450,653,1419,637,1405,623,1393,607,1386,584,1393,560,1416,531,1443,513"/>
+<area shape="rect" id="Node000012" href="$linearization_8hpp_source.html" title=" " alt="" coords="1407,561,1570,606"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1491,518,1491,563,1487,559,1487,522"/>
+<area shape="rect" id="Node000013" href="$residual__blocks_8hpp_source.html" title=" " alt="" coords="1595,561,1758,606"/>
+<area shape="poly" id="edge13_Node000010_Node000013" title=" " alt="" coords="1531,509,1634,561,1629,560,1529,515"/>
+<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="1491,620,1491,655,1487,652,1487,624"/>
+<area shape="poly" id="edge14_Node000013_Node000011" title=" " alt="" coords="1616,612,1520,656,1518,651,1611,613"/>
+<area shape="rect" id="Node000015" href="$bspline_8hpp.html" title="B&#45;splines on Lie groups." alt="" coords="5,469,170,513"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="116,437,101,470,96,467,118,432"/>
+<area shape="rect" id="Node000016" href="$fit_8hpp.html" title="Fit Spline and Bspline from data." alt="" coords="65,561,230,606"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="111,524,136,561,131,561,109,529"/>
+<area shape="poly" id="edge20_Node000017_Node000016" title=" " alt="" coords="279,431,235,471,194,518,163,562,159,559,190,515,231,467,283,428"/>
+<area shape="rect" id="Node000018" href="$dubins_8hpp.html" title="Generate Dubins curves as Spline." alt="" coords="245,469,410,513"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="329,434,330,470,325,467,326,439"/>
+<area shape="rect" id="Node000019" href="$reparameterize_8hpp.html" title="Reparamterize a Spline to satisfy derivative constraints." alt="" coords="433,469,598,513"/>
+<area shape="poly" id="edge21_Node000017_Node000019" title=" " alt="" coords="387,425,473,468,468,469,386,430"/>
+<area shape="poly" id="edge23_Node000020_Node000003" title=" " alt="" coords="294,238,436,282,432,284,295,243"/>
+<area shape="poly" id="edge25_Node000021_Node000003" title=" " alt="" coords="420,242,477,282,472,283,420,247"/>
+<area shape="poly" id="edge27_Node000022_Node000003" title=" " alt="" coords="529,248,516,285,511,282,526,252"/>
+<area shape="poly" id="edge30_Node000023_Node000014" title=" " alt="" coords="125,341,134,376,128,376,124,346"/>
+<area shape="poly" id="edge29_Node000023_Node000015" title=" " alt="" coords="67,340,52,357,39,377,34,398,39,420,52,445,69,467,64,469,47,448,34,422,29,398,34,375,48,354,69,335"/>
+<area shape="poly" id="edge31_Node000023_Node000017" title=" " alt="" coords="181,332,279,374,275,377,181,337"/>
+<area shape="poly" id="edge36_Node000026_Node000006" title=" " alt="" coords="1120,341,1113,386,1109,382,1117,345"/>
+<area shape="poly" id="edge38_Node000027_Node000006" title=" " alt="" coords="1280,248,1261,291,1233,330,1190,364,1145,386,1143,381,1187,359,1230,326,1257,289,1276,252"/>
+<area shape="poly" id="edge40_Node000028_Node000008" title=" " alt="" coords="1393,420,1323,471,1321,466,1388,422"/>
+<area shape="poly" id="edge41_Node000028_Node000010" title=" " alt="" coords="1442,422,1482,478,1477,476,1440,427"/>
 </map>

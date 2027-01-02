@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ftol_0',['ftol',['../structMinimizeOptions.html#a5a988babb60af2b14c88542ac09a8c77',1,'MinimizeOptions']]]
+  ['ftol_0',['ftol',['../structMinimizeOptionsFor.html#ad9958efc238e8a117c7085c7fb3cbbd8',1,'MinimizeOptionsFor']]]
 ];

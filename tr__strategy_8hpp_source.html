@@ -84,82 +84,72 @@ $(function() {
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;smooth/version.hpp&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;concepts&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>SMOOTH_BEGIN_NAMESPACE</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;smooth/version.hpp&quot;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="classTrustRegionStrategy.html">   11</a></span><span class="keyword">class </span><a class="code hl_class" href="classTrustRegionStrategy.html">TrustRegionStrategy</a></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>{</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  <span class="keyword">virtual</span> <a class="code hl_class" href="classTrustRegionStrategy.html">~TrustRegionStrategy</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classTrustRegionStrategy.html#ae6b834f8d7fc3b842fb421d76789c631">   16</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classTrustRegionStrategy.html#ae6b834f8d7fc3b842fb421d76789c631">get_delta</a>() <span class="keyword">const</span> = 0;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classTrustRegionStrategy.html#a77e62f3d1e9251fb87bec090f2fae950">   18</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classTrustRegionStrategy.html#a77e62f3d1e9251fb87bec090f2fae950">step_and_update</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> rho) = 0;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>};</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>SMOOTH_BEGIN_NAMESPACE</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> S&gt;</div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="conceptTrustRegionStrategy.html">   15</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptTrustRegionStrategy.html">TrustRegionStrategy</a> = std::is_object_v&lt;S&gt; &amp;&amp; std::copy_constructible&lt;S&gt; &amp;&amp; <span class="keyword">requires</span>(S &amp; s, <span class="keywordtype">double</span> rho) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  { s.get_delta() } -&gt; std::convertible_to&lt;double&gt;;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  { s.step_and_update(rho) } -&gt; std::convertible_to&lt;bool&gt;;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>};</div>
 </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classCeresStrategy.html">   26</a></span><span class="keyword">class </span><a class="code hl_class" href="classCeresStrategy.html">CeresStrategy</a> : <span class="keyword">public</span> <a class="code hl_class" href="classTrustRegionStrategy.html">TrustRegionStrategy</a></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classCeresStrategy.html#ac43c054fd60a1cc520eadceec5fd10d5">   29</a></span>  <span class="keyword">inline</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classCeresStrategy.html#ac43c054fd60a1cc520eadceec5fd10d5">get_delta</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> m_delta; }</div>
-<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classCeresStrategy.html#a8b1f234e61893b05620c9f36faded30d">   30</a></span>  <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classCeresStrategy.html#a8b1f234e61893b05620c9f36faded30d">step_and_update</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> rho)<span class="keyword"> override</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (rho &gt; 1e-3) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> two_rho_min_1 = 2 * rho - 1;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>      m_delta /= std::max(1. / 3, 1 - two_rho_min_1 * two_rho_min_1 * two_rho_min_1);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>      m_reduce = 2;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      m_delta /= m_reduce;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>      m_reduce *= 2;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  }</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classCeresStrategy.html">   25</a></span><span class="keyword">class </span><a class="code hl_class" href="classCeresStrategy.html">CeresStrategy</a></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keyword">inline</span> <span class="keywordtype">double</span> get_delta()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_delta; }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="keyword">inline</span> <span class="keywordtype">bool</span> step_and_update(<span class="keyword">const</span> <span class="keywordtype">double</span> rho)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">if</span> (rho &gt; 1e-3) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> two_rho_min_1 = 2 * rho - 1;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>      m_delta /= std::max(1. / 3, 1 - two_rho_min_1 * two_rho_min_1 * two_rho_min_1);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>      m_reduce = 2;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>      m_delta /= m_reduce;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      m_reduce *= 2;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keywordtype">double</span> m_delta{10000};</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keywordtype">double</span> m_reduce{2};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
 </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keywordtype">double</span> m_delta{10000};</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordtype">double</span> m_reduce{2};</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="};">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classDisneyStrategy.html">   53</a></span><span class="keyword">class </span><a class="code hl_class" href="classDisneyStrategy.html">DisneyStrategy</a></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>{</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keyword">inline</span> <span class="keywordtype">double</span> get_delta()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_delta; }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keyword">inline</span> <span class="keywordtype">bool</span> step_and_update(<span class="keyword">const</span> <span class="keywordtype">double</span> rho)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (rho &gt; 0) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>      m_delta = 1000;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>      m_delta /= 10;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="keywordtype">double</span> m_delta{1000};</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>};</div>
 </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
-<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classDisneyStrategy.html">   54</a></span><span class="keyword">class </span><a class="code hl_class" href="classDisneyStrategy.html">DisneyStrategy</a> : <span class="keyword">public</span> <a class="code hl_class" href="classTrustRegionStrategy.html">TrustRegionStrategy</a></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>{</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classDisneyStrategy.html#a77088676c8bd71c430aca8e554e68a5b">   57</a></span>  <span class="keyword">inline</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classDisneyStrategy.html#a77088676c8bd71c430aca8e554e68a5b">get_delta</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> m_delta; }</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classDisneyStrategy.html#a5693f9e3d38017eabd75714eb84948d3">   59</a></span>  <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classDisneyStrategy.html#a5693f9e3d38017eabd75714eb84948d3">step_and_update</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> rho)<span class="keyword"> override</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">  </span>{</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">if</span> (rho &gt; 0) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      m_delta = 1000;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      m_delta /= 10;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  }</div>
-</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keywordtype">double</span> m_delta{1000};</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
-</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>SMOOTH_END_NAMESPACE</div>
-<div class="ttc" id="aclassCeresStrategy_html"><div class="ttname"><a href="classCeresStrategy.html">CeresStrategy</a></div><div class="ttdoc">Trust region strategy used in the Ceres solver.</div><div class="ttdef"><b>Definition</b> <a href="#l00026">tr_strategy.hpp:27</a></div></div>
-<div class="ttc" id="aclassCeresStrategy_html_a8b1f234e61893b05620c9f36faded30d"><div class="ttname"><a href="classCeresStrategy.html#a8b1f234e61893b05620c9f36faded30d">CeresStrategy::step_and_update</a></div><div class="ttdeci">bool step_and_update(const double rho) override</div><div class="ttdoc">Update trust region and determine if step is taken.</div><div class="ttdef"><b>Definition</b> <a href="#l00030">tr_strategy.hpp:30</a></div></div>
-<div class="ttc" id="aclassCeresStrategy_html_ac43c054fd60a1cc520eadceec5fd10d5"><div class="ttname"><a href="classCeresStrategy.html#ac43c054fd60a1cc520eadceec5fd10d5">CeresStrategy::get_delta</a></div><div class="ttdeci">double get_delta() const override</div><div class="ttdoc">Get trust region size.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">tr_strategy.hpp:29</a></div></div>
-<div class="ttc" id="aclassDisneyStrategy_html"><div class="ttname"><a href="classDisneyStrategy.html">DisneyStrategy</a></div><div class="ttdoc">Trust region strategy used in:</div><div class="ttdef"><b>Definition</b> <a href="#l00054">tr_strategy.hpp:55</a></div></div>
-<div class="ttc" id="aclassDisneyStrategy_html_a5693f9e3d38017eabd75714eb84948d3"><div class="ttname"><a href="classDisneyStrategy.html#a5693f9e3d38017eabd75714eb84948d3">DisneyStrategy::step_and_update</a></div><div class="ttdeci">bool step_and_update(const double rho) override</div><div class="ttdoc">Update trust region and determine if step is taken.</div><div class="ttdef"><b>Definition</b> <a href="#l00059">tr_strategy.hpp:59</a></div></div>
-<div class="ttc" id="aclassDisneyStrategy_html_a77088676c8bd71c430aca8e554e68a5b"><div class="ttname"><a href="classDisneyStrategy.html#a77088676c8bd71c430aca8e554e68a5b">DisneyStrategy::get_delta</a></div><div class="ttdeci">double get_delta() const override</div><div class="ttdoc">Get trust region size.</div><div class="ttdef"><b>Definition</b> <a href="#l00057">tr_strategy.hpp:57</a></div></div>
-<div class="ttc" id="aclassTrustRegionStrategy_html"><div class="ttname"><a href="classTrustRegionStrategy.html">TrustRegionStrategy</a></div><div class="ttdef"><b>Definition</b> <a href="#l00011">tr_strategy.hpp:12</a></div></div>
-<div class="ttc" id="aclassTrustRegionStrategy_html_a77e62f3d1e9251fb87bec090f2fae950"><div class="ttname"><a href="classTrustRegionStrategy.html#a77e62f3d1e9251fb87bec090f2fae950">TrustRegionStrategy::step_and_update</a></div><div class="ttdeci">virtual bool step_and_update(const double rho)=0</div><div class="ttdoc">Update trust region and determine if step is taken.</div></div>
-<div class="ttc" id="aclassTrustRegionStrategy_html_ae6b834f8d7fc3b842fb421d76789c631"><div class="ttname"><a href="classTrustRegionStrategy.html#ae6b834f8d7fc3b842fb421d76789c631">TrustRegionStrategy::get_delta</a></div><div class="ttdeci">virtual double get_delta() const =0</div><div class="ttdoc">Get trust region size.</div></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>SMOOTH_END_NAMESPACE</div>
+<div class="ttc" id="aclassCeresStrategy_html"><div class="ttname"><a href="classCeresStrategy.html">CeresStrategy</a></div><div class="ttdoc">Trust region strategy used in the Ceres solver.</div><div class="ttdef"><b>Definition</b> <a href="#l00025">tr_strategy.hpp:26</a></div></div>
+<div class="ttc" id="aclassDisneyStrategy_html"><div class="ttname"><a href="classDisneyStrategy.html">DisneyStrategy</a></div><div class="ttdoc">Trust region strategy used in:</div><div class="ttdef"><b>Definition</b> <a href="#l00053">tr_strategy.hpp:54</a></div></div>
+<div class="ttc" id="aconceptTrustRegionStrategy_html"><div class="ttname"><a href="conceptTrustRegionStrategy.html">TrustRegionStrategy</a></div><div class="ttdoc">A solve copies the initial strategy and updates its trust radius after each trial.</div><div class="ttdef"><b>Definition</b> <a href="#l00015">tr_strategy.hpp:15</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

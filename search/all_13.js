@@ -12,7 +12,7 @@ var searchData=
   ['tr_5fsolver_2ehpp_9',['tr_solver.hpp',['../tr__solver_8hpp.html',1,'']]],
   ['traits_10',['traits',['../classLieGroupBase.html#a23a0db9b7811818dc82e04f66066f789',1,'LieGroupBase']]],
   ['transpose_11',['transpose',['../structStaticMatrix.html#a88f5460a68c3a2f62f5e1411d3b9b488',1,'StaticMatrix']]],
-  ['trustregionstrategy_12',['TrustRegionStrategy',['../classTrustRegionStrategy.html',1,'']]],
+  ['trustregionstrategy_12',['TrustRegionStrategy',['../conceptTrustRegionStrategy.html',1,'']]],
   ['type_13',['Type',['../diff_8hpp.html#acbb496d861ce1f034c3b0469daa8514f',1,'diff']]],
   ['types_14',['Concepts and Types',['../index.html#autotoc_md8',1,'']]]
 ];

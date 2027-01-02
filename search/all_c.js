@@ -40,12 +40,13 @@ var searchData=
   ['matrix_37',['Matrix',['../classLieGroupBase.html#ae079f6fba36600bbea84d981c16d4e2e',1,'LieGroupBase']]],
   ['matrix_38',['matrix',['../classLieGroupBase.html#add254fe8bf43614fdd1fdb3a8e2d09a8',1,'LieGroupBase']]],
   ['matrix_20form_39',['matrix form',['../classC1Base.html#autotoc_md21',1,'Lie algebra matrix form'],['../classGalileiBase.html#autotoc_md25',1,'Lie algebra matrix form'],['../classSE2Base.html#autotoc_md30',1,'Lie algebra matrix form'],['../classSE3Base.html#autotoc_md34',1,'Lie algebra matrix form'],['../classSE__K__3Base.html#autotoc_md38',1,'Lie algebra matrix form'],['../classSO2Base.html#autotoc_md42',1,'Lie algebra matrix form'],['../classSO3Base.html#autotoc_md46',1,'Lie algebra matrix form'],['../classC1Base.html#autotoc_md20',1,'Lie group matrix form'],['../classGalileiBase.html#autotoc_md24',1,'Lie group matrix form'],['../classSE2Base.html#autotoc_md29',1,'Lie group matrix form'],['../classSE3Base.html#autotoc_md33',1,'Lie group matrix form'],['../classSE__K__3Base.html#autotoc_md37',1,'Lie group matrix form'],['../classSO2Base.html#autotoc_md41',1,'Lie group matrix form'],['../classSO3Base.html#autotoc_md45',1,'Lie group matrix form']]],
-  ['max_5fiter_40',['max_iter',['../structMinimizeOptions.html#ac44ef571487072cf63ff8876bdec2ed4',1,'MinimizeOptions']]],
+  ['max_5fiter_40',['max_iter',['../structMinimizeOptionsFor.html#ac9b9217ad197a03645abbe85b3011817',1,'MinimizeOptionsFor']]],
   ['memory_20layout_41',['Memory layout',['../classC1Base.html#autotoc_md18',1,'Memory layout'],['../classGalileiBase.html#autotoc_md22',1,'Memory layout'],['../classSE2Base.html#autotoc_md27',1,'Memory layout'],['../classSE3Base.html#autotoc_md31',1,'Memory layout'],['../classSE__K__3Base.html#autotoc_md35',1,'Memory layout'],['../classSO2Base.html#autotoc_md39',1,'Memory layout'],['../classSO3Base.html#autotoc_md43',1,'Memory layout']]],
   ['minderivative_42',['MinDerivative',['../structspline__specs_1_1MinDerivative.html',1,'spline_specs']]],
-  ['minimizeoptions_43',['MinimizeOptions',['../structMinimizeOptions.html',1,'']]],
-  ['monomial_44',['Monomial',['../basis_8hpp.html#ae6ab8d0444c30a84e466f27994bb6439a9ed6b9b00759d6ba0aff01399161dd28',1,'basis.hpp']]],
-  ['monomial_5fderivative_45',['monomial_derivative',['../basis_8hpp.html#a3e35c93cdbfd059488a399bc3fdbf35a',1,'basis.hpp']]],
-  ['monomial_5fderivatives_46',['monomial_derivatives',['../basis_8hpp.html#a4031db58d8d732e9e24aff0e639e0370',1,'basis.hpp']]],
-  ['monomial_5fintegral_47',['monomial_integral',['../basis_8hpp.html#a19697c6914cf677ece21545087615d19',1,'basis.hpp']]]
+  ['minimizeoptionsfor_43',['MinimizeOptionsFor',['../structMinimizeOptionsFor.html',1,'']]],
+  ['minimizeoptionsfor_3c_20ceresstrategy_20_3e_44',['MinimizeOptionsFor&lt; CeresStrategy &gt;',['../structMinimizeOptionsFor.html',1,'']]],
+  ['monomial_45',['Monomial',['../basis_8hpp.html#ae6ab8d0444c30a84e466f27994bb6439a9ed6b9b00759d6ba0aff01399161dd28',1,'basis.hpp']]],
+  ['monomial_5fderivative_46',['monomial_derivative',['../basis_8hpp.html#a3e35c93cdbfd059488a399bc3fdbf35a',1,'basis.hpp']]],
+  ['monomial_5fderivatives_47',['monomial_derivatives',['../basis_8hpp.html#a4031db58d8d732e9e24aff0e639e0370',1,'basis.hpp']]],
+  ['monomial_5fintegral_48',['monomial_integral',['../basis_8hpp.html#a19697c6914cf677ece21545087615d19',1,'basis.hpp']]]
 ];
