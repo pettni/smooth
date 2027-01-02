@@ -8,8 +8,8 @@
       "cacheVariables": {
         "CMAKE_CONFIGURATION_TYPES": "Release;Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": true,
-        "BUILD_TESTS": true,
-        "BUILD_EXAMPLES": true
+        "SMOOTH_BUILD_TESTS": true,
+        "SMOOTH_BUILD_EXAMPLES": true
       }
     },
     {
@@ -17,8 +17,8 @@
       "inherits": "default",
       "binaryDir": "${sourceDir}/build/ci",
       "cacheVariables": {
-        "ENABLE_TEST_COVERAGE": true,
-        "ENABLE_TEST_SANITIZERS": true,
+        "SMOOTH_ENABLE_COVERAGE": true,
+        "SMOOTH_ENABLE_SANITIZERS": true,
         "CMAKE_REQUIRE_FIND_PACKAGE_autodiff": true
       }
     }

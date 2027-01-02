@@ -17,6 +17,12 @@ jobs:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        dependency: [autodiff, smooth_feedback]
+    env:
+      DEPENDENCY: ${{ matrix.dependency }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,25 +30,57 @@ jobs:
           persist-credentials: false
 
       - name: Resolve upstream revision
+        id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api repos/autodiff/autodiff/releases/latest --jq .tag_name)
-          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          sha=$(gh api "repos/autodiff/autodiff/commits/$tag" --jq .sha)
-          [[ $sha =~ ^[a-f0-9]{40}$ ]]
-          echo "$sha" > cmake/autodiff.sha
+          file="cmake/$DEPENDENCY.sha"
+          old=$(cat "$file")
+          if [[ $DEPENDENCY == autodiff ]]; then
+            repo=autodiff/autodiff
+            ref=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+            [[ $ref =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          else
+            repo=pettni/$DEPENDENCY
+            ref=master
+          fi
+          sha=$(gh api "repos/$repo/commits/$ref" --jq .sha)
+          [[ $old =~ ^[a-f0-9]{40}$ && $sha =~ ^[a-f0-9]{40}$ ]]
+          echo "$sha" > "$file"
+          echo "comparison=[$old → $sha](https://github.com/$repo/compare/$old...$sha) ($ref)" >> "$GITHUB_OUTPUT"
+
+      - name: Retire obsolete bot proposals when master already has the pin
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          branch="automation/update-$DEPENDENCY"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=master&head=$GITHUB_REPOSITORY_OWNER:$branch" \
+            --jq '.[] | select(.user.login == "github-actions[bot]") | .number')
+          if [[ -n "$pr" ]]; then
+            gh pr close "$pr"
+          fi
 
       - name: Open or refresh the review PR
+        if: steps.changes.outputs.needed == 'true'
         id: pr
         uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8.1.6
         with:
           base: master
-          branch: automation/update-autodiff
-          add-paths: cmake/autodiff.sha
-          title: Update the autodiff pin
-          commit-message: Update the autodiff pin
-          body: Weekly upstream check. Review the pinned revision and the CI result before merging.
+          branch: automation/update-${{ matrix.dependency }}
+          add-paths: cmake/${{ matrix.dependency }}.sha
+          title: Update the ${{ matrix.dependency }} pin
+          commit-message: Update the ${{ matrix.dependency }} pin
+          body: |
+            Upstream changes ${{ steps.resolve.outputs.comparison }}
+
+            [![Validation](https://github.com/${{ github.repository }}/actions/workflows/build_and_test.yml/badge.svg?branch=automation%2Fupdate-${{ matrix.dependency }}&event=workflow_dispatch)](https://github.com/${{ github.repository }}/actions/workflows/build_and_test.yml?query=branch%3Aautomation%2Fupdate-${{ matrix.dependency }}+event%3Aworkflow_dispatch)
+
+            Review the dispatched run for the latest commit before merging.
 
       # GITHUB_TOKEN pull_request events can require approval. Dispatch CI on the proposed head.
       - name: Validate the proposed revision

@@ -5,21 +5,40 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * 6'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
   CMAKE_BUILD_PARALLEL_LEVEL: 2
+  CMAKE_CXX_COMPILER_LAUNCHER: ccache
+  CCACHE_MAXSIZE: 500M
   # Keep Eigen packet widths consistent on amd64 and amd64v3 runners.
   # GCC 15 warns on optimized Eigen reductions, including isApprox on dynamic matrices.
   CXXFLAGS: -march=x86-64 -Wno-error=null-dereference
 
 jobs:
+  lint:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check workflows and package versions
+        run: |
+          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -config-file .github/actionlint.yaml .github/workflows/*.yml
+          python3 .github/check-version.py
+
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 60
@@ -37,11 +56,26 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr
+            cmake ninja-build ccache clang libboost-dev libeigen3-dev libgtest-dev libfmt-dev gcovr
 
       - name: Install downstream solver dependencies
         if: matrix.preset == 'smooth_feedback'
         run: sudo apt-get install -y --no-install-recommends coinor-libipopt-dev liblapack-dev libblas-dev
+
+      - name: Install optional integration dependencies
+        if: github.event_name == 'schedule' && matrix.preset == 'ci-release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh api repos/ros-infrastructure/ros-apt-source/releases/latest)
+          asset=$(jq -e '.assets[] | select(.name | endswith(".resolute_all.deb") and startswith("ros2-apt-source_"))' <<< "$release")
+          sha=$(jq -r .digest <<< "$asset")
+          [[ $sha =~ ^sha256:[a-f0-9]{64}$ ]]
+          curl --proto '=https' -fsSL --retry 3 "$(jq -r .browser_download_url <<< "$asset")" -o ros.deb
+          echo "${sha#sha256:}  ros.deb" | sha256sum -c -
+          sudo dpkg -i ros.deb
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libceres-dev ros-lyrical-geometry-msgs
 
       - name: Install autodiff
         run: |
@@ -53,10 +87,23 @@ jobs:
             -DAUTODIFF_BUILD_DOCS=OFF -DAUTODIFF_BUILD_PYTHON=OFF
           sudo cmake --install deps/autodiff/build
 
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.arch }}-${{ matrix.preset }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.arch }}-${{ matrix.preset }}-
+
       - name: Build and test smooth
         if: matrix.preset != 'smooth_feedback'
         run: |
-          cmake --preset ci
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "${{ matrix.preset }}" == ci-release ]]; then
+            export PATH="/usr/bin:$PATH"
+            source /opt/ros/lyrical/setup.bash
+            cmake --preset ci -DCMAKE_REQUIRE_FIND_PACKAGE_Ceres=ON -DCMAKE_REQUIRE_FIND_PACKAGE_geometry_msgs=ON
+          else
+            cmake --preset ci
+          fi
           cmake --build --preset ${{ matrix.preset }}
           ctest --preset ${{ matrix.preset }}
 
@@ -69,11 +116,30 @@ jobs:
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/smooth"
           cmake --install build
-          git clone --depth 1 https://github.com/pettni/smooth_feedback.git deps/feedback
+          git init deps/feedback
+          git -C deps/feedback fetch --depth 1 https://github.com/pettni/smooth_feedback.git "$(cat cmake/smooth_feedback.sha)"
+          git -C deps/feedback checkout --detach FETCH_HEAD
           cmake -S deps/feedback -B feedback-build -G Ninja \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/smooth" -DBUILD_TESTS=ON
           cmake --build feedback-build
           ctest --test-dir feedback-build --output-on-failure --no-tests=error
+
+      - name: Build installed package consumer and public headers with Clang
+        if: matrix.preset == 'ci-release'
+        run: |
+          export PATH="/usr/bin:$PATH"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            source /opt/ros/lyrical/setup.bash
+          fi
+          cmake --install build/ci --config Release --prefix "$RUNNER_TEMP/install"
+          CC=clang CXX=clang++ CXXFLAGS="--gcc-install-dir=$(dirname "$(gcc -print-libgcc-file-name)")" \
+            cmake -G Ninja -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install" \
+              -DCHECK_HEADERS=ON -DEXTENDED=${{ github.event_name == 'schedule' }}
+          cmake --build build/consumer
+          build/consumer/consumer
+
+      - name: Compiler cache statistics
+        run: ccache --show-stats
 
       - name: Collect library coverage
         if: matrix.preset == 'ci-debug'
@@ -95,9 +161,19 @@ jobs:
           path: coverage/
           if-no-files-found: error
 
+  success:
+    name: CI / success
+    if: always()
+    needs: [lint, build]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all checks to pass
+        run: test "${{ needs.lint.result }}" = success && test "${{ needs.build.result }}" = success
+
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: build
+    needs: success
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:

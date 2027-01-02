@@ -8,6 +8,7 @@
  */
 
 #include <cassert>
+#include <cmath>
 #include <limits>
 
 #include "static_matrix.hpp"
