@@ -11,13 +11,7 @@
 SMOOTH_BEGIN_NAMESPACE
 
 /**
- * @brief A fixed parameterization \(m(u) = m_0 \oplus P u\) in the tangent at an origin.
- *
- * P inserts zeros at the fixed indices. Right-plus and right-minus act on u
- * directly, so step order does not change the represented set. For a periodic
- * manifold, different coordinates can represent the same ambient value.
- *
- * Use M directly for ordinary local updates without fixed coordinates.
+ * @brief A Submanifold is a subspace of a manifold defined by an origin m0 and a tangent subspace.
  */
 template<Manifold M>
 class SubManifold
@@ -25,36 +19,52 @@ class SubManifold
 public:
   using Coordinates = Eigen::Vector<Scalar<M>, Eigen::Dynamic>;
 
+  /**
+   * @brief Construct with full tangent space.
+   */
   SubManifold() : SubManifold(::smooth::Default<M>(Dof<M> == Eigen::Dynamic ? 0 : Dof<M>)) {}
 
-  /// @brief Start at the origin with zero reduced coordinates.
-  /// @param fixed_dims Tangent indices held at zero, in any order. Repeated indices count once.
-  explicit SubManifold(M origin, Eigen::VectorXi fixed_dims = {})
-      : m_origin(std::move(origin)), m_fixed_dims(std::move(fixed_dims))
+  /**
+   * @brief Create a sub-manifold of M defined as
+   * \[
+   *      x \in M : x = x0 \oplus \sum_k \alpha_k e_{i_k},  \alpha_k \in R
+   * \]
+   * where the indices i_k run over the free tangent dimensions.
+   *
+   * @param m0 reference point
+   * @param fixed_dims tangent indices held fixed, in any order. Repeated indices count once.
+   *
+   * Coordinates start at zero. Right-plus and right-minus act on the free
+   * coordinates at m0. Use M directly for ordinary unconstrained updates.
+   *
+   * @note Binary operations require that both instances
+   *       have identical reference points and fixed dimensions.
+   */
+  explicit SubManifold(M m0, Eigen::VectorXi fixed_dims = {}) : m_m0(std::move(m0)), m_fixed_dims(std::move(fixed_dims))
   {
-    const auto n = ::smooth::dof(m_origin);
-    assert(std::ranges::all_of(m_fixed_dims, [n](int i) { return i >= 0 && i < n; }));
+    [[maybe_unused]] const auto in_range_pred = [&](auto x) { return x >= 0 && x < ::smooth::dof(m_m0); };
+    assert(std::ranges::all_of(m_fixed_dims, in_range_pred));
     if (m_fixed_dims.size() > 1) {
       std::sort(m_fixed_dims.begin(), m_fixed_dims.end());
       const auto end = std::unique(m_fixed_dims.begin(), m_fixed_dims.end());
       if (end != m_fixed_dims.end()) { m_fixed_dims.conservativeResize(end - m_fixed_dims.begin()); }
     }
-    m_u.setZero(n - m_fixed_dims.size());
+    m_u.setZero(::smooth::dof(m_m0) - m_fixed_dims.size());
   }
 
-  /// @brief Evaluate the ambient value at the stored coordinates.
+  /// @brief Access value in embedded space
   M m() const
   {
-    if (dof() == 0) { return m_origin; }
-    if (m_fixed_dims.size() == 0) { return ::smooth::rplus(m_origin, m_u); }
-    return ::smooth::rplus(m_origin, expanded_coordinates());
+    if (dof() == 0) { return m_m0; }
+    if (m_fixed_dims.size() == 0) { return ::smooth::rplus(m_m0, m_u); }
+    return ::smooth::rplus(m_m0, expanded_coordinates());
   }
 
   /// @brief Right Jacobian of m() with respect to u, the free columns of dr_exp(Pu).
   Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> dr_m() const
     requires LieGroup<M>
   {
-    Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> J(::smooth::dof(m_origin), dof());
+    Eigen::Matrix<Scalar<M>, Dof<M>, Eigen::Dynamic> J(::smooth::dof(m_m0), dof());
     if (dof() == 0) { return J; }
     if constexpr (IsCommutative<M>) {
       J.setZero();
@@ -68,52 +78,54 @@ public:
     return J;
   }
 
-  /// @brief Fixed origin of the parameterization.
-  const M & m0() const { return m_origin; }
+  /// @brief Access origin in embedded space
+  const M & m0() const { return m_m0; }
 
-  /// @brief Reduced coordinates in the tangent at the origin.
+  /// @brief Access free coordinates in the tangent space at m0
   const Coordinates & coordinates() const { return m_u; }
 
-  /// @brief Sorted, unique indices fixed at zero in the origin tangent.
+  /// @brief Access sorted, unique fixed dimensions
   const Eigen::VectorXi & fixed_dims() const { return m_fixed_dims; }
 
+  /// @brief Degrees of freedom
   Eigen::Index dof() const { return m_u.size(); }
 
+  /// @brief Right-plus
   template<typename Derived>
-  SubManifold rplus(const Eigen::MatrixBase<Derived> & a) const
+  SubManifold<M> rplus(const Eigen::MatrixBase<Derived> & a) const
   {
     assert(dof() == a.size());
+    // An update keeps the origin and the already sorted constraints.
     SubManifold result(*this);
     result.m_u += a;
     return result;
   }
 
-  /// @pre Both points have the same origin and fixed indices.
-  Coordinates rminus(const SubManifold & other) const
+  /// @brief Right-minus
+  Coordinates rminus(const SubManifold<M> & other) const
   {
-    assert(dof() == other.dof());
-    assert(fixed_dims() == other.fixed_dims());
-    assert(::smooth::rminus(m0(), other.m0()).isZero());
+    assert(m_fixed_dims == other.fixed_dims());
+    assert(::smooth::rminus(m_m0, other.m0()).isZero());
     return m_u - other.m_u;
   }
 
 private:
-  M m_origin;
-  Eigen::VectorXi m_fixed_dims;
-  Coordinates m_u;
+  M m_m0{};
+  Coordinates m_u{};
+  Eigen::VectorXi m_fixed_dims{};
 
   Tangent<M> expanded_coordinates() const
   {
-    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_origin));
+    Tangent<M> full = Tangent<M>::Zero(::smooth::dof(m_m0));
     for_each_free([&](Eigen::Index i, Eigen::Index j) { full(i) = m_u(j); });
     return full;
   }
 
-  // Map each free coordinate in the origin tangent to its reduced index.
+  // Map each free coordinate in the full tangent to its reduced index.
   void for_each_free(auto visit) const
   {
     Eigen::Index fixed = 0;
-    const auto n       = ::smooth::dof(m_origin);
+    const auto n       = ::smooth::dof(m_m0);
     for (Eigen::Index i = 0; i < n; ++i) {
       if (fixed < m_fixed_dims.size() && m_fixed_dims(fixed) == i) {
         ++fixed;
@@ -126,6 +138,7 @@ private:
 
 namespace traits {
 
+/// @brief Manifold specialization for SubManifold
 template<Manifold M>
 struct man<SubManifold<M>>
 {
@@ -134,11 +147,14 @@ struct man<SubManifold<M>>
   template<typename NewScalar>
   using CastT = SubManifold<typename man<M>::template CastT<NewScalar>>;
 
-  static constexpr int Dof = Eigen::Dynamic;
+  static constexpr int Dof = -1;
 
   static inline Eigen::Index dof(const PlainObject & m) { return m.dof(); }
 
-  static inline PlainObject Default(Eigen::Index dof) { return PlainObject(man<M>::Default(dof)); }
+  static inline PlainObject Default(Eigen::Index dof)
+  {
+    return PlainObject(man<M>::Default(dof));
+  }
 
   template<typename NewScalar>
   static inline CastT<NewScalar> cast(const PlainObject & m)
@@ -149,10 +165,14 @@ struct man<SubManifold<M>>
 
   template<typename Derived>
   static inline PlainObject rplus(const PlainObject & m, const Eigen::MatrixBase<Derived> & a)
-  { return m.rplus(a); }
+  {
+    return m.rplus(a);
+  }
 
   static inline Eigen::Vector<Scalar, Dof> rminus(const PlainObject & m1, const PlainObject & m2)
-  { return m1.rminus(m2); }
+  {
+    return m1.rminus(m2);
+  }
 };
 
 }  // namespace traits
